@@ -1,3 +1,4 @@
+import { createRequest } from '../api/client'
 import { Link, useParams } from 'react-router-dom'
 import { Icon } from '../components/common/Icon'
 import { Footer } from '../components/layout/Footer'
@@ -6,12 +7,12 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { DonationForm, type DonationValues } from '../components/supports/DonationForm'
 import { SupportCard } from '../components/supports/SupportCard'
 import { UrgentBanner } from '../components/supports/UrgentBanner'
-import { createRequest, publishedSupports, usePatiData } from '../context/DataContext'
-import { money, quantityLabel } from '../lib/format'
+import { publishedSupports, usePatiData } from '../context/DataContext'
+import { money } from '../lib/format'
 
 export function SupportsPage() {
   const { campaignId } = useParams<{ campaignId: string }>()
-  const { data, update } = usePatiData()
+  const { data } = usePatiData()
   const published = publishedSupports(data.supports)
   // Unknown or missing id → the featured campaign (or the first published one)
   const support =
@@ -29,19 +30,8 @@ export function SupportsPage() {
 
   const others = published.filter((s) => s.id !== support.id)
 
-  const handleDonation = (v: DonationValues) => {
-    update('requests', (prev) => [
-      createRequest({
-        type: 'contribution',
-        applicant: v.anonymous ? 'İsimsiz Destekçi' : v.donor_name,
-        phone: v.donor_email,
-        campaign_id: support.id,
-        quantity: v.quantity,
-        target: `${support.title} — ${quantityLabel(support, v.quantity)}`,
-      }),
-      ...prev,
-    ])
-  }
+  const handleDonation = ({ quantity, donor_name, donor_email, anonymous }: DonationValues) =>
+    createRequest(`/supports/${support.id}/contributions`, { quantity, donor_name, donor_email, anonymous })
 
   return (
     <PageContainer title={`${support.title} — Acil Destek | PatiYuva`}>

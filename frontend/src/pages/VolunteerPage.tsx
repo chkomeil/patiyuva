@@ -1,3 +1,4 @@
+import { createRequest, showError } from '../api/client'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/common/Icon'
@@ -5,7 +6,7 @@ import { TogglePill } from '../components/common/TogglePill'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
-import { createRequest, usePatiData } from '../context/DataContext'
+import { usePatiData } from '../context/DataContext'
 import { volunteerExperienceOptions, volunteerPerks, weekendQuotas } from '../data/mock'
 import { cx } from '../lib/format'
 import type { VolunteerRole, VolunteerShift } from '../types'
@@ -17,7 +18,7 @@ const roleSummary = (r: VolunteerRole | undefined) => (r ? r.summary_label || r.
 const shiftLabel = (s: VolunteerShift | undefined) => (s ? `${s.label} (${s.time})` : '')
 
 export function VolunteerPage() {
-  const { data, update } = usePatiData()
+  const { data } = usePatiData()
   const [roleId, setRoleId] = useState(data.roles[0]?.id ?? '')
   const [shiftId, setShiftId] = useState(data.shifts[0]?.id ?? '')
   const [name, setName] = useState('')
@@ -27,21 +28,18 @@ export function VolunteerPage() {
   const [note, setNote] = useState('')
   const [consent, setConsent] = useState(false)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [applicationId, setApplicationId] = useState('GNL-2026-4812')
+  const [applicationId, setApplicationId] = useState('')
 
   const role = data.roles.find((r) => r.id === roleId) ?? data.roles[0]
   const shift = data.shifts.find((s) => s.id === shiftId) ?? data.shifts[0]
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const applicant = name.trim() || 'Gönüllümüz'
-    const request = createRequest({
-      type: 'volunteer',
-      applicant,
-      phone,
-      target: `${role?.title ?? ''} • ${shift?.label ?? ''}`,
-    })
-    update('requests', (prev) => [request, ...prev])
+    const request = await createRequest('/volunteer/applications', {
+      full_name: applicant, phone, email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
+    }).catch(showError)
+    if (!request) return
     setApplicationId(request.id)
     setSuccessMessage(
       `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,

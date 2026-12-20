@@ -651,7 +651,7 @@ export const currentUser: User = {
   id: 'u-elif',
   full_name: 'Elif Aydın',
   email: 'elif.aydin@patiyuva.bel.tr',
-  role: 'veterinarian',
+  role: 'vet',
   title: 'Vet. Dr. Elif Aydın',
 }
 

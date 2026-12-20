@@ -1,5 +1,7 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
-import * as mock from '../data/mock'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Navigate, useMatch } from 'react-router-dom'
+import { api, assetUrl, hasToken, showError } from '../api/client'
+import type { User } from '../types'
 import type {
   Animal,
   HappyTail,
@@ -12,12 +14,6 @@ import type {
   WeeklyStory,
 } from '../types'
 
-/**
- * Site-wide data store, seeded from `src/data/mock.ts`.
- * Public pages read from it; the staff panel updates it, so panel edits are
- * visible on the site during the session. In the backend phase each collection
- * is loaded from / saved to the API here.
- */
 export interface PatiData {
   animals: Animal[]
   supports: SupportNotification[]
@@ -30,64 +26,95 @@ export interface PatiData {
   requests: StaffRequest[]
 }
 
+
 interface DataContextValue {
   data: PatiData
-  update: <K extends keyof PatiData>(key: K, fn: (prev: PatiData[K]) => PatiData[K]) => void
+  currentUser: User | null
+  mutate: (path: string, method: string, body?: unknown) => Promise<void>
 }
 
 const DataContext = createContext<DataContextValue | null>(null)
 
-const initialData = (): PatiData => ({
-  animals: mock.animals,
-  supports: mock.supportNotifications,
-  shelters: mock.shelters,
-  roles: mock.volunteerRoles,
-  shifts: mock.volunteerShifts,
-  tails: mock.happyTails,
-  story: mock.weeklyStory,
-  settings: mock.siteSettings,
-  requests: mock.staffRequests,
-})
+async function loadData(panel: boolean): Promise<PatiData> {
+  const [animals, supports, shelters, roles, shifts, tails, story, settings, requests] = await Promise.all([
+    api<Animal[]>('/animals?include_adopted=true'),
+    api<SupportNotification[]>(panel ? '/supports?status=all' : '/supports'),
+    api<Shelter[]>('/shelters'),
+    api<VolunteerRole[]>('/volunteer/roles'),
+    api<VolunteerShift[]>('/volunteer/shifts'),
+    api<HappyTail[]>('/happy-tails'),
+    api<WeeklyStory>('/site/weekly-story'),
+    api<SiteSettings>('/site/settings'),
+    panel ? api<StaffRequest[]>('/requests') : [],
+  ])
+  for (const animal of animals) for (const photo of animal.photos) photo.url = assetUrl(photo.url)
+  for (const campaign of supports) campaign.image = assetUrl(campaign.image)
+  for (const tail of tails) tail.photo = assetUrl(tail.photo)
+  return { animals, supports, shelters, roles, shifts, tails, story, settings, requests }
+}
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<PatiData>(initialData)
+  const panel = Boolean(useMatch('/barinak-paneli'))
+  const [snapshot, setSnapshot] = useState<{ panel: boolean; data: PatiData; currentUser: User | null }>()
+  const [denied, setDenied] = useState(false)
+  const [error, setError] = useState('')
+  const generation = useRef(0)
 
-  const update = useCallback<DataContextValue['update']>((key, fn) => {
-    setData((prev) => ({ ...prev, [key]: fn(prev[key]) }))
-  }, [])
+  useEffect(() => {
+    let active = true
+    const clear = () => {
+      setSnapshot(undefined)
+      if (panel) setDenied(true)
+      else void load()
+    }
+    async function load() {
+      const version = ++generation.current
+      setError('')
+      setDenied(false)
+      try {
+        const user = hasToken() ? await api<User>('/auth/me') : null
+        if (!active || version !== generation.current) return
+        if (panel && (!user || user.role === 'citizen')) {
+          setDenied(true)
+          return
+        }
+        const data = await loadData(panel)
+        if (active && version === generation.current) setSnapshot({ panel, data, currentUser: user })
+      } catch (err) {
+        if (active && version === generation.current) setError(err instanceof Error ? err.message : 'Veriler alınamadı.')
+      }
+    }
+    window.addEventListener('patiyuva:logout', clear)
+    void load()
+    return () => {
+      active = false
+      window.removeEventListener('patiyuva:logout', clear)
+    }
+  }, [panel])
 
-  const value = useMemo(() => ({ data, update }), [data, update])
-  return <DataContext.Provider value={value}>{children}</DataContext.Provider>
+  if (panel && (denied || !hasToken())) return <Navigate to="/personel-giris" replace />
+  if (error) return error
+  if (!snapshot || snapshot.panel !== panel) return null
+
+  async function mutate(path: string, method: string, body?: unknown) {
+    await api(path, method, body)
+    if (!panel || !hasToken()) return
+    const version = ++generation.current
+    try {
+      const data = await loadData(true)
+      if (version === generation.current) setSnapshot(prev => prev?.panel ? { ...prev, data } : prev)
+    } catch (err) {
+      showError(err)
+    }
+  }
+
+  return <DataContext.Provider value={{ ...snapshot, mutate }}>{children}</DataContext.Provider>
 }
 
 export function usePatiData(): DataContextValue {
   const ctx = useContext(DataContext)
   if (!ctx) throw new Error('usePatiData must be used inside <DataProvider>')
   return ctx
-}
-
-const REQUEST_PREFIX: Record<StaffRequest['type'], string> = { adoption: 'TAL', volunteer: 'GNL', visit: 'ZYR', contribution: 'KTK' }
-
-export type NewRequest = Pick<StaffRequest, 'type' | 'applicant' | 'phone' | 'target'> &
-  Partial<Pick<StaffRequest, 'animal_id' | 'campaign_id' | 'quantity'>>
-
-/** Builds a pending staff request from a public form submission */
-export function createRequest(input: NewRequest): StaffRequest {
-  const date = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' })
-  return {
-    id: `${REQUEST_PREFIX[input.type]}-${String(Date.now()).slice(-4)}`,
-    type: input.type,
-    applicant: input.applicant,
-    phone: input.phone,
-    animal_id: input.animal_id ?? null,
-    target: input.target,
-    campaign_id: input.campaign_id ?? null,
-    quantity: input.quantity ?? 0,
-    date_label: date,
-    status: 'Beklemede',
-    reply: '',
-    counted: false,
-  }
 }
 
 /* ---------------- selectors ---------------- */
@@ -107,5 +134,5 @@ export function publishedSupports(list: SupportNotification[]): SupportNotificat
 }
 
 export function findAnimal(animals: Animal[], id: string | null | undefined): Animal | undefined {
-  return id ? animals.find((a) => a.id === id) : undefined
+  return id ? animals.find((a) => a.id.toLowerCase() === id.toLowerCase()) : undefined
 }

@@ -256,7 +256,15 @@ export interface Donation extends TrackingRecordBase {
   note: string
 }
 
-export type TrackingRecord = Adoption | VolunteerApplication | Donation
+export interface Visit extends TrackingRecordBase {
+  category: 'visit'
+  animal_id: string
+  title: string
+  details: string
+  response: StaffResponse | null
+}
+
+export type TrackingRecord = Adoption | VolunteerApplication | Donation | Visit
 
 /* ------------------------------------------------------------------ */
 /* Staff panel                                                         */
@@ -279,7 +287,7 @@ export interface StaffRequest {
   counted: boolean
 }
 
-export type UserRole = 'staff' | 'veterinarian' | 'admin'
+export type UserRole = 'citizen' | 'staff' | 'vet' | 'admin'
 
 export interface User {
   id: string

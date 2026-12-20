@@ -8,6 +8,7 @@ import { Icon } from '../common/Icon'
 const CATEGORY_TAG = {
   adoption: { label: 'Sahiplenme Talebi', className: 'bg-olive-tint', iconClassName: '' },
   volunteer: { label: 'Gönüllü Başvurusu', className: 'bg-light-surface-container-low', iconClassName: 'text-olive' },
+  visit: { label: 'Ziyaret Randevusu', className: 'bg-light-surface-container-low', iconClassName: 'text-olive' },
   donation: { label: 'Katkı Geçmişi', className: 'bg-terracotta-tint', iconClassName: 'text-light-primary' },
 } as const
 
@@ -41,7 +42,7 @@ interface AdoptionStatusCardProps {
 /** One application / contribution on the "Başvuru Takip" page */
 export function AdoptionStatusCard({ record, hidden, getAnimal }: AdoptionStatusCardProps) {
   const tag = CATEGORY_TAG[record.category]
-  const tagIcon = record.category === 'adoption' ? 'pets' : record.category === 'volunteer' ? 'volunteer_activism' : record.icon
+  const tagIcon = record.category === 'adoption' ? 'pets' : record.category === 'volunteer' ? 'volunteer_activism' : record.category === 'visit' ? 'event_available' : record.icon
 
   const header = (
     <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
@@ -90,7 +91,7 @@ export function AdoptionStatusCard({ record, hidden, getAnimal }: AdoptionStatus
     )
   }
 
-  if (record.category === 'volunteer') {
+  if (record.category === 'volunteer' || record.category === 'visit') {
     return (
       <article hidden={hidden} className="record-card bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-lg">
         {header}

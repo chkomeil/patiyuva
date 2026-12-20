@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AdoptionStatusCard } from '../components/adoptions/AdoptionStatusCard'
 import { StaffLoginModal } from '../components/adoptions/StaffLoginModal'
@@ -8,9 +8,10 @@ import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
 import { findAnimal, usePatiData } from '../context/DataContext'
-import { trackingDemoPhones, trackingRecords } from '../data/mock'
+import { trackingDemoPhones } from '../data/mock'
 import { cx } from '../lib/format'
-import type { TrackingCategory } from '../types'
+import { api, showError } from '../api/client'
+import type { TrackingCategory, TrackingRecord } from '../types'
 
 type CategoryFilter = TrackingCategory | 'all'
 
@@ -23,7 +24,7 @@ const CATEGORIES: { value: CategoryFilter; label: string }[] = [
 ]
 
 const DEFAULT_PHONE = trackingDemoPhones[0].phone
-const normalizePhone = (p: string) => p.replace(/\s+/g, '')
+
 
 export function AdoptionTrackingPage() {
   const { data } = usePatiData()
@@ -33,15 +34,25 @@ export function AdoptionTrackingPage() {
   const [queried, setQueried] = useState(false) // the badge wording changes after the first query
   const [staffOpen, setStaffOpen] = useState(false)
 
-  const records = trackingRecords[normalizePhone(phone)] ?? []
+  const [records, setRecords] = useState<TrackingRecord[]>([])
+  const [query, setQuery] = useState(0)
+  useEffect(() => {
+    let active = true
+    api<TrackingRecord[]>('/tracking?phone=' + encodeURIComponent(phone))
+      .then(rows => { if (active) setRecords(rows) })
+      .catch(error => { if (active) showError(error) })
+    return () => { active = false }
+  }, [phone, query])
   const hasRecords = records.length > 0
   const matches = (c: TrackingCategory) => category === 'all' || c === category
   const visibleCount = records.filter((r) => matches(r.category)).length
   const countOf = (c: CategoryFilter) => (c === 'all' ? records.length : records.filter((r) => r.category === c).length)
 
   const runQuery = (value: string) => {
+    setRecords([])
     setPhone(value.trim() || DEFAULT_PHONE)
     setQueried(true)
+    setQuery(n => n + 1)
   }
 
   const handleSubmit = (e: FormEvent) => {

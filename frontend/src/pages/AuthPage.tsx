@@ -1,9 +1,10 @@
+import { login, showError } from '../api/client'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/common/Icon'
 import { AuthHeader } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
-import { currentUser } from '../data/mock'
+import { usePatiData } from '../context/DataContext'
 
 const PORTAL_FEATURES = [
   { icon: 'assignment_turned_in', tone: 'text-terracotta', title: 'Talep Görüntüleme ve Sonuçlandırma', text: 'Sahiplenme, gönüllülük ve ziyaret başvurularını yanıtlayın.' },
@@ -11,18 +12,22 @@ const PORTAL_FEATURES = [
   { icon: 'star', tone: 'text-ochre', title: 'Ayın Hayvanını Seçme', text: 'Ana sayfada öne çıkarılacak dostumuzu tek tıkla belirleyin.' },
 ]
 
-/** Staff sign-in (UI only — real authentication arrives with the backend phase) */
+
 export function AuthPage() {
   const navigate = useNavigate()
-  const [email, setEmail] = useState(currentUser.email)
+  const { currentUser } = usePatiData()
+  const [email, setEmail] = useState(currentUser?.email ?? 'elif.aydin@patiyuva.bel.tr')
   const [password, setPassword] = useState('••••••••••')
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(true)
   const [forgotOpen, setForgotOpen] = useState(false)
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    navigate('/barinak-paneli')
+    try {
+      await login(email, password, remember)
+      navigate('/barinak-paneli')
+    } catch (error) { showError(error) }
   }
 
   return (
@@ -122,6 +127,7 @@ export function AuthPage() {
               </div>
               <Link
                 to="/barinak-paneli"
+                onClick={e => { e.preventDefault(); e.currentTarget.closest('form')?.requestSubmit() }}
                 className="w-full inline-flex items-center justify-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-md transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
               >
                 <Icon name="login" className="text-[18px]" />{' '}
@@ -129,8 +135,13 @@ export function AuthPage() {
               </Link>
             </form>
             <div className="pt-md border-t border-border-crisp flex items-center justify-between gap-md">
-              <span className="font-body text-body-sm text-light-on-surface-muted">Örnek Demo: {currentUser.title}</span>{' '}
-              <Link to="/barinak-paneli" className="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+              <span className="font-body text-body-sm text-light-on-surface-muted">Örnek Demo: {currentUser?.title ?? 'Vet. Dr. Elif Aydın'}</span>{' '}
+              <Link to="/barinak-paneli" onClick={e => {
+                if (!currentUser || currentUser.role === 'citizen') {
+                  e.preventDefault()
+                  document.querySelector<HTMLFormElement>('#staff-login-form')?.requestSubmit()
+                }
+              }} className="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
                 <span className="font-label text-label-md">Panele Doğrudan Geç</span>{' '}
                 <Icon name="arrow_forward" className="text-[16px]" />
               </Link>

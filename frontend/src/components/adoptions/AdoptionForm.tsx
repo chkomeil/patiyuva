@@ -1,3 +1,4 @@
+import { showError } from '../../api/client'
 import { useState, type FormEvent } from 'react'
 import type { Animal } from '../../types'
 import { Icon } from '../common/Icon'
@@ -15,7 +16,7 @@ interface AdoptionFormProps {
   animal: Animal
   /** Label text of the reason field */
   reasonLabel: string
-  onSubmit: (values: AdoptionFormValues) => void
+  onSubmit: (values: AdoptionFormValues, consent: boolean) => Promise<unknown>
 }
 
 const INPUT =
@@ -33,9 +34,9 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
 
   const set = <K extends keyof AdoptionFormValues>(key: K, value: AdoptionFormValues[K]) => setValues((v) => ({ ...v, [key]: value }))
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    onSubmit(values)
+    try { await onSubmit(values, consent) } catch (error) { showError(error); return }
     setSent(true)
     setValues(EMPTY)
     setConsent(false)

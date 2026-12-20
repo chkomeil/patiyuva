@@ -1,3 +1,4 @@
+import { logout } from '../../api/client'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cx } from '../../lib/format'
@@ -222,6 +223,7 @@ export function DashboardHeader({ userTitle }: { userTitle: string }) {
           </Link>
           <Link
             to="/personel-giris"
+            onClick={logout}
             className="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal border border-border-crisp px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
           >
             <Icon name="logout" className="text-[17px]" />

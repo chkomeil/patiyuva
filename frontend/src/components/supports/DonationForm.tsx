@@ -1,3 +1,4 @@
+import { showError } from '../../api/client'
 import { useState, type FormEvent } from 'react'
 import { cx, money, quantityLabel } from '../../lib/format'
 import type { SupportNotification } from '../../types'
@@ -18,7 +19,7 @@ export interface DonationValues {
 
 interface DonationFormProps {
   support: SupportNotification
-  onSubmit: (values: DonationValues) => void
+  onSubmit: (values: DonationValues) => Promise<unknown>
 }
 
 /** "Katkıda Bulun" card: package choice + donor details */
@@ -31,9 +32,9 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
 
   const amountOf = (i: number) => PACKAGE_QTY[i] * support.unit_price
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_name: name, donor_email: email, anonymous })
+    try { await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_name: name, donor_email: email, anonymous }) } catch (error) { showError(error); return }
     setSent(true)
     setName('')
     setEmail('')
