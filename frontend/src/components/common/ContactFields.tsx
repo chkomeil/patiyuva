@@ -45,7 +45,7 @@ export function ContactFields({ profile, prefix }: Props) {
               <dt className="inline-flex items-center gap-xs w-24 shrink-0 font-label text-label-md text-light-on-surface-muted">
                 <Icon name={icon} className="text-[17px] text-olive" />{label}
               </dt>
-              <dd className="min-w-0 font-body text-body-md text-charcoal [overflow-wrap:anywhere]">{profile.saved[key]}</dd>
+              <dd className="min-w-0 font-body font-semibold text-body-md text-charcoal [overflow-wrap:anywhere]">{profile.saved[key]}</dd>
             </div>
           ))}
         </dl>
@@ -76,3 +76,4 @@ export function ContactFields({ profile, prefix }: Props) {
     </div>
   )
 }
+
