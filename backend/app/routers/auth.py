@@ -1,12 +1,14 @@
 from uuid import uuid4
+
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import select, or_
-from app.core.security import DB, Current, admin, token_for, passwords
-from app.models import User
+from sqlalchemy import or_, select
+
+from app.core.security import DB, Current, admin, passwords, token_for
 from app.enums import UserRole
-from app.schemas import UserCreate, UserUpdate, UserRead, Registration
-from app.services.common import assign, get, save, Paging
+from app.models import User
+from app.schemas import Registration, UserCreate, UserRead, UserUpdate
+from app.services.common import Paging, assign, get, save
 
 router = APIRouter()
 

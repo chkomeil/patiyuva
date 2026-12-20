@@ -262,7 +262,7 @@ class SupportCreate(Identified):
     unit: str
     unit_size_kg: float | None = None
     collected_noun: str = ""
-    unit_price: int = 0
+    unit_price: NonNegativeInt = 0
     deadline: date | Literal[""] | None = None
     image: str = ""
     image_alt: str = ""
@@ -290,7 +290,7 @@ class SupportRead(Read):
     unit: str
     unit_size_kg: float | None
     collected_noun: str
-    unit_price: int
+    unit_price: NonNegativeInt
     deadline: EmptyString
     image: str
     image_alt: str
