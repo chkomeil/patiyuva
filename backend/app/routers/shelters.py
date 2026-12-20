@@ -33,7 +33,7 @@ def nearest(
     offset: int = Query(0, ge=0),
 ):
     rows = [
-        dict(shelter=ShelterRead.model_validate(s), distance_km=distance(lat, lng, s))
+        {"shelter": ShelterRead.model_validate(s), "distance_km": distance(lat, lng, s)}
         for s in db.scalars(select(Shelter))
     ]
     return Paging(response, limit, offset).items(

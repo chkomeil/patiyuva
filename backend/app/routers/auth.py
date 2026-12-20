@@ -1,3 +1,4 @@
+from typing import Annotated
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -14,7 +15,7 @@ router = APIRouter()
 
 
 @router.post("/auth/token")
-def login(db: DB, form: OAuth2PasswordRequestForm = Depends()):
+def login(db: DB, form: Annotated[OAuth2PasswordRequestForm, Depends()]):
     name = form.username.strip()
     user = db.scalar(
         select(User).where(or_(User.email == name.lower(), User.staff_no == name))
@@ -25,11 +26,11 @@ def login(db: DB, form: OAuth2PasswordRequestForm = Depends()):
         or not passwords.verify(form.password, user.password_hash)
     ):
         raise HTTPException(401, "E-posta/sicil no veya şifre hatalı.")
-    return dict(
-        access_token=token_for(user),
-        token_type="bearer",
-        user=UserRead.model_validate(user),
-    )
+    return {
+        "access_token": token_for(user),
+        "token_type": "bearer",
+        "user": UserRead.model_validate(user),
+    }
 
 
 def write(db, row, values):

@@ -1,7 +1,13 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .animal_photos import AnimalPhoto
+    from .medical_records import MedicalRecord
 import sqlalchemy as sa
-from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from app.db import Base
 
 

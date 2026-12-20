@@ -1,12 +1,38 @@
-import re, secrets, string
+import re
+import secrets
+import string
 from datetime import UTC
 from zoneinfo import ZoneInfo
 
 IST = ZoneInfo("Europe/Istanbul")
-SHORT = "Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split()
-LONG = (
-    "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
-)
+SHORT = [
+    "Oca",
+    "Şub",
+    "Mar",
+    "Nis",
+    "May",
+    "Haz",
+    "Tem",
+    "Ağu",
+    "Eyl",
+    "Eki",
+    "Kas",
+    "Ara",
+]
+LONG = [
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık",
+]
 
 
 def local(dt):

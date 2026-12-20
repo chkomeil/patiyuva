@@ -1,11 +1,13 @@
 import logging
+
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.exceptions import RequestValidationError
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+
 from app.core.config import settings
 from app.core.security import DB
 from app.routers import (
@@ -39,7 +41,7 @@ def create_app():
         settings.environment == "production"
         and not settings.upload_dir.resolve().is_relative_to("/data")
     ):
-        logging.warning(
+        logging.getLogger(__name__).warning(
             "Mount /data and set UPLOAD_DIR=/data/uploads to persist images."
         )
     app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")

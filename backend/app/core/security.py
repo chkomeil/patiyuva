@@ -1,13 +1,15 @@
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
-from datetime import datetime, UTC, timedelta
+
+import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
-import jwt
 from pwdlib import PasswordHash
 from sqlalchemy.orm import Session
+
+from app.core.config import settings
 from app.db import get_db
 from app.models import User
-from app.core.config import settings
 
 DB = Annotated[Session, Depends(get_db)]
 passwords = PasswordHash.recommended()
@@ -17,12 +19,12 @@ STAFF_ROLES = ("staff", "vet", "admin")
 
 def token_for(user):
     return jwt.encode(
-        dict(
-            sub=user.id,
-            role=user.role,
-            exp=datetime.now(UTC)
+        {
+            "sub": user.id,
+            "role": user.role,
+            "exp": datetime.now(UTC)
             + timedelta(minutes=settings.access_token_expire_minutes),
-        ),
+        },
         settings.secret_key,
         algorithm="HS256",
     )

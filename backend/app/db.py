@@ -1,6 +1,7 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import StaticPool
+
 from app.core.config import settings
 
 
@@ -20,7 +21,10 @@ def make_engine(url):
 
         return engine
     return create_engine(
-        url, pool_pre_ping=True, connect_args={"options": "-c timezone=UTC"}
+        url,
+        hide_parameters=True,
+        pool_pre_ping=True,
+        connect_args={"options": "-c timezone=UTC"},
     )
 
 

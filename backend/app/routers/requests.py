@@ -1,11 +1,11 @@
 from fastapi import APIRouter
-from sqlalchemy import select
+
 from app.core.security import DB, staff
-from app.models import StaffRequest, User
 from app.enums import RequestType
+from app.models import StaffRequest, User
 from app.schemas import Resolve
-from app.services.common import get, Paging
-from app.services.requests import resolve, panel
+from app.services.common import Paging, get
+from app.services.requests import newest_first, panel, resolve
 
 router = APIRouter(prefix="/requests", dependencies=[staff])
 
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/requests", dependencies=[staff])
 def requests(
     db: DB, page: Paging, type: RequestType | None = None, status: str | None = None
 ):
-    q = select(StaffRequest).order_by(StaffRequest.created_at.desc(), StaffRequest.id)
+    q = newest_first()
     if type:
         q = q.where(StaffRequest.type == type)
     if status:

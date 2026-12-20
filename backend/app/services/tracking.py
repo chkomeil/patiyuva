@@ -1,5 +1,5 @@
 from app.models import Support, VolunteerRole, VolunteerShift
-from app.utils.turkish import reply_time, long_date
+from app.utils.turkish import long_date, reply_time
 
 ICONS = {
     "Beklemede": ("schedule", "pending"),
@@ -18,14 +18,14 @@ PETS = {"no": "Başka evcil hayvan yok", "yes": "Evde başka evcil hayvan var"}
 def tracking(db, row):
     category = "donation" if row.type == "contribution" else row.type
     icon, tone = ICONS.get(row.status, ("cancel", "pending"))
-    result = dict(
-        id=row.id,
-        category=category,
-        date_label=row.details.get("demo_date_label") or long_date(row.created_at),
-        status_label=row.public_status_label or row.status,
-        status_icon=row.public_status_icon or icon,
-        status_tone=row.public_status_tone or tone,
-    )
+    result = {
+        "id": row.id,
+        "category": category,
+        "date_label": row.details.get("demo_date_label") or long_date(row.created_at),
+        "status_label": row.public_status_label or row.status,
+        "status_icon": row.public_status_icon or icon,
+        "status_tone": row.public_status_tone or tone,
+    }
     if category == "donation":
         campaign = db.get(Support, row.campaign_id) if row.campaign_id else None
         return dict(
@@ -38,9 +38,11 @@ def tracking(db, row):
             note=row.public_note or row.reply or "",
         )
     result["response"] = (
-        dict(
-            author=row.reply_author, time=reply_time(row.replied_at), message=row.reply
-        )
+        {
+            "author": row.reply_author,
+            "time": reply_time(row.replied_at),
+            "message": row.reply,
+        }
         if row.reply
         else None
     )

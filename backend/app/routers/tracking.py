@@ -1,11 +1,14 @@
 from collections import deque
 from threading import Lock
 from time import monotonic
-from fastapi import APIRouter, Request, HTTPException
-from sqlalchemy import select
+
+from fastapi import APIRouter, HTTPException, Request
+
 from app.core.security import DB, Current
+from app.enums import TrackingCategory
 from app.models import StaffRequest as R
 from app.services.common import Paging
+from app.services.requests import newest_first
 from app.services.tracking import tracking
 from app.utils.phone import normalize_phone
 
@@ -30,11 +33,8 @@ def limit_ip(ip):
         times.append(now)
 
 
-from app.enums import TrackingCategory
-
-
 def records(db, page, condition, category=None):
-    q = select(R).where(condition).order_by(R.created_at.desc(), R.id)
+    q = newest_first().where(condition)
     if category:
         q = q.where(R.type == ("contribution" if category == "donation" else category))
     return [tracking(db, row) for row in page.rows(db, q)]

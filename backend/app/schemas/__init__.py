@@ -1,5 +1,6 @@
 from datetime import date
 from typing import Annotated, Literal
+
 from pydantic import (
     BaseModel,
     BeforeValidator,
@@ -12,19 +13,20 @@ from pydantic import (
     create_model,
     model_serializer,
 )
+
 from app.enums import (
-    Species,
-    Gender,
     AnimalStatus,
-    VaccineStatus,
+    Gender,
+    Housing,
     Lifestyle,
     MedicalRecordType,
-    SupportType,
+    OtherPets,
+    Species,
     SupportStatus,
+    SupportType,
     Urgency,
     UserRole,
-    Housing,
-    OtherPets,
+    VaccineStatus,
     VolunteerExperience,
 )
 

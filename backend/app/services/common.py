@@ -1,6 +1,8 @@
-from fastapi import HTTPException, Query, Depends, Response
 from typing import Annotated
-from sqlalchemy import select, func
+
+from fastapi import Depends, HTTPException, Query, Response
+from sqlalchemy import func, select
+
 from app.models import Animal
 
 

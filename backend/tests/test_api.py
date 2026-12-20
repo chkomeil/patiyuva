@@ -1,12 +1,13 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from io import BytesIO
+
 from PIL import Image
-import pytest
-from sqlalchemy import select, func
+from sqlalchemy import func, select
+
 from app.models import Animal, AnimalPhoto, MedicalRecord, StaffRequest, User
-from app.utils.turkish import short_date, long_date, reply_time, slugify, tr_lower
 from app.utils.phone import normalize_phone
-from seed import seed, DATA
+from app.utils.turkish import long_date, reply_time, short_date, slugify, tr_lower
+from seed import DATA, seed
 
 
 def test_contract(client):
@@ -58,14 +59,14 @@ def test_feature(client, auth):
 
 
 def test_roles(client, auth):
-    animal = dict(
-        name="Fındık",
-        species="dog",
-        gender="male",
-        breed="Test",
-        age_months=4,
-        status="available",
-    )
+    animal = {
+        "name": "Fındık",
+        "species": "dog",
+        "gender": "male",
+        "breed": "Test",
+        "age_months": 4,
+        "status": "available",
+    }
     for headers, status in [({}, 401), (auth("citizen"), 403), (auth(), 201)]:
         result = client.post("animals", headers=headers, json=animal)
         assert result.status_code == status, result.text
@@ -75,9 +76,11 @@ def test_roles(client, auth):
             client.post(
                 "animals/poyraz/medical-records",
                 headers=auth(role),
-                json=dict(
-                    record_type="checkup", title="Test", date_administered="2026-12-21"
-                ),
+                json={
+                    "record_type": "checkup",
+                    "title": "Test",
+                    "date_administered": "2026-12-21",
+                },
             ).status_code
             == status
         )
@@ -86,7 +89,7 @@ def test_roles(client, auth):
 def test_login(client, auth):
     for name in ["PY-1042", "ELIF.AYDIN@patiyuva.bel.tr"]:
         result = client.post(
-            "auth/token", data=dict(username=name, password="PatiYuva2026!")
+            "auth/token", data={"username": name, "password": "PatiYuva2026!"}
         ).json()
         assert result["user"]["role"] == "vet"
         assert (
@@ -97,7 +100,7 @@ def test_login(client, auth):
         )
     assert (
         client.post(
-            "auth/token", data=dict(username="PY-1042", password="wrong")
+            "auth/token", data={"username": "PY-1042", "password": "wrong"}
         ).status_code
         == 401
     )
@@ -105,15 +108,15 @@ def test_login(client, auth):
 
 
 def test_adopt(client, auth):
-    data = dict(
-        animal_id="poyraz",
-        name="Can",
-        phone="05551111111",
-        email="a@example.com",
-        housing="garden",
-        other_pets="yes",
-        consent=True,
-    )
+    data = {
+        "animal_id": "poyraz",
+        "name": "Can",
+        "phone": "05551111111",
+        "email": "a@example.com",
+        "housing": "garden",
+        "other_pets": "yes",
+        "consent": True,
+    }
     row = client.post(
         "adoption-applications", json=data, headers=auth("citizen")
     ).json()
@@ -125,13 +128,13 @@ def test_adopt(client, auth):
     assert (
         client.patch(
             f"requests/{row['id']}/resolve",
-            json=dict(status="Teslim Alındı", reply="test"),
+            json={"status": "Teslim Alındı", "reply": "test"},
             headers=auth(),
         ).status_code
         == 422
     )
     assert client.patch(
-        "animals/poyraz", json=dict(status="adopted"), headers=auth()
+        "animals/poyraz", json={"status": "adopted"}, headers=auth()
     ).is_success
     assert client.post("adoption-applications", json=data).status_code == 409
     assert len(client.get("me/requests", headers=auth("citizen")).json()) == 5
@@ -140,9 +143,12 @@ def test_adopt(client, auth):
 def test_donate(client, auth):
     row = client.post(
         "supports/mama/contributions",
-        json=dict(
-            quantity=2, anonymous=True, donor_name="", donor_email="a@example.com"
-        ),
+        json={
+            "quantity": 2,
+            "anonymous": True,
+            "donor_name": "",
+            "donor_email": "a@example.com",
+        },
     ).json()
     assert row["amount"] == 1700
     for status, total in [
@@ -153,7 +159,7 @@ def test_donate(client, auth):
         assert client.patch(
             f"requests/{row['id']}/resolve",
             headers=auth(),
-            json=dict(status=status, reply="test"),
+            json={"status": status, "reply": "test"},
         ).is_success
         assert client.get("supports/mama").json()["collected_amount"] == total
 
@@ -176,14 +182,14 @@ def test_adjust(client, auth):
     ]:
         for delta in (999, -999):
             row = client.post(
-                path + "/adjust", headers=auth(), json=dict(delta=delta)
+                path + "/adjust", headers=auth(), json={"delta": delta}
             ).json()
             assert row[field] == (row[upper] if delta > 0 else 0)
     assert (
         client.post(
             "shelters",
             headers=auth(),
-            json=dict(name="x", district="y", address="z", lat=0, lng=30),
+            json={"name": "x", "district": "y", "address": "z", "lat": 0, "lng": 30},
         ).status_code
         == 422
     )

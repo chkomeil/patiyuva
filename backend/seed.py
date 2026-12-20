@@ -1,15 +1,17 @@
 import argparse
-from datetime import datetime, date, UTC
-from sqlalchemy import delete, select, func
+from datetime import UTC, date, datetime
+
+from sqlalchemy import delete, func, select
+
 from app import models as m
-from app.db import Base, SessionLocal
 from app.core.config import settings
 from app.core.security import passwords
+from app.db import Base, SessionLocal
 from app.services.featured import clear_feature
-from app.services.search import search_text
 from app.services.requests import highest
+from app.services.search import search_text
 from app.utils.phone import normalize_phone
-from app.utils.turkish import IST, SHORT, LONG
+from app.utils.turkish import IST, LONG, SHORT
 from seed_data import DATA
 
 USERS = [

@@ -1,15 +1,16 @@
 from fastapi import HTTPException
-from sqlalchemy import select, func
+from sqlalchemy import func, select
+
 from app.models import (
     Animal,
-    Support,
     AnimalPhoto,
+    HappyTail,
     Shelter,
+    Support,
     VolunteerRole,
     VolunteerShift,
-    HappyTail,
 )
-from app.services.common import get, assign, save
+from app.services.common import assign, get, save
 from app.services.featured import clear_feature
 from app.services.search import search_text
 from app.utils.turkish import slugify
@@ -31,10 +32,14 @@ def prepare_animal(db, a):
     if not a.health_badges:
         badges = []
         if a.vaccine_status == "complete":
-            badges.append(dict(icon="verified", tone="olive", label="Aşıları Tam"))
+            badges.append({"icon": "verified", "tone": "olive", "label": "Aşıları Tam"})
         if a.is_neutered:
             badges.append(
-                dict(icon="medical_services", tone="olive", label="Kısırlaştırılmış")
+                {
+                    "icon": "medical_services",
+                    "tone": "olive",
+                    "label": "Kısırlaştırılmış",
+                }
             )
         a.health_badges = badges
     a.search_text = search_text(a)

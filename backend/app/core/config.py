@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Literal
-from pydantic import model_validator, PositiveInt
+
+from pydantic import PositiveInt, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

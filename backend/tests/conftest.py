@@ -1,12 +1,13 @@
 import os
-from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
+
 import pytest
-from sqlalchemy.orm import Session
-from fastapi.testclient import TestClient
-from alembic import command
 from alembic.config import Config
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from alembic import command
 
 temp = TemporaryDirectory()
 os.environ.update(
@@ -18,11 +19,11 @@ os.environ.update(
     SEED_USER_PASSWORD="",
 )
 from app.core.config import settings
+from app.core.security import token_for
 from app.db import Base, engine, get_db
 from app.main import create_app
-from app.routers.tracking import attempts
 from app.models import User
-from app.core.security import token_for
+from app.routers.tracking import attempts
 from seed import seed
 
 
@@ -65,7 +66,12 @@ def auth(db):
         user = db.get(
             User,
             "u-"
-            + dict(staff="selin", vet="elif", admin="admin", citizen="vatandas")[role],
+            + {
+                "staff": "selin",
+                "vet": "elif",
+                "admin": "admin",
+                "citizen": "vatandas",
+            }[role],
         )
         return {"Authorization": "Bearer " + token_for(user)}
 

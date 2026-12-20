@@ -1,18 +1,31 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
+
 from fastapi import HTTPException
-from sqlalchemy import select, Sequence
-from app.models import StaffRequest, Support, Animal, VolunteerRole, VolunteerShift
+from sqlalchemy import Sequence, func, select
+
+from app.models import Animal, StaffRequest, Support, VolunteerRole, VolunteerShift
 from app.services.common import get, save
 from app.utils.phone import normalize_phone
 from app.utils.turkish import short_date
 
-PREFIX = dict(adoption="TAL", volunteer="GNL", visit="ZYR", contribution="KTK")
+PREFIX = {"adoption": "TAL", "volunteer": "GNL", "visit": "ZYR", "contribution": "KTK"}
 STATUSES = {
     "adoption": ["Beklemede", "Onaylandı", "Randevu Verildi", "Reddedildi"],
     "volunteer": ["Beklemede", "Onaylandı", "Reddedildi"],
     "visit": ["Beklemede", "Randevu Verildi", "Reddedildi"],
     "contribution": ["Beklemede", "Teslim Alındı", "İptal Edildi"],
 }
+
+
+def newest_first():
+    # A coarse system clock can give consecutive submissions identical timestamps.
+    number = func.substr(StaffRequest.id, 5)
+    return select(StaffRequest).order_by(
+        StaffRequest.created_at.desc(),
+        func.length(number).desc(),
+        number.desc(),
+        StaffRequest.id,
+    )
 
 
 def highest(db):
@@ -90,12 +103,12 @@ def submit(db, user, kind, data, campaign_id=None):
         created_at=datetime.now(UTC),
     )
     save(db, row)
-    result = dict(
-        id=row.id,
-        status=row.status,
-        date_label=short_date(row.created_at),
-        target=target,
-    )
+    result = {
+        "id": row.id,
+        "status": row.status,
+        "date_label": short_date(row.created_at),
+        "target": target,
+    }
     if campaign_id:
         result["amount"] = amount
     return result
