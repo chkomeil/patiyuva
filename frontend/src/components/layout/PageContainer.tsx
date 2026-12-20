@@ -8,6 +8,8 @@ interface PageContainerProps {
   /** Browser tab title */
   title: string
   children: ReactNode
+  /** Minimum height of the frame; short pages (e.g. staff login) use the viewport height */
+  minHeightClassName?: string
 }
 
 /**
@@ -15,7 +17,7 @@ interface PageContainerProps {
  * Sets the document title, resets the scroll position, scrolls to #hash targets
  * and runs the GSAP entrance/scroll animations on the page's <main>.
  */
-export function PageContainer({ title, children }: PageContainerProps) {
+export function PageContainer({ title, children, minHeightClassName = 'min-h-[1024px]' }: PageContainerProps) {
   const ref = useRef<HTMLDivElement>(null)
   const ready = usePageReady()
   const { pathname, hash, key } = useLocation()
@@ -52,7 +54,7 @@ export function PageContainer({ title, children }: PageContainerProps) {
   }, [hash, key, ready])
 
   return (
-    <div ref={ref} className="min-h-[1024px] flex flex-col">
+    <div ref={ref} className={`${minHeightClassName} flex flex-col`}>
       {children}
     </div>
   )

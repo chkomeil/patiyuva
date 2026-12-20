@@ -26,9 +26,9 @@ export function AuthPage() {
   }
 
   return (
-    <PageContainer title="Personel Girişi — PatiYuva">
+    <PageContainer title="Personel Girişi — PatiYuva" minHeightClassName="min-h-screen">
       <AuthHeader />
-      <main className="flex-1 flex items-center justify-center px-md lg:px-xl py-2xl">
+      <main className="flex-1 flex items-start justify-center px-md lg:px-xl py-2xl">
         <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] bg-ivory border border-border-crisp rounded-xl overflow-hidden">
           <div className="bg-charcoal text-ivory p-xl lg:p-2xl flex flex-col justify-between gap-xl">
             <div className="flex flex-col gap-md">
