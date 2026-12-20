@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barınak Yönetim Paneli — PatiYuva</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Staff Admin Top Bar -->
+    <header class="border-b border-border-crisp bg-alabaster/80 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+            <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-xs rounded-full bg-olive-tint border border-border-crisp px-md py-xs text-charcoal">
+            <span class="material-symbols-outlined text-[15px] text-olive" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Yönetim Paneli</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <div class="hidden md:inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp px-md py-sm">
+            <span class="material-symbols-outlined text-[17px] text-olive" aria-hidden="true">account_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Vet. Dr. Elif Aydın</span>
+          </div>
+          <a href="index.html" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Siteyi Gör</span>
+          </a>
+          <a href="personel-giris.html" class="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal border border-border-crisp px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Çıkış</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl lg:py-2xl flex flex-col gap-xl">
+
+        <!-- 2. Başlık + Hızlı Ekle -->
+        <section aria-labelledby="panel-heading" class="flex flex-col lg:flex-row lg:items-end justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 id="panel-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">
+              Barınak Operasyon Merkezi
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+              Talepleri sonuçlandırın; hayvanları, acil destek kampanyalarını, barınakları, gönüllü vardiyalarını ve sitedeki içerikleri tek yerden yönetin.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm shrink-0">
+            <button type="button" data-add="campaign" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-charcoal text-charcoal px-lg py-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Yeni Kampanya</span>
+            </button>
+            <button type="button" data-add="animal" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Yeni Hayvan Ekle</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Özet Göstergeler -->
+        <section aria-label="Özet Göstergeler" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <div class="bg-ivory border border-border-crisp rounded-xl p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Bekleyen Talepler</span>
+              <span class="material-symbols-outlined text-[20px] text-terracotta" aria-hidden="true">pending_actions</span>
+            </div>
+            <span id="metric-pending" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-charcoal tabular-nums">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Sahiplenme, gönüllü, ziyaret &amp; katkı</span>
+          </div>
+          <div class="bg-ivory border border-border-crisp rounded-xl p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Kayıtlı Dostlarımız</span>
+              <span class="material-symbols-outlined text-[20px] text-olive" aria-hidden="true">pets</span>
+            </div>
+            <span id="metric-animals" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-charcoal tabular-nums">0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Yuva bekleyen dostlar</span>
+          </div>
+          <div class="bg-olive-tint border border-border-crisp rounded-xl p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Bu Ayın Hayvanı</span>
+              <span class="material-symbols-outlined text-[20px] text-olive" aria-hidden="true">star</span>
+            </div>
+            <span id="metric-aotm" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-charcoal">—</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">Ana sayfada öne çıkarılıyor</span>
+          </div>
+          <div class="bg-charcoal text-ivory rounded-xl p-lg flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-muted">Ana Acil Kampanya</span>
+              <span class="material-symbols-outlined text-[20px] text-terracotta" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <span id="metric-campaign" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ivory tabular-nums">—</span>
+            <span id="metric-campaign-label" data-design-text-token="body-sm" class="font-body text-body-sm text-olive-tint"></span>
+          </div>
+        </section>
+
+        <!-- 4. Panel Sekmeleri -->
+        <div role="tablist" aria-label="Panel Bölümleri" class="flex flex-wrap items-center gap-sm border-b border-border-crisp pb-md">
+          <button type="button" role="tab" aria-selected="true" data-panel-tab="requests" class="panel-tab inline-flex items-center gap-xs rounded-full bg-charcoal text-ivory px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Talepler &amp; Katkılar</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="animals" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Hayvanlar</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="campaigns" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek Kampanyaları</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="shelters" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Barınaklar</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="volunteer" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_1</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gönüllülük</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="tails" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Mutlu Sonlar</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="settings" class="panel-tab inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Site Ayarları</span>
+          </button>
+        </div>
+
+        <!-- SEKME 1: Talepler & Katkılar -->
+        <section data-tab-panel="requests" class="flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-xs">
+              <button type="button" data-req-filter="all" class="req-filter rounded-full bg-charcoal text-ivory px-md py-xs transition-colors duration-state-change"><span class="font-label text-label-md">Tümü</span></button>
+              <button type="button" data-req-filter="Sahiplenme" class="req-filter rounded-full bg-ivory border border-border-crisp text-charcoal px-md py-xs transition-colors duration-state-change"><span class="font-label text-label-md">Sahiplenme</span></button>
+              <button type="button" data-req-filter="Gönüllülük" class="req-filter rounded-full bg-ivory border border-border-crisp text-charcoal px-md py-xs transition-colors duration-state-change"><span class="font-label text-label-md">Gönüllülük</span></button>
+              <button type="button" data-req-filter="Ziyaret" class="req-filter rounded-full bg-ivory border border-border-crisp text-charcoal px-md py-xs transition-colors duration-state-change"><span class="font-label text-label-md">Ziyaret</span></button>
+              <button type="button" data-req-filter="Katkı" class="req-filter rounded-full bg-ivory border border-border-crisp text-charcoal px-md py-xs transition-colors duration-state-change"><span class="font-label text-label-md">Katkı / Bağış</span></button>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-muted">
+              Buradan girilen yanıtlar vatandaşın <strong>Başvuru Takip</strong> ekranında görünür. Teslim alınan katkılar kampanya ilerlemesine eklenir.
+            </span>
+          </div>
+          <div id="requests-list" class="flex flex-col gap-md"></div>
+        </section>
+
+        <!-- SEKME 2: Hayvanlar & Ayın Hayvanı -->
+        <section data-tab-panel="animals" hidden class="flex flex-col gap-xl">
+          <div class="grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-lg">
+            <div class="bg-charcoal text-ivory rounded-xl p-xl grid grid-cols-1 md:grid-cols-[200px_1fr] gap-xl items-center">
+              <img id="aotm-photo" src="assets/pamuk.png" alt="Ayın Hayvanı" class="w-full h-[180px] object-cover rounded-lg border border-dark-outline">
+              <div class="flex flex-col gap-sm">
+                <span class="inline-flex items-center gap-xs self-start rounded-full bg-ochre text-charcoal px-md py-xs">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">star</span>
+                  <span class="font-label text-label-sm">Seçili Ayın Hayvanı</span>
+                </span>
+                <h2 id="aotm-name" class="font-headline text-headline-md text-ivory"></h2>
+                <p id="aotm-desc" class="font-body text-body-md text-dark-on-surface-muted text-pretty"></p>
+                <span class="font-body text-body-sm text-dark-on-surface-muted">Listeden “Ayın Hayvanı Seç” ile değiştirebilirsiniz.</span>
+              </div>
+            </div>
+            <div class="bg-olive-tint border border-border-crisp rounded-xl p-xl flex flex-col gap-sm">
+              <span class="font-label text-label-md text-olive">Dostlarımız • Haftanın Hikayesi</span>
+              <h2 id="story-title" class="font-headline text-headline-md text-charcoal"></h2>
+              <p id="story-note" class="font-body text-body-md text-charcoal text-pretty"></p>
+              <button type="button" id="edit-story-btn" class="mt-auto self-start inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-charcoal text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span><span>Hikayeyi Düzenle</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+            <h2 class="font-title text-title-lg text-charcoal">Barınaktaki Dostlarımız</h2>
+            <div class="flex flex-col sm:flex-row gap-sm">
+              <input id="animal-search" type="search" placeholder="İsim, ırk veya kayıt no..." aria-label="Hayvan ara" class="rounded-full bg-ivory border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0">
+              <select id="animal-status-filter" aria-label="Durum filtresi" class="rounded-full bg-ivory border border-border-crisp pl-md pr-xl py-sm font-label text-label-md text-charcoal focus:border-charcoal focus:ring-0">
+                <option value="all">Durum: Tümü</option>
+                <option>Sahiplenilebilir</option><option>Tedavide</option><option>Rezerve</option><option>Sahiplenildi</option>
+              </select>
+              <select id="animal-shelter-filter" aria-label="Barınak filtresi" class="rounded-full bg-ivory border border-border-crisp pl-md pr-xl py-sm font-label text-label-md text-charcoal focus:border-charcoal focus:ring-0"></select>
+              <button type="button" data-add="animal" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span><span>Yeni Hayvan</span>
+              </button>
+            </div>
+          </div>
+          <div id="animals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg"></div>
+        </section>
+
+        <!-- SEKME 3: Acil Destek Kampanyaları -->
+        <section data-tab-panel="campaigns" hidden class="flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-charcoal">Acil Destek Kampanyaları</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted">“Yayında” olanlar ana sayfadaki Acil Destek Bildirimleri’nde ve Acil Destek sayfasında görünür. Ana kampanya, Acil Destek sayfasının başında gösterilir.</p>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <select id="campaign-status-filter" aria-label="Kampanya durumu" class="rounded-full bg-ivory border border-border-crisp pl-md pr-xl py-sm font-label text-label-md text-charcoal focus:border-charcoal focus:ring-0">
+                <option value="all">Durum: Tümü</option><option>Yayında</option><option>Taslak</option><option>Tamamlandı</option>
+              </select>
+              <button type="button" data-add="campaign" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span><span>Yeni Kampanya</span>
+              </button>
+            </div>
+          </div>
+          <div id="campaigns-list" class="grid grid-cols-1 xl:grid-cols-2 gap-lg"></div>
+        </section>
+
+        <!-- SEKME 4: Barınaklar -->
+        <section data-tab-panel="shelters" hidden class="flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-charcoal">Barınaklar</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Ana sayfadaki haritada ve Dostlarımız sayfasındaki “Sana En Yakın Barınak” aramasında kullanılır.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm shrink-0">
+              <button type="button" id="download-shelters-json" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-charcoal text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span><span>JSON İndir</span>
+              </button>
+              <button type="button" data-add="shelter" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add_location_alt</span><span>Yeni Barınak</span>
+              </button>
+            </div>
+          </div>
+          <div id="shelters-list" class="flex flex-col gap-md"></div>
+        </section>
+
+        <!-- SEKME 5: Gönüllülük -->
+        <section data-tab-panel="volunteer" hidden class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-start">
+          <div class="bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-charcoal">Gönüllü Rolleri</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted">Gönüllü başvuru formundaki “Hangi alanda destek olmak istersin?” seçenekleri.</p>
+              </div>
+              <button type="button" data-add="role" class="shrink-0 inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span><span>Rol Ekle</span>
+              </button>
+            </div>
+            <div id="roles-list" class="flex flex-col gap-sm"></div>
+          </div>
+          <div class="bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-lg text-charcoal">Hafta Sonu Vardiyaları</h2>
+                <p class="font-body text-body-sm text-light-on-surface-muted">Ana sayfadaki gönüllü takvimi ve başvuru sayfasındaki kontenjanlar.</p>
+              </div>
+              <button type="button" data-add="shift" class="shrink-0 inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span><span>Vardiya Ekle</span>
+              </button>
+            </div>
+            <div id="shifts-list" class="flex flex-col gap-sm"></div>
+          </div>
+        </section>
+
+        <!-- SEKME 6: Mutlu Sonlar -->
+        <section data-tab-panel="tails" hidden class="flex flex-col gap-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-charcoal">Yuvasına Kavuşan Dostlarımız</h2>
+              <p class="font-body text-body-sm text-light-on-surface-muted">Dostlarımız sayfasındaki “Mutlu Sonlar” şeridi ve ana sayfadaki aile yorumu.</p>
+            </div>
+            <button type="button" data-add="tail" class="shrink-0 inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-md py-sm font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span><span>Mutlu Son Ekle</span>
+            </button>
+          </div>
+          <div id="tails-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg"></div>
+        </section>
+
+        <!-- SEKME 7: Site Ayarları -->
+        <section data-tab-panel="settings" hidden class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-xl items-start">
+          <form id="settings-form" class="bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-md">
+            <h2 class="font-title text-title-lg text-charcoal">Ziyaret Saatleri &amp; Genel Bilgiler</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-charcoal">Hafta İçi Ziyaret Saatleri</span>
+                <input name="weekdayHours" type="text" required class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-charcoal">Hafta Sonu Ziyaret Saatleri</span>
+                <input name="weekendHours" type="text" required class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs sm:col-span-2">
+                <span class="font-label text-label-md text-charcoal">Ziyaret Notu</span>
+                <textarea name="visitNote" rows="2" class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0"></textarea>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-charcoal">Bu Ay Sahiplendirilen Dost Sayısı</span>
+                <input name="monthlyAdoptions" type="number" min="0" class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal tabular-nums focus:border-charcoal focus:ring-0">
+                <span class="font-body text-body-sm text-light-on-surface-muted">“Bu ay 14 yeni yuva” ifadelerinde gösterilir.</span>
+              </label>
+            </div>
+            <div class="flex justify-end pt-sm border-t border-border-crisp">
+              <button type="submit" class="inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span><span>Ayarları Kaydet</span>
+              </button>
+            </div>
+          </form>
+          <div class="bg-olive-tint border border-border-crisp rounded-xl p-xl flex flex-col gap-sm">
+            <h3 class="font-title text-title-lg text-charcoal">Bu ayarlar nerede görünür?</h3>
+            <ul class="flex flex-col gap-xs font-body text-body-sm text-charcoal list-disc pl-lg">
+              <li>Ana sayfadaki “Hafta Sonu Barınak Ziyaretine Bekleriz” bölümü</li>
+              <li>Ziyaret randevu ekranları</li>
+              <li>Ana sayfa ve Dostlarımız’daki aylık sahiplendirme sayısı</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Ortak Düzenleme Penceresi (tüm ekleme/düzenleme formları JS ile burada üretilir) -->
+    <div id="editor-modal" hidden class="fixed inset-0 z-50 bg-charcoal/40 backdrop-blur-sm flex items-center justify-center p-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="editor-title" class="w-full max-w-[680px] max-h-[92vh] bg-ivory border border-border-crisp rounded-xl flex flex-col overflow-hidden">
+        <div class="flex items-start justify-between gap-md p-xl pb-md border-b border-border-crisp">
+          <div class="flex flex-col gap-xs">
+            <span id="editor-eyebrow" class="font-label text-label-sm text-olive"></span>
+            <h2 id="editor-title" class="font-headline text-headline-md text-charcoal"></h2>
+          </div>
+          <button type="button" id="editor-close" aria-label="Kapat" class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-alabaster border border-border-crisp text-charcoal hover:border-charcoal shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="editor-form" class="flex flex-col min-h-0">
+          <div id="editor-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-md p-xl overflow-y-auto"></div>
+          <div class="flex flex-wrap items-center justify-between gap-sm px-xl py-md border-t border-border-crisp bg-alabaster">
+            <button type="button" id="editor-delete" hidden class="inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-primary hover:text-light-primary text-light-on-surface-muted px-md py-sm font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete</span><span>Sil</span>
+            </button>
+            <div class="flex items-center gap-sm ml-auto">
+              <button type="button" id="editor-cancel" class="rounded-full bg-ivory border border-border-crisp px-lg py-sm font-label text-label-lg text-charcoal">Vazgeç</button>
+              <button type="submit" class="inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover px-lg py-sm font-label text-label-lg text-charcoal">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span><span id="editor-submit-label">Kaydet</span>
+              </button>
+            </div>
+          </div>
+        </form>
+        <datalist id="ed-photo-list"></datalist>
+      </div>
+    </div>
+
+    <!-- Bildirim -->
+    <div id="panel-toast" hidden role="status" aria-live="polite" class="fixed bottom-lg right-lg z-[60] inline-flex items-center gap-sm rounded-full bg-charcoal text-ivory px-lg py-sm font-label text-label-md shadow-lg"></div>
+
+  </div>
+
+  <script src="assets/js/barinak-paneli.js"></script>
+
+
+  <script src="assets/js/site.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body></html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatiYuva — Belediye Hayvan Barınağı ve Sahiplendirme Platformu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Yükleme ekranı: sayfa yalnızca #page-loader ile açılır; animasyonlar yükleme bitince başlar (assets/js/page-loader.js).
+       patiyuvaReady(fn): fn'i yükleme bittiğinde çalıştırır (motion.js ve paw-trail.js kullanır). -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){var r=d.documentElement;r.classList.add('is-loading');if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('motion-pending');window.patiyuvaReady=function(fn){if(!r.classList.contains('is-loading'))fn();else d.addEventListener('patiyuva:loaded',function(){fn()},{once:true})}})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <!-- Yükleme ekranı -->
+  <div id="page-loader" aria-live="polite">
+    <div class="page-loader__inner">
+      <span class="page-loader__paw" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><ellipse cx="12" cy="15.6" rx="5" ry="4.2"/><ellipse cx="5.6" cy="9.6" rx="2" ry="2.6"/><ellipse cx="9.6" cy="5.8" rx="2" ry="2.7"/><ellipse cx="14.4" cy="5.8" rx="2" ry="2.7"/><ellipse cx="18.4" cy="9.6" rx="2" ry="2.6"/></svg>
+      </span>
+      <span class="page-loader__brand">PatiYuva</span>
+      <span class="page-loader__text">Dostlarımız hazırlanıyor…</span>
+      <div class="page-loader__track" role="progressbar" aria-label="Sayfa yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="page-loader__bar" data-loader-bar></span>
+      </div>
+      <span class="page-loader__pct" data-loader-pct>%0</span>
+    </div>
+  </div>
+  <script src="assets/js/page-loader.js"></script>
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Minimalist Navigation Bar -->
+    <header class="border-b border-border-crisp bg-alabaster/80 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <!-- Left: Serif wordmark + minimal paw emblem -->
+        <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+        </a>
+
+        <!-- Center: Editorial navigation links -->
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-xl">
+          <a href="dostlarimiz.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımız</span>
+          </a>
+          <a href="acil-destek.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek</span>
+          </a>
+          <a href="#surec" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Süreç Nasıl İşler?</span>
+          </a>
+        </nav>
+
+        <!-- Right: Staff Login & Phone-Based Application Tracking -->
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="personel-giris.html" data-component-id="button-secondary" data-component- data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Personel Girişi</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="basvuru-takip.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuru Takip</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl pt-lg pb-2xl lg:pt-lg lg:pb-3xl flex flex-col gap-3xl">
+
+        <!-- 2. Reference-Inspired Centered Botanical Hero Section -->
+        <section aria-labelledby="hero-heading" class="relative flex flex-col items-center -mb-md">
+          <!-- Dekoratif pati izleri: solda yukarıdan aşağı, sağda aşağıdan yukarı (S çizgisi) -->
+          <svg class="paw-trail paw-trail--left" data-paw-trail data-paw-dir="down" viewBox="0 0 180 290" aria-hidden="true" focusable="false"><path d="M150 6 C50 40 170 130 96 160 S14 250 34 284"/></svg>
+          <svg class="paw-trail paw-trail--right" data-paw-trail data-paw-dir="up" viewBox="0 0 180 290" aria-hidden="true" focusable="false"><path d="M30 6 C130 40 10 130 84 160 S166 250 146 284"/></svg>
+          <!-- Centered Giant Headline -->
+          <div class="flex flex-col items-center text-center max-w-5xl mx-auto relative z-10 mb-[28px]">
+            <!-- COMPONENT: typography-display -->
+            <h1 id="hero-heading" data-motion="type" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-[44px] sm:text-[66px] lg:text-[92px] leading-none tracking-tight font-bold text-charcoal text-balance">Dostlarımız İçin<br>Sıcak Bir Yuva</h1>
+          </div>
+
+          <!-- Asymmetric 3-Column Banner Strip with Fixed-Width Animal Figures Anchored Inside Each Card -->
+          <div data-motion="off" class="hero-strip w-full grid grid-cols-1 md:grid-cols-[1fr_1.5fr_1fr] rounded-xl border border-border-crisp relative z-20">
+            <!-- Left Mint Block + Fixed-Width Anchored Puppy Figure -->
+            <div class="relative bg-olive-tint text-charcoal px-xl py-2xl flex flex-col items-center justify-center text-center gap-sm rounded-none md:rounded-l-xl">
+              <div class="hero-fig hero-fig--photo pointer-events-none z-20" style="--fig-w:260px;--fig-y:48px">
+                <img src="assets/hero-lokum.png" alt="Barınak dostumuz Lokum" class="w-full h-auto block">
+              </div>
+
+              <div class="relative z-10 flex items-center gap-sm">
+                <span data-design-text-token="headline-lg" class="font-headline text-[32px] leading-[39px] lg:text-[41px] lg:leading-[48px] tracking-[-0.75px] font-semibold text-charcoal tabular-nums" data-count-up>48+</span>
+                <div class="flex items-center -space-x-2">
+                  <img src="assets/poyraz.png" alt="Poyraz" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
+                  <img src="assets/tarcin.png" alt="Tarçın" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
+                  <span class="w-[37px] h-[37px] rounded-full bg-charcoal text-ivory inline-flex items-center justify-center font-label text-[14px] font-semibold border-2 border-ivory">+</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="relative z-10 font-body text-[15px] leading-[21px] text-charcoal max-w-[276px]">
+                Yeni yuvasını bekleyen sağlıklı ve aşılı dostumuz
+              </p>
+            </div>
+
+            <!-- Center Wider Deep Forest Green CTA Block + Fixed-Width Anchored Transparent Video -->
+            <div class="relative order-first md:order-none bg-charcoal text-ivory px-xl py-2xl flex flex-col items-center justify-center text-center gap-md rounded-t-xl md:rounded-none">
+              <div class="hero-fig hero-fig--video aspect-[4/3] pointer-events-none z-20 bg-transparent" style="--fig-w:640px;--fig-y:145px">
+                <video data-kopek-video muted playsinline preload="none" aria-label="Barınak dostumuz Poyraz videosu" class="w-full h-full object-cover object-bottom bg-transparent">
+                  <!-- Safari: şeffaf HEVC (.mov). Chrome/Firefox bu türü desteklemediği için atlar ve WebM'i (VP9 alfa) seçer. -->
+                  <source src="assets/kopek-seffaf.mov" type="video/quicktime">
+                  <source src="assets/kopek-seffaf.webm" type="video/webm">
+                </video>
+              </div>
+
+              <p data-design-text-token="title-lg" data-motion="blur-in" class="relative z-10 font-body text-[20px] leading-[26px] md:text-[22px] md:leading-[29px] tracking-[-0.2px] font-semibold text-ivory">
+                Güvenli ve Şeffaf<br>Sahiplendirme
+              </p>
+              <a href="dostlarimiz.html" class="btn-vip relative z-10 group inline-flex items-center gap-sm rounded-full text-charcoal pl-lg pr-xs py-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal">
+                <span data-design-text-token="label-lg" class="btn-vip__label font-label text-[16px] leading-[23px] font-semibold">Dostlarımızı Keşfet</span>
+                <span class="btn-vip__icon inline-flex items-center justify-center w-[37px] h-[37px] rounded-full text-charcoal">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </span>
+              </a>
+            </div>
+
+            <!-- Right Mint Block + Fixed-Width Anchored Cat Figure -->
+            <div class="relative bg-olive-tint text-charcoal px-xl py-2xl flex flex-col items-center justify-center text-center gap-sm rounded-b-xl md:rounded-bl-none md:rounded-r-xl max-md:border-t max-md:border-charcoal/15">
+              <div class="hero-fig hero-fig--photo pointer-events-none z-20" style="--fig-w:260px;--fig-y:49px">
+                <img src="assets/hero-tarcin.png" alt="Barınak dostumuz Tarçın" class="w-full h-auto block">
+              </div>
+
+              <div class="relative z-10 flex items-center gap-xs">
+                <span data-design-text-token="headline-lg" class="font-headline text-[32px] leading-[39px] lg:text-[41px] lg:leading-[48px] tracking-[-0.75px] font-semibold text-charcoal tabular-nums" data-count-up>124</span>
+                <span class="material-symbols-outlined text-[28px] text-terracotta" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p data-design-text-token="body-sm" class="relative z-10 font-body text-[15px] leading-[21px] text-charcoal max-w-[276px]">
+                Mutlu sahiplendirme ve düzenli gönüllü desteği
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Tactile Filter Bar & 4. Animal Discovery Grid -->
+        <section id="dostlarimiz" aria-labelledby="discovery-heading" class="flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="discovery-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">Yuva Bekleyen Dostlarımız</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Tüm sağlık kontrolleri belediye veteriner hekimlerimizce düzenli olarak yapılmaktadır.</p>
+            </div>
+            <span id="results-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">6 dostumuz listeleniyor</span>
+          </div>
+
+          <!-- Tactile Filter Bar -->
+          <div class="bg-ivory border border-border-crisp rounded-lg p-md flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+            <!-- Species pill toggles -->
+            <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Tür filtresi">
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-species="all" aria-pressed="true" type="button" class="species-toggle inline-flex items-center rounded-full bg-charcoal text-ivory px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tümü</span>
+              </button>
+
+              <button data-component-id="chip-action-unselected" data-component-type="chip" data-component-variant="filter" data-species="dog" aria-pressed="false" type="button" class="species-toggle inline-flex items-center rounded-full bg-alabaster border border-border-crisp text-charcoal hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Köpek</span>
+              </button>
+
+              <button data-component-id="chip-action-unselected" data-component-type="chip" data-component-variant="filter" data-species="cat" aria-pressed="false" type="button" class="species-toggle inline-flex items-center rounded-full bg-alabaster border border-border-crisp text-charcoal hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Kedi</span>
+              </button>
+            </div>
+
+            <!-- Compact dropdowns + minimal search input -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <label for="age-filter" class="sr-only">Yaş</label>
+              <select id="age-filter" class="rounded-full bg-alabaster border border-border-crisp text-charcoal font-label text-label-md pl-md pr-xl py-sm focus:border-charcoal focus:ring-0">
+                <option value="all">Yaş: Tümü</option>
+                <option value="young">0–1 Yaş</option>
+                <option value="adult">2–3 Yaş</option>
+                <option value="senior">4+ Yaş</option>
+              </select>
+
+              <label for="status-filter" class="sr-only">Durum</label>
+              <select id="status-filter" class="rounded-full bg-alabaster border border-border-crisp text-charcoal font-label text-label-md pl-md pr-xl py-sm focus:border-charcoal focus:ring-0">
+                <option value="all">Durum: Tümü</option>
+                <option value="available">Sahiplenilebilir</option>
+                <option value="treatment">Tedavide</option>
+              </select>
+
+              <!-- COMPONENT: searchbar-standard -->
+              <form id="animal-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full sm:w-[220px]">
+                <input id="search-input-01" type="search" aria-label="İsim veya ırk ara" placeholder="İsim veya ırk ara..." class="w-full rounded-full bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-sm pl-md pr-2xl py-sm focus:border-charcoal focus:ring-0">
+                <button type="submit" aria-label="Ara" class="absolute right-md inline-flex items-center text-light-on-surface-muted hover:text-charcoal">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 4. Animal Discovery Grid (3 columns on desktop) -->
+          <div id="animal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+            <!-- Card 1: Poyraz -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="adult" data-status="available" data-name="poyraz golden kırması" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=poyraz" class="animal-name-link">Poyraz</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Golden Kırması • 2 Yaş</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">medical_services</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kısırlaştırılmış</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2 Yaş</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=poyraz" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Tarçın -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="young" data-status="available" data-name="tarçın tekir kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/tarcin.png" alt="Tarçın, pencere kenarında oturan sarman tekir kedi" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=tarcin" class="animal-name-link">Tarçın</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Tekir • 1 Yaş</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">shield</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">İç/Dış Parazit</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1 Yaş</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=tarcin" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Maviş -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="adult" data-status="treatment" data-name="maviş ankara kırması kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/mavis.png" alt="Maviş, yün örtü üzerinde dinlenen gri tüylü kedi" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=mavis" class="animal-name-link">Maviş</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Ankara Kırması • 3 Yaş</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-ochre" aria-hidden="true">healing</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kontrol Altında</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3 Yaş</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=mavis" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Lokum -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="young" data-status="available" data-name="lokum anadolu çoban kırması yavru köpek" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/lokum.png" alt="Lokum, meraklı bakışlı genç Anadolu çoban kırması köpek" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=lokum" class="animal-name-link">Lokum</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Anadolu Kırması • 8 Aylık</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">favorite</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Sosyal</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">8 Aylık</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=lokum" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Zeytin -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="adult" data-status="available" data-name="zeytin smokin kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/zeytin.png" alt="Zeytin, meşe bank üzerinde oturan siyah beyaz smokin kedi" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=zeytin" class="animal-name-link">Zeytin</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Smokin • 2 Yaş</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">medical_services</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kısırlaştırılmış</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2 Yaş</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=zeytin" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: Boncuk -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="senior" data-status="treatment" data-name="boncuk teriyer kırması köpek" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/boncuk.png" alt="Boncuk, dokuma kilim üzerinde oturan kahverengi teriyer kırması köpek" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=boncuk" class="animal-name-link">Boncuk</a></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Teriyer Kırması • 4 Yaş</p>
+                  </header>
+                  <div class="flex flex-wrap gap-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-ochre" aria-hidden="true">healing</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Diş Tedavisi</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">medical_services</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kısırlaştırılmış</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span class="material-symbols-outlined text-[14px] text-light-on-surface-muted" aria-hidden="true">schedule</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4 Yaş</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between">
+                  <a href="hayvan-detay.html?id=boncuk" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 4.5. Editorial Spotlight: Haftanın Dostu (Pamuk) -->
+        <section aria-labelledby="featured-friend-heading" class="bg-olive-tint border border-border-crisp rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-stretch">
+          <div class="relative min-h-[280px] bg-light-surface-container-low">
+            <img src="assets/pamuk.png" alt="Haftanın dostu Pamuk, beyaz teriyer kırması" class="w-full h-full object-cover">
+            <span class="glass-tag glass-tag--star absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">star</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Haftanın Öne Çıkan Dostu</span></span>
+          </div>
+          <div class="p-xl lg:p-2xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 id="featured-friend-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal"><a href="hayvan-detay.html?id=pamuk" class="animal-name-link">Pamuk</a> ile Tanışın</h2>
+                <span class="inline-flex items-center rounded-full bg-olive text-ivory px-md py-xs shrink-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-charcoal text-pretty">
+                Sakin mizacı, tam tuvalet eğitimi ve insanlarla kurduğu sıcak bağ sayesinde ilk kez köpek sahiplenecek aileler için ideal bir yol arkadaşı.
+              </p>
+              <div class="bg-ivory border border-border-crisp rounded-lg p-md flex items-center gap-md">
+                <span class="material-symbols-outlined text-[20px] text-olive shrink-0" aria-hidden="true">format_quote</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">
+                  “Sabahları kapıda kuyruk sallayarak bekler, akşamları ise sessizce yanınızda uyur.” — Bakıcı Selin K.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-md pt-md border-t border-light-outline-strong">
+              <a href="dostlarimiz.html" class="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tüm Dostlarımızı Gör</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="hayvan-detay.html?id=pamuk" class="group inline-flex items-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pamuk’u İncele</span>
+                <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Sahiplenme Süreci Nasıl İşler? -->
+        <section id="surec" aria-labelledby="process-heading" class="flex flex-col gap-xl pt-lg border-t border-border-crisp">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="process-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">Sahiplenme Süreci Nasıl İşler?</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Şeffaf, güvenli ve veteriner hekim onaylı 4 adımda yeni dostunuzla buluşun.</p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-olive">Ortalama Süre: 2–3 Gün</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-olive-tint text-charcoal">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pets</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">1. Tanış &amp; Seç</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">Yaşam tarzına uygun dostumuzu online profillerden veya barınağımızda görerek seç.</p>
+              </div>
+            </div>
+
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-olive-tint text-charcoal">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">2. Ön Görüşme</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">Gönüllü ve veteriner ekibimizle ev ortamı ve bakım rutini hakkında kısa bir sohbet yap.</p>
+              </div>
+            </div>
+
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-olive-tint text-charcoal">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">3. Sağlık &amp; Çip Onayı</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">Tüm aşıları, mikroçip kaydı ve güncel sağlık karnesi şeffaf biçimde tarafına teslim edilir.</p>
+              </div>
+            </div>
+
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-olive-tint text-charcoal">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home_health</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">4. Sıcak Yuva &amp; Takip</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">İlk 30 gün ücretsiz belediye veterineri danışmanlığıyla uyum sürecini birlikte izliyoruz.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shelter Visit Callout Strip -->
+          <div class="bg-charcoal text-ivory rounded-xl p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
+            <div class="flex items-start sm:items-center gap-md">
+              <span class="inline-flex items-center justify-center w-2xl h-2xl rounded-full bg-dark-surface-container-low text-olive-tint shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-ivory">Hafta Sonu Barınak Ziyaretine Bekleriz</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Her gün 10:00 – 17:30 arası açık • Ücretsiz otopark ve veteriner hekim danışmanlığı</p>
+              </div>
+            </div>
+            <a href="hayvan-detay.html" class="group inline-flex items-center justify-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Ziyaret Randevusu Al</span>
+              <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. Compact "Acil Destek Bildirimleri" Strip -->
+        <section id="acil-destek" aria-labelledby="urgent-heading" class="flex flex-col gap-lg pt-lg border-t border-border-crisp">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="urgent-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Acil Destek Bildirimleri</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Barınağımızın güncel mama ve klinik ihtiyaçlarına doğrudan katkı sağlayabilirsiniz.</p>
+            </div>
+            <a href="acil-destek.html" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Tüm İhtiyaçları Gör</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <!-- Urgent Card 1 -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-hover relative bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md justify-between">
+              <header class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center rounded-full bg-ochre text-charcoal px-sm py-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Kritik</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">36 / 50 Paket</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal"><a href="acil-destek.html?kampanya=mama" class="card-link">Yavru Köpek Kuru Mama İhtiyacı</a></h3>
+              <footer class="flex flex-col gap-xs">
+                <div class="w-full h-sm bg-light-surface-container-low rounded-full overflow-hidden">
+                  <div data-progress class="h-full bg-ochre rounded-full w-[72%]"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">%72 tamamlandı</span>
+              </footer>
+            </article>
+
+            <!-- Urgent Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-hover relative bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md justify-between">
+              <header class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center rounded-full bg-ochre-tint border border-ochre text-charcoal px-sm py-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Acil</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">18 / 40 Doz</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal"><a href="acil-destek.html?kampanya=asi" class="card-link">Kış Dönemi Karma Aşı &amp; Parazit Stoğu</a></h3>
+              <footer class="flex flex-col gap-xs">
+                <div class="w-full h-sm bg-light-surface-container-low rounded-full overflow-hidden">
+                  <div data-progress class="h-full bg-terracotta rounded-full w-[45%]"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">%45 tamamlandı</span>
+              </footer>
+            </article>
+
+            <!-- Urgent Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-hover relative bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md justify-between">
+              <header class="flex items-center justify-between gap-sm">
+                <span class="inline-flex items-center rounded-full bg-olive-tint border border-olive text-olive px-sm py-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Devam Ediyor</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">22 / 25 Seans</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal"><a href="acil-destek.html?kampanya=ortopedi" class="card-link">Ortopedik Muayene &amp; Bakım Desteği</a></h3>
+              <footer class="flex flex-col gap-xs">
+                <div class="w-full h-sm bg-light-surface-container-low rounded-full overflow-hidden">
+                  <div data-progress class="h-full bg-olive rounded-full w-[88%]"></div>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">%88 tamamlandı</span>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Volunteer & Happy Tails Community Bento -->
+        <section aria-label="Gönüllülük ve Mutlu Sonlar" class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-lg items-stretch">
+          <!-- Left: Weekly Volunteer Shifts -->
+          <div class="bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-olive">Gönüllü Takvimi</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Hafta Sonu Pati Gönüllüsü Ol</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Sahiplendiremesen bile yürüyüşlere ve sosyalleşme saatlerine katılarak dostlarımıza destek olabilirsin.</p>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md rounded-lg bg-alabaster border border-border-crisp px-md py-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-olive" aria-hidden="true">directions_walk</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal">Cumartesi Sabah Yürüyüşü (10:00)</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">3 Kontenjan</span>
+              </div>
+              <div class="flex items-center justify-between gap-md rounded-lg bg-alabaster border border-border-crisp px-md py-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[18px] text-olive" aria-hidden="true">brush</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal">Pazar Tüy Bakımı &amp; Oyun (14:00)</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">5 Kontenjan</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-end pt-md border-t border-border-crisp">
+              <a href="gonullu-basvuru.html" class="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Gönüllü Başvurusu Yap</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Happy Tails Quote Card -->
+          <div class="bg-olive-tint border border-border-crisp rounded-xl p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex items-center -space-x-2">
+                <img src="assets/poyraz-yuruyus.png" alt="Karamel" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+                <img src="assets/tarcin.png" alt="Badem" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+                <img src="assets/poyraz-dinlenme.png" alt="Duman" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-charcoal tabular-nums">Bu ay 14 yeni yuva</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-charcoal text-pretty">
+              “PatiYuva’dan sahiplendiğimiz Karamel evimizin neşesi oldu. Tüm aşı ve danışmanlık süreci harikaydı.”
+            </p>
+            <div class="flex items-center justify-between gap-md pt-md border-t border-light-outline-strong">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal">— Demir Ailesi</span>
+              <a href="dostlarimiz.html" class="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımızı Keşfet</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. İzmir Barınak Haritası -->
+        <section id="barinaklar" aria-labelledby="shelters-heading" data-shelter-scope class="flex flex-col gap-lg pt-lg border-t border-border-crisp">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-olive">Barınak Noktalarımız</span>
+            <h2 id="shelters-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">İzmir’deki Barınaklarımız</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Şehrin farklı mahallelerindeki barınaklarımızı haritada gör, sana en yakın olanı ziyaret et.</p>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-lg items-stretch">
+            <div data-shelter-map data-motion="off" class="shelter-map h-[360px] lg:h-[420px]" role="region" aria-label="İzmir barınak haritası"></div>
+            <ul data-shelter-list class="flex flex-col gap-sm" aria-label="Barınak listesi"></ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimalist Civic Footer -->
+    <footer class="border-t border-border-crisp bg-alabaster">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">PatiYuva</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">• Belediye Hayvan Barınağı ve Sahiplendirme Platformu</span>
+        </div>
+        <div class="flex items-center gap-lg text-light-on-surface-muted">
+          <a href="dostlarimiz.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Sahiplendirme Rehberi</span>
+          </a>
+          <a href="gonullu-basvuru.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Gönüllülük</span>
+          </a>
+          <a href="#surec" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">İletişim</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const speciesButtons = document.querySelectorAll('.species-toggle');
+      const ageFilter = document.getElementById('age-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const searchInput = document.getElementById('search-input-01');
+      const searchForm = document.getElementById('animal-search-form');
+      const cards = document.querySelectorAll('.animal-card');
+      const resultsCount = document.getElementById('results-count');
+
+      let activeSpecies = 'all';
+
+      function applyFilters() {
+        const ageVal = ageFilter ? ageFilter.value : 'all';
+        const statusVal = statusFilter ? statusFilter.value : 'all';
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchSpecies = activeSpecies === 'all' || card.dataset.species === activeSpecies;
+          const matchAge = ageVal === 'all' || card.dataset.age === ageVal;
+          const matchStatus = statusVal === 'all' || card.dataset.status === statusVal;
+          const matchQuery = !query || (card.dataset.name && card.dataset.name.includes(query));
+
+          const show = matchSpecies && matchAge && matchStatus && matchQuery;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = visible + ' dostumuz listeleniyor';
+        }
+      }
+
+      speciesButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSpecies = btn.dataset.species || 'all';
+          speciesButtons.forEach((other) => {
+            const isActive = other === btn;
+            other.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              other.classList.remove('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+              other.classList.add('bg-charcoal', 'text-ivory');
+            } else {
+              other.classList.remove('bg-charcoal', 'text-ivory');
+              other.classList.add('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (ageFilter) ageFilter.addEventListener('change', applyFilters);
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="assets/js/site.js"></script>
+  <script>
+    // Barınak haritası ayarları — Google anahtarı girilince harita Google Maps'e geçer
+    window.PATIYUVA_CONFIG = {
+      googleMapsApiKey: '',
+      sheltersUrl: 'assets/data/barinaklar.json' // admin panelinin yönettiği liste (ör. /api/shelters)
+    };
+  </script>
+  <script src="assets/js/shelter-map.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+  <script src="assets/js/paw-trail.js"></script>
+</body></html>

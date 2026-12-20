@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Başvuru ve Katkı Takip — PatiYuva</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Shared Navigation Bar with Blur -->
+    <header class="border-b border-border-crisp bg-alabaster/80 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-xl">
+          <a href="dostlarimiz.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımız</span>
+          </a>
+          <a href="acil-destek.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek</span>
+          </a>
+          <a href="index.html#surec" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Süreç Nasıl İşler?</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button id="staff-login-trigger" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Personel Girişi</span>
+          </button>
+
+          <a href="basvuru-takip.html" aria-current="page" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuru Takip</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl pt-xl pb-3xl flex flex-col gap-2xl">
+
+        <!-- 2. Phone Number Lookup Banner (No Login Required) -->
+        <section aria-labelledby="tracking-heading" class="bg-ivory border border-border-crisp rounded-xl p-xl lg:p-2xl grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-xl items-center">
+          <div class="flex flex-col gap-md">
+            <div class="inline-flex items-center gap-xs self-start rounded-full bg-olive-tint text-charcoal px-md py-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">phone_iphone</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Üyeliksiz &amp; Şifresiz Sorgulama</span>
+            </div>
+            <h1 id="tracking-heading" data-design-text-token="display-lg" class="font-headline text-headline-lg-mobile lg:text-display-lg text-charcoal text-balance">
+              Başvuru ve Katkılarını Takip Et
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty">
+              Sahiplenme, gönüllülük veya destek formlarında paylaştığın telefon numaranı yaz; tüm taleplerinin durumunu, barınak ekibimizin yanıtlarını ve katkı geçmişini tek yerden gör.
+            </p>
+          </div>
+
+          <div class="bg-alabaster border border-border-crisp rounded-xl p-lg flex flex-col gap-md">
+            <form id="lookup-form" class="flex flex-col gap-sm">
+              <label for="phone-lookup-input" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Telefon Numaran</label>
+              <div class="flex flex-col sm:flex-row gap-sm">
+                <input id="phone-lookup-input" type="tel" value="0532 480 19 24" placeholder="05XX XXX XX XX" required class="flex-1 rounded-full bg-ivory border border-border-crisp px-lg py-sm font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:border-charcoal focus:ring-0 tabular-nums">
+                <button type="submit" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sorgula</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-xs pt-xs border-t border-border-crisp">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Hızlı dene:</span>
+              <button type="button" data-demo-phone="0532 480 19 24" class="demo-phone-btn rounded-full bg-ivory border border-border-crisp hover:border-charcoal px-sm py-xs font-label text-label-sm text-charcoal tabular-nums transition-colors duration-state-change">
+                0532 480 19 24 (Kayıtlı)
+              </button>
+              <button type="button" data-demo-phone="0555 000 00 00" class="demo-phone-btn rounded-full bg-ivory border border-border-crisp hover:border-charcoal px-sm py-xs font-label text-label-sm text-light-on-surface-muted tabular-nums transition-colors duration-state-change">
+                0555 000 00 00 (Kayıt Yok)
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Categorized Results & Staff Responses -->
+        <section id="results-section" aria-label="Talep ve Katkı Sonuçları" class="flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">
+                <span id="queried-phone-label" class="tabular-nums">0532 480 19 24</span> Numarasına Ait Kayıtlar
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Kategorilere göre filtreleyerek yanıtları ve geçmiş katkıları inceleyebilirsin.</p>
+            </div>
+            <span id="total-records-badge" data-design-text-token="label-md" class="font-label text-label-md text-olive tabular-nums">4 kayıt bulundu</span>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap items-center gap-sm" role="tablist" aria-label="Kayıt kategorileri">
+            <button type="button" data-cat="all" aria-selected="true" class="cat-tab rounded-full bg-charcoal text-ivory px-lg py-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Tümü (4)</span>
+            </button>
+            <button type="button" data-cat="adoption" aria-selected="false" class="cat-tab rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Sahiplenme Talepleri (1)</span>
+            </button>
+            <button type="button" data-cat="volunteer" aria-selected="false" class="cat-tab rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Gönüllü Başvuruları (1)</span>
+            </button>
+            <button type="button" data-cat="donation" aria-selected="false" class="cat-tab rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Bağış &amp; Katkı Geçmişi (2)</span>
+            </button>
+            <button type="button" data-cat="visit" aria-selected="false" class="cat-tab rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Ziyaret Randevuları (0)</span>
+            </button>
+          </div>
+
+          <!-- Records List -->
+          <div id="records-list" class="flex flex-col gap-lg">
+
+            <!-- Record 1: Adoption Request with Staff Reply -->
+            <article data-category="adoption" class="record-card bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-lg">
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-olive-tint text-charcoal px-md py-xs">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pets</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenme Talebi</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">#SHP-2026-1042 • 14 Aralık 2026</span>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start rounded-full bg-olive text-ivory px-md py-xs">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ön Onay Verildi</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <img src="assets/poyraz.png" alt="Poyraz" class="w-3xl h-3xl rounded-lg object-cover border border-border-crisp shrink-0">
+                  <div class="flex flex-col gap-xs">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=poyraz" class="animal-name-link">Poyraz</a> (Golden Kırması • 2 Yaş)</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Apartman dairesi • Bahçeye erişim • İlk görüşme talebi</p>
+                  </div>
+                </div>
+                <a href="hayvan-detay.html?id=poyraz" class="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Dost Profilini Gör</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <!-- Staff Response Box -->
+              <div class="bg-alabaster border border-border-crisp rounded-lg p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center gap-xs text-olive">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mark_chat_read</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Barınak Ekibi Yanıtı — Vet. Hekim Ahmet Y.</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">15 Aralık • 11:20</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal text-pretty">
+                  “Başvurunuz olumlu değerlendirildi. Bu Cumartesi 11:00’de Poyraz ile tanışma ve bahçe yürüyüşü için barınağımıza bekleriz.”
+                </p>
+              </div>
+            </article>
+
+            <!-- Record 2: Volunteer Application -->
+            <article data-category="volunteer" class="record-card bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-lg">
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-light-surface-container-low text-charcoal px-md py-xs">
+                    <span class="material-symbols-outlined text-[15px] text-olive" aria-hidden="true">volunteer_activism</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Gönüllü Başvurusu</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">#GNL-2026-4812 • 16 Aralık 2026</span>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start rounded-full bg-ochre-tint border border-ochre text-charcoal px-md py-xs">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Oryantasyon Bekleniyor</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Köpek Yürüyüşü &amp; Sosyalleşme — Cumartesi Sabah</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Seçilen Vardiya: Cumartesi 10:00 – 13:00</p>
+              </div>
+
+              <div class="bg-alabaster border border-border-crisp rounded-lg p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-sm">
+                  <span class="inline-flex items-center gap-xs text-olive">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mark_chat_read</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Gönüllü Koordinatörü — Selin K.</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">16 Aralık • 16:45</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal text-pretty">
+                  “Kaydınız alındı. Cumartesi saat 09:45’te danışma masasında 15 dakikalık kısa oryantasyonumuz olacak.”
+                </p>
+              </div>
+            </article>
+
+            <!-- Record 3: Donation / Contribution 1 -->
+            <article data-category="donation" class="record-card bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-md">
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-terracotta-tint text-charcoal px-md py-xs">
+                    <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">inventory_2</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Katkı Geçmişi</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">#BGS-2026-8831 • 08 Aralık 2026</span>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start rounded-full bg-olive text-ivory px-md py-xs">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">task_alt</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Teslim Alındı</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Yavru Köpek Kuru Mama İhtiyacı — 2 Paket (15 kg)</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Barınak deposuna teslim edildi • Yavru bakım ünitesinde kullanılıyor.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Record 4: Donation / Contribution 2 -->
+            <article data-category="donation" class="record-card bg-ivory border border-border-crisp rounded-xl p-xl flex flex-col gap-md">
+              <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-terracotta-tint text-charcoal px-md py-xs">
+                    <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">vaccines</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Katkı Geçmişi</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">#BGS-2026-7410 • 22 Kasım 2026</span>
+                </div>
+                <span class="inline-flex items-center gap-xs self-start rounded-full bg-olive text-ivory px-md py-xs">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">task_alt</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Uygulandı</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Kış Dönemi Karma Aşı Desteği — 2 Doz</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted"><a href="hayvan-detay.html?id=lokum" class="animal-name-link">Lokum</a> ve <a href="hayvan-detay.html?id=tarcin" class="animal-name-link">Tarçın</a> isimli dostlarımızın aşı takviminde kullanıldı.</p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Empty State ("Henüz Bir Kaydınız Yok") -->
+          <div id="empty-state" hidden class="bg-ivory border border-border-crisp rounded-xl p-2xl flex flex-col items-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-3xl h-3xl rounded-full bg-olive-tint text-charcoal">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">inbox</span>
+            </span>
+            <div class="flex flex-col gap-xs max-w-md">
+              <h3 id="empty-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Henüz Başvuru veya Katkı Kaydınız Yok</h3>
+              <p id="empty-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                Bu telefon numarasıyla eşleşen bir talep veya destek geçmişi bulunamadı. Yeni bir başvuru oluşturarak hemen başlayabilirsin.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-sm pt-sm">
+              <a href="dostlarimiz.html" class="inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımızı Keşfet</span>
+              </a>
+              <a href="gonullu-basvuru.html" class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-charcoal text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Gönüllü Ol</span>
+              </a>
+              <a href="acil-destek.html" class="inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-charcoal text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek Ol</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Shared Civic Footer -->
+    <footer class="border-t border-border-crisp bg-alabaster">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">PatiYuva</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">• Belediye Hayvan Barınağı ve Sahiplendirme Platformu</span>
+        </div>
+        <div class="flex items-center gap-lg text-light-on-surface-muted">
+          <a href="dostlarimiz.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Sahiplendirme Rehberi</span>
+          </a>
+          <a href="gonullu-basvuru.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Gönüllülük</span>
+          </a>
+          <a href="index.html#surec" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">İletişim</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Staff-Only Login Modal -->
+  <div id="staff-modal" hidden class="fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="staff-modal-title" class="bg-ivory border border-border-crisp rounded-xl max-w-md w-full p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-olive-tint text-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <h2 id="staff-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Personel Girişi</h2>
+        </div>
+        <button id="staff-close-btn" type="button" aria-label="Kapat" class="w-xl h-xl rounded-full bg-alabaster border border-border-crisp text-charcoal inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">
+        Bu alan yalnızca belediye barınak görevlileri ve veteriner hekimler içindir. Vatandaşlar başvuru takibini telefon numarasıyla yapabilir.
+      </p>
+      <form id="staff-form" class="flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="staff-id" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Kurum Sicil / E-posta</label>
+          <input id="staff-id" type="text" required placeholder="personel@patiyuva.bel.tr" class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0">
+        </div>
+        <div class="flex flex-col gap-xs">
+          <label for="staff-pass" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Şifre</label>
+          <input id="staff-pass" type="password" required placeholder="••••••••" class="rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0">
+        </div>
+        <button type="submit" class="rounded-full bg-charcoal text-ivory px-lg py-sm font-label text-label-lg hover:bg-olive transition-colors duration-state-change">
+          Yönetim Paneline Gir
+        </button>
+        <a href="personel-giris.html" class="text-center font-label text-label-sm text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">Tam Personel Giriş Sayfasına Git</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lookupForm = document.getElementById('lookup-form');
+      const phoneInput = document.getElementById('phone-lookup-input');
+      const queriedLabel = document.getElementById('queried-phone-label');
+      const totalBadge = document.getElementById('total-records-badge');
+      const recordsList = document.getElementById('records-list');
+      const emptyState = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptyDesc = document.getElementById('empty-desc');
+      const catTabs = document.querySelectorAll('.cat-tab');
+      const recordCards = document.querySelectorAll('.record-card');
+
+      let activePhoneHasRecords = true;
+      let activeCat = 'all';
+
+      function renderState() {
+        const phoneVal = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : '0532 480 19 24';
+        if (queriedLabel) queriedLabel.textContent = phoneVal;
+
+        const normalized = phoneVal.replace(/\s+/g, '');
+        activePhoneHasRecords = normalized === '05324801924';
+
+        let visibleCount = 0;
+        if (activePhoneHasRecords) {
+          recordCards.forEach((card) => {
+            const match = activeCat === 'all' || card.dataset.category === activeCat;
+            card.hidden = !match;
+            if (match) visibleCount += 1;
+          });
+        } else {
+          recordCards.forEach((card) => { card.hidden = true; });
+        }
+
+        if (totalBadge) {
+          totalBadge.textContent = activePhoneHasRecords
+            ? visibleCount + ' kayıt gösteriliyor'
+            : '0 kayıt bulundu';
+        }
+
+        if (visibleCount === 0) {
+          if (recordsList) recordsList.hidden = true;
+          if (emptyState) emptyState.hidden = false;
+          if (emptyTitle && emptyDesc) {
+            if (!activePhoneHasRecords) {
+              emptyTitle.textContent = 'Henüz Başvuru veya Katkı Kaydınız Yok';
+              emptyDesc.textContent = 'Bu telefon numarasıyla eşleşen bir talep veya destek geçmişi bulunamadı. Yeni bir başvuru oluşturarak hemen başlayabilirsin.';
+            } else {
+              emptyTitle.textContent = 'Bu Kategoride Henüz Kaydınız Yok';
+              emptyDesc.textContent = 'Seçtiğin kategoriye ait bir başvuru veya randevu bulunmuyor. Diğer sekmelere geçebilir veya yeni bir talep oluşturabilirsin.';
+            }
+          }
+        } else {
+          if (recordsList) recordsList.hidden = false;
+          if (emptyState) emptyState.hidden = true;
+        }
+      }
+
+      if (lookupForm) {
+        lookupForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          renderState();
+        });
+      }
+
+      document.querySelectorAll('.demo-phone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (phoneInput) phoneInput.value = btn.dataset.demoPhone || '';
+          renderState();
+        });
+      });
+
+      catTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat || 'all';
+          catTabs.forEach((other) => {
+            const isSelected = other === tab;
+            other.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              other.classList.remove('bg-ivory', 'border', 'border-border-crisp', 'hover:border-light-outline-strong', 'text-charcoal');
+              other.classList.add('bg-charcoal', 'text-ivory');
+            } else {
+              other.classList.remove('bg-charcoal', 'text-ivory');
+              other.classList.add('bg-ivory', 'border', 'border-border-crisp', 'hover:border-light-outline-strong', 'text-charcoal');
+            }
+          });
+          renderState();
+        });
+      });
+
+      // Staff Modal
+      const staffBtn = document.getElementById('staff-login-trigger');
+      const staffModal = document.getElementById('staff-modal');
+      const staffClose = document.getElementById('staff-close-btn');
+      if (staffBtn && staffModal) {
+        staffBtn.addEventListener('click', () => { staffModal.hidden = false; });
+      }
+      const staffForm = document.getElementById('staff-form');
+      if (staffForm) { staffForm.addEventListener('submit', (e) => { e.preventDefault(); window.location.href = 'barinak-paneli.html'; }); }
+      if (staffClose && staffModal) {
+        staffClose.addEventListener('click', () => { staffModal.hidden = true; });
+        staffModal.addEventListener('click', (e) => { if (e.target === staffModal) staffModal.hidden = true; });
+      }
+    })();
+  </script>
+
+
+  <script src="assets/js/site.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+[
+  { "id": "bornova",   "name": "Bornova Pati Evi",         "district": "Bornova · Erzene",     "lat": 38.4622, "lng": 27.2196, "address": "Erzene Mah., Bornova / İzmir" },
+  { "id": "karsiyaka", "name": "Karşıyaka Sahil Barınağı", "district": "Karşıyaka · Bostanlı", "lat": 38.4565, "lng": 27.0985, "address": "Bostanlı Mah., Karşıyaka / İzmir" },
+  { "id": "konak",     "name": "Konak Can Dostlar Yuvası", "district": "Konak · Göztepe",      "lat": 38.3985, "lng": 27.0820, "address": "Göztepe Mah., Konak / İzmir" },
+  { "id": "buca",      "name": "Buca Kozağaç Barınağı",    "district": "Buca · Kozağaç",       "lat": 38.3755, "lng": 27.1830, "address": "Kozağaç Mah., Buca / İzmir" },
+  { "id": "cigli",     "name": "Çiğli Ataşehir Pati Köyü", "district": "Çiğli · Ataşehir",     "lat": 38.4990, "lng": 27.0580, "address": "Ataşehir Mah., Çiğli / İzmir" }
+]

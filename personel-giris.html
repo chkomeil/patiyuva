@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personel Girişi — PatiYuva</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="border-b border-border-crisp bg-alabaster/80 backdrop-blur-md">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+        </a>
+
+        <div class="flex items-center gap-sm">
+          <a href="basvuru-takip.html" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuru Takip</span>
+          </a>
+          <a href="index.html" class="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Siteye Dön</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Auth Container -->
+    <main class="flex-1 flex items-center justify-center px-md lg:px-xl py-2xl">
+      <div class="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] bg-ivory border border-border-crisp rounded-xl overflow-hidden">
+
+        <!-- Left Editorial Info Panel -->
+        <div class="bg-charcoal text-ivory p-xl lg:p-2xl flex flex-col justify-between gap-xl">
+          <div class="flex flex-col gap-md">
+            <span class="inline-flex items-center gap-xs self-start rounded-full bg-olive-tint text-charcoal px-md py-xs">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Yetkili Personel Portalı</span>
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-ivory text-balance">
+              Barınak Yönetim ve Değerlendirme Paneli
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">
+              Yalnızca belediye barınak veterinerleri ve koordinatörleri içindir. Tek ekrandan tüm sahiplenme ve gönüllü süreçlerini yönetin.
+            </p>
+          </div>
+
+          <ul class="flex flex-col gap-md">
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-terracotta shrink-0 mt-xs" aria-hidden="true">assignment_turned_in</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-ivory">Talep Görüntüleme ve Sonuçlandırma</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Sahiplenme, gönüllülük ve ziyaret başvurularını yanıtlayın.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-olive-tint shrink-0 mt-xs" aria-hidden="true">pets</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-ivory">Yeni Dost Ekleme ve Durum Güncelleme</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Barınağa yeni gelen dostlarımızı dakikalar içinde yayınlayın.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-ochre shrink-0 mt-xs" aria-hidden="true">star</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-ivory">Ayın Hayvanını Seçme</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">Ana sayfada öne çıkarılacak dostumuzu tek tıkla belirleyin.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline p-md flex items-center justify-between gap-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Vatandaş veya gönüllü müsünüz?</span>
+            <a href="basvuru-takip.html" class="inline-flex items-center gap-xs text-olive-tint hover:text-ivory transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Numara ile Takip</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Login Form -->
+        <div class="p-xl lg:p-2xl flex flex-col justify-center gap-xl">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Personel Girişi</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">
+              Kurumsal e-posta adresiniz veya personel sicil numaranız ile oturum açın.
+            </p>
+          </div>
+
+          <form id="staff-login-form" class="flex flex-col gap-lg">
+            <div class="flex flex-col gap-xs">
+              <label for="staff-email" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Personel E-posta veya Sicil No</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">badge</span>
+                <input id="staff-email" type="text" value="elif.aydin@patiyuva.bel.tr" required placeholder="ad.soyad@patiyuva.bel.tr" class="w-full rounded-lg bg-alabaster border border-border-crisp pl-2xl pr-md py-sm font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:border-charcoal focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <label for="staff-password" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Şifre</label>
+                <button type="button" id="forgot-trigger" class="text-light-primary hover:text-charcoal transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Şifremi Unuttum</span>
+                </button>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="staff-password" type="password" value="••••••••••" required placeholder="••••••••" class="w-full rounded-lg bg-alabaster border border-border-crisp pl-2xl pr-2xl py-sm font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:border-charcoal focus:ring-0">
+                <button type="button" id="toggle-password" aria-label="Şifreyi göster veya gizle" class="absolute right-md top-1/2 -translate-y-1/2 text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-md">
+              <label class="inline-flex items-center gap-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-border-crisp text-charcoal focus:ring-charcoal">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Bu cihazda oturumu açık tut</span>
+              </label>
+            </div>
+
+            <div id="forgot-notice" hidden class="rounded-lg bg-olive-tint border border-border-crisp p-md flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-olive shrink-0" aria-hidden="true">info</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">Şifre sıfırlama bağlantısı için Bilgi İşlem Koordinatörlüğü (#1042) ile iletişime geçin.</span>
+            </div>
+
+            <a href="barinak-paneli.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-md transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Panele Giriş Yap</span>
+            </a>
+          </form>
+
+          <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Örnek Demo: Vet. Dr. Elif Aydın</span>
+            <a href="barinak-paneli.html" class="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Panele Doğrudan Geç</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('staff-login-form');
+      const pwdInput = document.getElementById('staff-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const forgotBtn = document.getElementById('forgot-trigger');
+      const forgotNotice = document.getElementById('forgot-notice');
+
+      if (toggleBtn && pwdInput && toggleIcon) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = pwdInput.type === 'password';
+          pwdInput.type = isHidden ? 'text' : 'password';
+          toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      if (forgotBtn && forgotNotice) {
+        forgotBtn.addEventListener('click', () => {
+          forgotNotice.hidden = !forgotNotice.hidden;
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          window.location.href = 'barinak-paneli.html';
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="assets/js/site.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body></html>

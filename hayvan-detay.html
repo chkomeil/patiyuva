@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poyraz — Hayvan Detay ve Sahiplenme Başvurusu | PatiYuva</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Minimalist Navigation Bar (verbatim shell parity) -->
+    <header class="border-b border-border-crisp bg-alabaster sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-xl">
+          <a href="dostlarimiz.html" class="text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımız</span>
+          </a>
+          <a href="acil-destek.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek</span>
+          </a>
+          <a href="index.html#surec" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Süreç Nasıl İşler?</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="personel-giris.html" data-component-id="button-secondary" data-component- data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Personel Girişi</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="basvuru-takip.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuru Takip</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl lg:py-2xl flex flex-col gap-xl">
+
+        <!-- Contextual Back Navigation & Breadcrumb -->
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-border-crisp">
+          <a href="dostlarimiz.html" class="group inline-flex items-center gap-sm text-charcoal hover:text-light-primary transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+            <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:-translate-x-xs" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tüm Dostlarımıza Dön</span>
+          </a>
+
+          <div class="flex items-center gap-sm text-light-on-surface-muted">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Dostlarımız</span>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-name" data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal">Poyraz</span>
+            <span aria-hidden="true">•</span>
+            <span id="breadcrumb-code" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Kayıt #PY-204</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Detail & Application Layout (7 cols left / 5 cols right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-xl items-start">
+
+          <!-- Left Column: Photo Gallery, Profile, Story & Medical Records -->
+          <div class="lg:col-span-7 flex flex-col gap-xl">
+
+            <!-- Editorial Photo Gallery -->
+            <section aria-label="Fotoğraf galerisi" class="flex flex-col gap-md">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low border border-border-crisp rounded-lg overflow-hidden">
+                <img id="main-gallery-photo" src="assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10" data-auto-status><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span id="detail-status" data-design-text-token="label-sm" data-tag-label class="font-label text-label-sm">Sahiplenilebilir</span></span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-md">
+                <button type="button" data-src="assets/poyraz.png" data-alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" aria-pressed="true" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border-2 border-charcoal bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="assets/poyraz.png" alt="Poyraz avlu portresi" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-src="assets/poyraz-yuruyus.png" data-alt="Poyraz, güneşli belediye parkında tasmasıyla yürüyüş yaparken" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="assets/poyraz-yuruyus.png" alt="Poyraz yürüyüşte" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-src="assets/poyraz-dinlenme.png" data-alt="Poyraz, meşe bankın üzerinde dinlenen yakın plan portre" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="assets/poyraz-dinlenme.png" alt="Poyraz dinlenirken" class="w-full h-full object-cover">
+                </button>
+              </div>
+            </section>
+
+            <!-- Animal Title & Summary -->
+            <section aria-labelledby="animal-name-heading" class="flex flex-col gap-lg">
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-md">
+                  <h1 id="animal-name-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">Poyraz</h1>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Merkez Belediye Barınağı • Bölüm B</span>
+                </div>
+                <p id="detail-subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted">Golden Kırması • Erkek • 2 Yaş • 24 kg</p>
+              </div>
+
+              <!-- 4-Column Crisp Attribute Strip -->
+              <div class="bg-ivory border border-border-crisp rounded-lg grid grid-cols-2 sm:grid-cols-4">
+                <div class="p-md border-b sm:border-b-0 border-r border-border-crisp flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Aşı Durumu</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-olive">Tam</span>
+                </div>
+                <div class="p-md border-b sm:border-b-0 sm:border-r border-border-crisp flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Kısırlaştırma</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal">Yapıldı</span>
+                </div>
+                <div class="p-md border-r border-border-crisp flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Karakter</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal">Sakin &amp; Sosyal</span>
+                </div>
+                <div class="p-md flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Ev Uyumu</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-charcoal">Çocuk &amp; Kedi Dostu</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Editorial Story -->
+            <section aria-labelledby="story-heading" class="flex flex-col gap-md">
+              <h2 id="story-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Poyraz’ın Hikayesi</h2>
+              <div id="detail-story" class="flex flex-col gap-md max-w-prose">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-charcoal text-pretty">
+                  Poyraz, altı ay önce park kenarında bulunduktan sonra belediye veteriner ekibimiz tarafından koruma altına alındı. İlk günden bu yana insanlarla kurduğu sıcak iletişim ve tasma eğitimine hızlı uyumuyla barınak gönüllülerimizin en sevdiği dostlarından biri haline geldi.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  Sabah yürüyüşlerini çok seviyor, ancak ev içinde son derece sakin ve sessiz bir karaktere sahip. Düzenli yürüyüş imkanı sunabilen apartman dairelerine veya bahçeli evlere kolaylıkla uyum sağlayabilir.
+                </p>
+              </div>
+            </section>
+
+            <!-- Veterinary & Care Records -->
+            <section aria-labelledby="medical-heading" class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <h2 id="medical-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal">Veteriner Sağlık &amp; Bakım Kaydı</h2>
+              <div class="flex flex-col divide-y divide-border-crisp">
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-olive" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">Karma ve Kuduz Aşıları</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">14 Kasım 2026</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-olive" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">Kısırlaştırma Operasyonu</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">03 Ekim 2026</span>
+                </div>
+                <div class="py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-[18px] text-olive" aria-hidden="true">verified</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal">Mikroçip &amp; Belediye Kimlik Kaydı</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">TR-34-009482</span>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Adoption Application Form -->
+          <aside class="lg:col-span-5 flex flex-col gap-md lg:sticky lg:top-[100px]">
+            <section aria-labelledby="application-heading" class="bg-ivory border border-border-crisp rounded-lg p-xl flex flex-col gap-lg">
+              <div class="flex flex-col gap-xs">
+                <h2 id="application-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Sahiplenme Başvurusu</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                  Ön başvurunuz barınak ekibimiz tarafından 48 saat içinde değerlendirilerek sizinle iletişime geçilir.
+                </p>
+              </div>
+
+              <form id="adoption-form" class="flex flex-col gap-md">
+                <div class="flex flex-col gap-xs">
+                  <label for="applicant-name" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
+                  <input id="applicant-name" name="name" type="text" required placeholder="Örn. Zeynep Kaya" class="w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div class="flex flex-col gap-xs">
+                    <label for="applicant-phone" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Telefon Numaranız</label>
+                    <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" class="w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-xs">
+                    <label for="applicant-email" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
+                    <input id="applicant-email" name="email" type="email" required placeholder="zeynep@ornek.com" class="w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0">
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label for="housing-type" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Yaşadığınız Konut Tipi</label>
+                  <select id="housing-type" name="housing" class="w-full rounded-md bg-alabaster border border-border-crisp text-charcoal font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0">
+                    <option value="apartment">Apartman Dairesi</option>
+                    <option value="garden">Bahçeli Ev</option>
+                    <option value="detached">Müstakil Ev</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Evde Başka Evcil Hayvan Var mı?</span>
+                  <div class="grid grid-cols-2 gap-sm">
+                    <label class="flex items-center gap-sm rounded-md bg-alabaster border border-border-crisp px-md py-sm cursor-pointer hover:border-light-outline-strong">
+                      <input type="radio" name="other_pets" value="no" checked class="text-charcoal focus:ring-charcoal border-light-outline-strong">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">Hayır, yok</span>
+                    </label>
+                    <label class="flex items-center gap-sm rounded-md bg-alabaster border border-border-crisp px-md py-sm cursor-pointer hover:border-light-outline-strong">
+                      <input type="radio" name="other_pets" value="yes" class="text-charcoal focus:ring-charcoal border-light-outline-strong">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">Evet, var</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <label id="reason-label" for="adoption-reason" data-design-text-token="label-md" class="font-label text-label-md text-charcoal">Neden Poyraz’ı Sahiplenmek İstiyorsunuz?</label>
+                  <textarea id="adoption-reason" name="reason" rows="3" placeholder="Günlük yaşam düzeniniz ve beklentileriniz hakkında kısa bir not..." class="w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0"></textarea>
+                </div>
+
+                <label class="flex items-start gap-sm cursor-pointer pt-xs">
+                  <input type="checkbox" required class="mt-xs rounded-sm border-light-outline-strong text-charcoal focus:ring-charcoal">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Belediye sahiplendirme koşullarını ve ön görüşme sürecini okudum, onaylıyorum.</span>
+                </label>
+
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-xs inline-flex items-center justify-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-md transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuruyu Gönder</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </form>
+
+              <!-- Interactive Submission Confirmation -->
+              <div id="application-success" hidden class="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
+                <div class="flex items-center gap-sm text-olive">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvurunuz Alındı</span>
+                </div>
+                <p id="success-detail-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">
+                  Poyraz için sahiplenme ön başvurunuz belediye barınak ekibimize iletildi. En kısa sürede telefonla randevu için dönüş yapılacaktır.
+                </p>
+              </div>
+            </section>
+
+            <div class="px-sm flex items-start gap-sm text-light-on-surface-muted">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                Tüm sahiplendirme işlemleri ücretsizdir. Ön onay sonrasında barınağımızda tanışma görüşmesi düzenlenir.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimalist Civic Footer (verbatim shell parity) -->
+    <footer class="border-t border-border-crisp bg-alabaster">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">PatiYuva</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">• Belediye Hayvan Barınağı ve Sahiplendirme Platformu</span>
+        </div>
+        <div class="flex items-center gap-lg text-light-on-surface-muted">
+          <a href="dostlarimiz.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Sahiplendirme Rehberi</span>
+          </a>
+          <a href="gonullu-basvuru.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Gönüllülük</span>
+          </a>
+          <a href="index.html#surec" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">İletişim</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const profiles = {
+        poyraz: {
+          name: 'Poyraz', code: 'Kayıt #PY-204', status: 'Sahiplenilebilir',
+          subtitle: 'Golden Kırması • Erkek • 2 Yaş • 24 kg',
+          photos: ['assets/poyraz.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Poyraz, altı ay önce park kenarında bulunduktan sonra belediye veteriner ekibimiz tarafından koruma altına alındı. İlk günden bu yana insanlarla kurduğu sıcak iletişim ve tasma eğitimine hızlı uyumuyla barınak gönüllülerimizin en sevdiği dostlarından biri haline geldi.',
+          story2: 'Sabah yürüyüşlerini çok seviyor, ancak ev içinde son derece sakin ve sessiz bir karaktere sahip. Düzenli yürüyüş imkanı sunabilen apartman dairelerine veya bahçeli evlere kolaylıkla uyum sağlayabilir.'
+        },
+        tarcin: {
+          name: 'Tarçın', code: 'Kayıt #PY-209', status: 'Sahiplenilebilir',
+          subtitle: 'Tekir Kedi • Dişi • 1 Yaş • 3.8 kg',
+          photos: ['assets/tarcin.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Tarçın, güneşli pencere kenarlarında uyumayı ve kucakta mırlamayı çok seven uysal bir tekir kedi. Barınağımızdaki sosyalleşme sürecinde apartman hayatına ve kum eğitimine tamamen uyum sağladı.',
+          story2: 'İç ve dış parazit uygulamaları ile temel aşıları eksiksiz tamamlandı. Sakin yapısıyla çocuklu aileler ve ilk kez kedi sahiplenecekler için harika bir yol arkadaşıdır.'
+        },
+        mavis: {
+          name: 'Maviş', code: 'Kayıt #PY-214', status: 'Tedavide',
+          subtitle: 'Ankara Kırması • Dişi • 3 Yaş • 4.1 kg',
+          photos: ['assets/mavis.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Maviş, badem gözlü ve oldukça zarif bir kedi. Veteriner ekibimizin kontrolü altında rutin bakım sürecini tamamlıyor ve evdeki sakin köşelerde kitap akşamlarına eşlik etmeyi bekliyor.',
+          story2: 'Tüm aşıları tamdır; düzenli oyun saatlerinde tüy oyuncaklarla vakit geçirmekten büyük keyif alır. Ön sahiplenme başvurusu ile tanışma randevusu oluşturabilirsiniz.'
+        },
+        lokum: {
+          name: 'Lokum', code: 'Kayıt #PY-218', status: 'Sahiplenilebilir',
+          subtitle: 'Anadolu Çoban Kırması • Erkek • 8 Aylık • 14 kg',
+          photos: ['assets/lokum.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Lokum, meraklı bakışlarıyla herkesin kalbini kazanan enerjik bir yavru. Temel itaat komutlarını hızla öğreniyor ve açık hava oyunlarına bayılıyor.',
+          story2: 'İlk aşıları tamamlandı ve diğer köpeklerle sosyalleşmesi çok güçlü. Bahçeli bir evde veya aktif doğa yürüyüşleri sunabilecek bir aileyle çok mutlu olacaktır.'
+        },
+        zeytin: {
+          name: 'Zeytin', code: 'Kayıt #PY-223', status: 'Sahiplenilebilir',
+          subtitle: 'Smokin Kedi • Erkek • 2 Yaş • 4.3 kg',
+          photos: ['assets/zeytin.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Zeytin, siyah beyaz tüyleri ve meraklı bakışlarıyla barınağımızın en cana yakın dostlarından biri. Kısırlaştırma ve aşı süreçleri tamamlanmış olup yuvasını bekliyor.',
+          story2: 'İnsanlarla hızla bağ kurar, sakin bir ev düzenine kısa sürede alışır.'
+        },
+        boncuk: {
+          name: 'Boncuk', code: 'Kayıt #PY-227', status: 'Tedavide',
+          subtitle: 'Teriyer Kırması • Dişi • 4 Yaş • 9 kg',
+          photos: ['assets/boncuk.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Boncuk, diş bakım tedavisi başarıyla devam eden sevecen ve oyuncu bir teriyer kırması. Kısa yürüyüşlerden ve dokuma kilim üzerinde dinlenmekten çok hoşlanıyor.',
+          story2: 'Kısırlaştırılmış ve aşıları günceldir; apartman yaşamına rahatlıkla uyum sağlayabilecek olgunlukta bir dosttur.'
+        },
+        pamuk: {
+          name: 'Pamuk', code: 'Kayıt #PY-201', status: 'Sahiplenilebilir',
+          subtitle: 'Beyaz Teriyer Kırması • Dişi • 2 Yaş • 8.5 kg',
+          photos: ['assets/pamuk.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          story1: 'Haftanın öne çıkan dostu Pamuk, sakin mizacı, tam tuvalet eğitimi ve insanlarla kurduğu sıcak bağ sayesinde ilk kez köpek sahiplenecek aileler için ideal bir yol arkadaşı.',
+          story2: 'Sabahları kapıda kuyruk sallayarak bekler, akşamları ise sessizce yanınızda uyur. Tüm veteriner kontrolleri ve mikroçip kaydı hazırdır.'
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const pid = (params.get('id') || '').toLowerCase();
+      const activeProfile = profiles[pid];
+      if (activeProfile) {
+        document.title = activeProfile.name + ' — Hayvan Detay ve Sahiplenme Başvurusu | PatiYuva';
+        const bName = document.getElementById('breadcrumb-name');
+        const bCode = document.getElementById('breadcrumb-code');
+        const hName = document.getElementById('animal-name-heading');
+        const dSub = document.getElementById('detail-subtitle');
+        const dStatus = document.getElementById('detail-status');
+        const sHead = document.getElementById('story-heading');
+        const sWrap = document.getElementById('detail-story');
+        const rLabel = document.getElementById('reason-label');
+        const sMsg = document.getElementById('success-detail-msg');
+        if (bName) bName.textContent = activeProfile.name;
+        if (bCode) bCode.textContent = activeProfile.code;
+        if (hName) hName.textContent = activeProfile.name;
+        if (dSub) dSub.textContent = activeProfile.subtitle;
+        if (dStatus) dStatus.textContent = activeProfile.status;
+        if (sHead) sHead.textContent = activeProfile.name + ' — Hikayesi';
+        if (rLabel) rLabel.textContent = 'Neden ' + activeProfile.name + ' için Sahiplenme Başvurusu Yapıyorsunuz?';
+        if (sMsg) sMsg.textContent = activeProfile.name + ' için sahiplenme ön başvurunuz belediye barınak ekibimize iletildi. En kısa sürede telefonla randevu için dönüş yapılacaktır.';
+        if (sWrap) {
+          const ps = sWrap.querySelectorAll('p');
+          if (ps[0]) ps[0].textContent = activeProfile.story1;
+          if (ps[1]) ps[1].textContent = activeProfile.story2;
+        }
+        const mPhoto = document.getElementById('main-gallery-photo');
+        if (mPhoto) {
+          mPhoto.src = activeProfile.photos[0];
+          mPhoto.alt = activeProfile.name;
+        }
+        document.querySelectorAll('.gallery-thumb').forEach((th, idx) => {
+          const pUrl = activeProfile.photos[idx] || activeProfile.photos[0];
+          th.dataset.src = pUrl;
+          th.dataset.alt = activeProfile.name;
+          const img = th.querySelector('img');
+          if (img) {
+            img.src = pUrl;
+            img.alt = activeProfile.name;
+          }
+        });
+      }
+
+      const mainPhoto = document.getElementById('main-gallery-photo');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          if (mainPhoto && thumb.dataset.src) {
+            mainPhoto.src = thumb.dataset.src;
+            mainPhoto.alt = thumb.dataset.alt || mainPhoto.alt;
+          }
+          thumbs.forEach((other) => {
+            const active = other === thumb;
+            other.setAttribute('aria-pressed', String(active));
+            other.classList.toggle('border-2', active);
+            other.classList.toggle('border-charcoal', active);
+            other.classList.toggle('border', !active);
+            other.classList.toggle('border-border-crisp', !active);
+          });
+        });
+      });
+
+      const form = document.getElementById('adoption-form');
+      const successBox = document.getElementById('application-success');
+      if (form && successBox) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          successBox.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+  <script src="assets/js/site.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body></html>

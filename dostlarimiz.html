@@ -1,0 +1,1006 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dostlarımız — PatiYuva Belediye Hayvan Barınağı</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
+  <style>.motion-pending main{visibility:hidden}</style>
+  <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
+</head>
+<body class="bg-alabaster text-charcoal font-body antialiased selection:bg-terracotta-tint selection:text-charcoal">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Minimalist Navigation Bar (Shared Shell with Blur) -->
+    <header class="border-b border-border-crisp bg-alabaster/80 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl h-[76px] flex items-center justify-between gap-lg">
+        <a href="index.html" class="inline-flex items-center gap-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal rounded-sm">
+          <span class="inline-flex items-center justify-center w-xl h-xl rounded-full bg-ivory border border-border-crisp text-terracotta">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pets</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal tracking-tight">PatiYuva</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-xl">
+          <a href="dostlarimiz.html" aria-current="page" class="text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dostlarımız</span>
+          </a>
+          <a href="acil-destek.html" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Acil Destek</span>
+          </a>
+          <a href="index.html#surec" class="text-charcoal hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Süreç Nasıl İşler?</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <a href="personel-giris.html" data-component-id="button-secondary" data-component- data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Personel Girişi</span>
+          </a>
+
+          <a href="basvuru-takip.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Başvuru Takip</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl pt-xl pb-3xl flex flex-col gap-3xl">
+
+        <!-- 2. Creative Discovery Hero: Lifestyle Matchmaker + Interactive "Meet a Friend" Spotlight -->
+        <section aria-labelledby="matchmaker-heading" class="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-xl items-stretch">
+          <!-- Left: Editorial Headline + Lifestyle Matchmaker Pills -->
+          <div class="bg-ivory border border-border-crisp rounded-xl p-xl lg:p-2xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="inline-flex items-center gap-xs self-start rounded-full bg-olive-tint text-charcoal px-md py-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Yaşam Tarzına Göre Eşleştir</span>
+              </div>
+              <h1 id="matchmaker-heading" data-design-text-token="display-lg" class="font-headline text-headline-lg-mobile lg:text-display-lg text-charcoal text-balance">Sana En Yakın Dostunu Keşfet</h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted max-w-prose text-pretty">
+                Sadece türe göre değil; evine, günlük ritmine ve enerjine uyum sağlayacak barınak dostlarımızı seçtik. Bir yaşam tarzı seç, uyumlu dostların öne çıksın.
+              </p>
+            </div>
+
+            <!-- Interactive Lifestyle Match Pills -->
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Ev ve Yaşam Ritmin:</span>
+              <div class="flex flex-wrap gap-sm" role="group" aria-label="Yaşam tarzı filtresi">
+                <button type="button" data-lifestyle="all" aria-pressed="true" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-charcoal text-ivory px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">apps</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Hepsini Göster</span>
+                </button>
+                <button type="button" data-lifestyle="apartman" aria-pressed="false" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-olive" aria-hidden="true">apartment</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Apartman Dairesi</span>
+                </button>
+                <button type="button" data-lifestyle="bahce" aria-pressed="false" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-olive" aria-hidden="true">yard</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Bahçeli Ev</span>
+                </button>
+                <button type="button" data-lifestyle="cocuklu" aria-pressed="false" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-olive" aria-hidden="true">family_restroom</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Çocuklu Aile</span>
+                </button>
+                <button type="button" data-lifestyle="sakin" aria-pressed="false" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-olive" aria-hidden="true">self_improvement</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Sakin &amp; Evcil</span>
+                </button>
+                <button type="button" data-lifestyle="aktif" aria-pressed="false" class="lifestyle-pill inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-olive" aria-hidden="true">hiking</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Doğa Yürüyüşü</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Konuma göre barınak seçimi -->
+            <div data-shelter-scope data-shelter-results="#barinak-dostlari" class="flex flex-col gap-sm pt-md border-t border-border-crisp">
+              <label for="shelter-address" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Sana En Yakın Barınak:</label>
+              <div class="flex flex-col sm:flex-row items-stretch gap-sm">
+                <form data-shelter-finder class="flex flex-1 items-center bg-alabaster border border-border-crisp rounded-full pl-md pr-xs py-xs gap-sm focus-within:border-charcoal">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">location_on</span>
+                  <input id="shelter-address" name="q" type="search" autocomplete="street-address" placeholder="Mahalle, sokak veya adres (ör. Bostanlı, Karşıyaka)" class="w-full min-w-0 bg-transparent border-none p-0 font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:ring-0 focus:outline-none">
+                  <button type="submit" class="shrink-0 inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover hover:text-ivory text-charcoal px-md py-xs transition-colors duration-state-change disabled:opacity-60">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Bul</span>
+                  </button>
+                </form>
+                <button type="button" data-shelter-locate class="inline-flex items-center justify-center gap-xs rounded-full bg-charcoal hover:bg-olive text-ivory px-md py-sm transition-colors duration-state-change disabled:opacity-60">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Konumumu Kullan</span>
+                </button>
+              </div>
+              <p data-shelter-status class="shelter-status" aria-live="polite">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                <span>Mahalleni veya sokağını yaz ya da konumunu paylaş; sana en yakın barınaktaki dostları gösterelim.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive First-Person Spotlight Shuffler -->
+          <aside aria-label="Günün Tanışma Kartı" class="bg-charcoal text-ivory rounded-xl p-xl flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs rounded-full bg-olive-tint text-charcoal px-md py-xs">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">waving_hand</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Biriyle Tanış</span>
+              </span>
+              <button id="shuffle-spotlight-btn" type="button" class="inline-flex items-center gap-xs rounded-full border border-dark-outline-strong hover:bg-dark-surface-container-low text-ivory px-md py-xs transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-ivory">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shuffle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Başka Dost</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-lg">
+              <div class="w-full sm:w-[160px] lg:w-full xl:w-[172px] aspect-[4/3] rounded-lg overflow-hidden shrink-0 border border-dark-outline-strong">
+                <img id="spotlight-img" src="assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-baseline gap-sm">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-ivory"><a id="spotlight-name" href="hayvan-detay.html?id=poyraz" class="animal-name-link animal-name-link--on-dark">Poyraz</a></h2>
+                  <span id="spotlight-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted">2 Yaş • Golden Kırması</span>
+                </div>
+                <p id="spotlight-quote" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+                  “Sabah yürüyüşlerinde kuyruğum hiç durmaz! Top getirme oyununda iddialıyım, akşamları da ayaklarının dibinde kıvrılırım.”
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-dark-outline flex items-center justify-between gap-md">
+              <span id="spotlight-trait" data-design-text-token="label-md" class="font-label text-label-md text-olive-tint">Enerji Küpü • Çocuklarla Harika</span>
+              <a id="spotlight-detail-link" href="hayvan-detay.html?id=poyraz" class="group inline-flex items-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tanışalım</span>
+                <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 2b. Seçilen barınaktaki dostlar (boş şablon — backend ile doldurulacak) -->
+        <section id="barinak-dostlari" aria-labelledby="shelter-animals-heading" class="flex flex-col gap-lg scroll-mt-[96px]" hidden>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span id="shelter-animals-district" data-design-text-token="label-md" class="font-label text-label-md text-olive"></span>
+              <h2 id="shelter-animals-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal">Barınaktaki Dostlar</h2>
+              <p id="shelter-animals-meta" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted"></p>
+            </div>
+          </div>
+          <!-- Hayvan kartları buraya eklenecek: data-shelter-id ile ilgili barınağın listesi -->
+          <div id="shelter-animals-grid" data-shelter-id="" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch"></div>
+          <div id="shelter-animals-empty" class="bg-ivory border border-dashed border-light-outline-strong rounded-xl p-xl flex flex-col items-center text-center gap-sm">
+            <span class="material-symbols-outlined text-[32px] text-olive" aria-hidden="true">pets</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Bu barınaktaki dostlarımız yakında burada listelenecek.</p>
+          </div>
+        </section>
+
+        <!-- 3. Editorial Story Feature: Caretaker's Pick (Breaks the Grid Rhythm) -->
+        <section aria-labelledby="story-heading" class="bg-ivory border border-border-crisp rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-stretch">
+          <div class="relative min-h-[280px] bg-light-surface-container-low">
+            <img src="assets/pamuk.png" alt="Haftanın hikayesi Pamuk" class="w-full h-full object-cover">
+            <span class="glass-tag glass-tag--star absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">favorite</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Haftanın Hikayesi</span></span>
+          </div>
+
+          <div class="p-xl lg:p-2xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 id="story-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal"><a href="hayvan-detay.html?id=pamuk" class="animal-name-link">Pamuk</a>’un İkinci Baharı</h2>
+                <span class="inline-flex items-center rounded-full bg-olive text-ivory px-md py-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                1,5 yaşındaki Terrier kırması Pamuk, barınağımıza geldiğinde biraz çekingen olsa da bugün bakıcılarımızın en neşeli gölgesi. Apartman hayatına tamamen uyumlu, tuvalet eğitimi tam.
+              </p>
+
+              <!-- Caretaker Note Callout -->
+              <div class="bg-alabaster border border-border-crisp rounded-lg p-md flex items-center gap-md">
+                <span class="material-symbols-outlined text-[20px] text-olive shrink-0 mt-xs" aria-hidden="true">format_quote</span>
+                <div class="flex flex-col gap-xs">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal">
+                    “Pamuk sessizce yanınıza oturup başını dizinize koymayı çok sever. İlk kez köpek sahiplenecek aileler için harika bir başlangıç dostu.”
+                  </p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">— Veteriner Teknikeri Selin K.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trait Pills + Action -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md pt-md border-t border-border-crisp">
+              <div class="flex flex-wrap gap-sm">
+                <span class="inline-flex items-center gap-xs rounded-full bg-light-surface-container-low text-charcoal px-sm py-xs">
+                  <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Orta Enerji</span>
+                </span>
+                <span class="inline-flex items-center gap-xs rounded-full bg-light-surface-container-low text-charcoal px-sm py-xs">
+                  <span class="material-symbols-outlined text-[14px] text-olive" aria-hidden="true">apartment</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Apartman Dostu</span>
+                </span>
+              </div>
+              <a href="hayvan-detay.html?id=pamuk" class="group inline-flex items-center justify-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Pamuk’u İncele</span>
+                <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Interactive Directory & Shortlist Toolbar -->
+        <section id="vitrin" aria-labelledby="vitrin-heading" class="flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 id="vitrin-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">Yuva Bekleyen Tüm Dostlarımız</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">Beğendiğin dostları kalp simgesiyle tanışma listene ekleyip hızlıca karşılaştırabilirsin.</p>
+            </div>
+            <div class="flex items-center gap-md">
+              <button id="shortlist-filter-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs rounded-full bg-ivory border border-border-crisp hover:border-light-outline-strong text-charcoal px-md py-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px] text-terracotta" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tanışma Listem (<span id="shortlist-count" class="tabular-nums">0</span>)</span>
+              </button>
+              <span id="results-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tabular-nums">6 dostumuz listeleniyor</span>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-ivory border border-border-crisp rounded-xl p-md lg:p-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Tür filtresi">
+              <button type="button" data-species="all" aria-pressed="true" class="species-toggle inline-flex items-center gap-xs rounded-full bg-charcoal text-ivory px-lg py-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pets</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Tümü</span>
+              </button>
+              <button type="button" data-species="dog" aria-pressed="false" class="species-toggle inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Köpekler</span>
+              </button>
+              <button type="button" data-species="cat" aria-pressed="false" class="species-toggle inline-flex items-center gap-xs rounded-full bg-alabaster border border-border-crisp hover:border-light-outline-strong text-charcoal px-lg py-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Kediler</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm flex-1 lg:justify-end">
+              <select id="status-filter" aria-label="Durum filtresi" class="rounded-full bg-alabaster border border-border-crisp text-charcoal font-label text-label-md px-md py-sm focus:border-charcoal focus:ring-0">
+                <option value="all">Durum: Tümü</option>
+                <option value="sahiplenilebilir">Sahiplenilebilir</option>
+                <option value="tedavide">Tedavide</option>
+              </select>
+
+              <form id="animal-search-form" class="flex items-center bg-alabaster border border-border-crisp rounded-full px-md py-xs gap-sm focus-within:border-charcoal min-w-[240px]">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">search</span>
+                <input id="search-input-dostlar" type="search" placeholder="İsim veya karakter ara..." aria-label="Dostlarımız arasında ara" class="w-full bg-transparent border-none p-0 font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:ring-0 focus:outline-none">
+              </form>
+            </div>
+          </div>
+
+          <!-- Discovery Cards Grid -->
+          <div id="animals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+            <!-- Card 1: Poyraz -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="poyraz" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce cocuklu aktif" data-name="poyraz golden kırması oyuncu yürüyüş" data-title="Poyraz" data-breed="Golden Kırması • 2 Yaş" data-img="assets/poyraz.png" data-story="Sabah yürüyüşlerinde kuyruğu hiç durmayan, top getirme oyunlarına bayılan sosyal bir delikanlı. Çocuklarla ve diğer köpeklerle iletişimi çok güçlü." data-traits="Aşıları Tam,Kısırlaştırılmış,Çocuklarla Uyumlu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+                <button type="button" aria-label="Poyraz&#39;ı tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=poyraz" class="animal-name-link">Poyraz</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Golden Kırması • 2 Yaş</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Top getirme oyununda iddialıyım, doğa yürüyüşlerine hazırım.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Oyun Arkadaşı</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=poyraz" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Tarçın -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="tarcin" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin cocuklu" data-name="tarçın tekir kedi kucak sakin apartman" data-title="Tarçın" data-breed="Tekir Kedi • 1 Yaş" data-img="assets/tarcin.png" data-story="Pencere kenarında güneşlenmeyi ve akşamları diz üstünde mırlamayı seven uysal bir tekir. Apartman hayatına ve kum eğitimine %100 alışkın." data-traits="Kum Eğitimli,Kısırlaştırılmış,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/tarcin.png" alt="Tarçın" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+                <button type="button" aria-label="Tarçın&#39;ı tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=tarcin" class="animal-name-link">Tarçın</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Tekir • 1 Yaş</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Güneşli cam kenarları ve yumuşak battaniyeler favorim.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kucak Meraklısı</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kum Eğitimli</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=tarcin" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Lokum -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="lokum" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce aktif cocuklu" data-name="lokum anadolu çoban yavru köpek enerjik" data-title="Lokum" data-breed="Anadolu Çoban Kırması • 4 Aylık" data-img="assets/lokum.png" data-story="Meraklı bakışlarıyla herkesin kalbini çalan yavru dostumuz. Temel komutları hızla öğreniyor, bahçeli bir evde koşup oynamayı çok ister." data-traits="İlk Aşıları Tam,Eğitime Açık,Enerjik" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/lokum.png" alt="Lokum" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+                <button type="button" aria-label="Lokum&#39;u tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=lokum" class="animal-name-link">Lokum</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Çoban Kırması • 4 Aylık</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Yeni komutlar öğrenmeye bayılıyorum, bahçede koşmaya hazırım.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Yavru Enerjisi</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">İlk Aşıları Tam</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=lokum" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 4: Maviş -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="mavis" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin" data-name="maviş van kedisi kırması beyaz sakin apartman" data-title="Maviş" data-breed="Van Kırması • 8 Aylık" data-img="assets/mavis.png" data-story="Badem gözlü, sessiz ve oldukça zarif bir kedi. Evdeki sakin köşeleri sever; düzenli oyun saatlerinde tüy oyuncakları yakalamaya bayılır." data-traits="Aşıları Tam,Sessiz Karakter,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/mavis.png" alt="Maviş" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+                <button type="button" aria-label="Maviş&#39;i tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=mavis" class="animal-name-link">Maviş</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Van Kırması • 8 Aylık</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Sessiz kitap akşamlarında yanındaki yerimi şimdiden ayır.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Sakin Ruh</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Aşıları Tam</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=mavis" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 5: Zeytin -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="zeytin" data-species="dog" data-status="tedavide" data-lifestyles="apartman sakin bahce" data-name="zeytin labrador kırması siyah tedavi uysal" data-title="Zeytin" data-breed="Labrador Kırması • 3 Yaş" data-img="assets/zeytin.png" data-story="Pati iyileşme süreci tamamlanmak üzere olan olgun ve çok sadık bir dostumuz. Tasmayla yürüyüş eğitimi kusursuz, kalabalık ortamlarda bile son derece sakin." data-traits="Tedavi Son Aşamada,Tasma Eğitimli,Çok Uysal" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/zeytin.png" alt="Zeytin" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
+                <button type="button" aria-label="Zeytin&#39;i tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=zeytin" class="animal-name-link">Zeytin</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Labrador Kırması • 3 Yaş</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Pati bakımım bitmek üzere, sakin yürüyüşlere eşlik etmeye hazırım.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasma Eğitimli</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-ochre-tint border border-ochre px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kontrol Sürecinde</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=zeytin" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 6: Boncuk -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="boncuk" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman cocuklu aktif" data-name="boncuk sarman kedi oyuncu meraklı" data-title="Boncuk" data-breed="Sarman • 2 Yaş" data-img="assets/boncuk.png" data-story="Her kutuyu inceleyen, kapıda sizi karşılayan konuşkan ve neşeli bir sarman. Çocuklu evlerde oyun arkadaşlığı yapmaya bayılır." data-traits="Aşıları Tam,Kısırlaştırılmış,Oyuncu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="assets/boncuk.png" alt="Boncuk" class="w-full h-full object-cover">
+                <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
+                <button type="button" aria-label="Boncuk&#39;u tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span class="match-badge hidden glass-tag glass-tag--match absolute bottom-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">auto_awesome</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Senin İçin Uygun</span></span>
+              </div>
+              <div class="p-lg flex flex-col gap-md flex-1 justify-between">
+                <div class="flex flex-col gap-sm">
+                  <header class="flex items-baseline justify-between gap-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=boncuk" class="animal-name-link">Boncuk</a></h3>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Sarman • 2 Yaş</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-pretty">
+                    “Eve geldiğinde seni kapıda karşılayan ilk kişi ben olacağım.”
+                  </p>
+                  <div class="flex flex-wrap gap-xs">
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Meraklı Kaşif</span>
+                    </span>
+                    <span class="inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-sm py-xs text-charcoal">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Kısırlaştırılmış</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="pt-md border-t border-border-crisp flex items-center justify-between gap-sm">
+                  <button type="button" class="quick-view-btn inline-flex items-center gap-xs text-light-on-surface-muted hover:text-charcoal transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hızlı Bakış</span>
+                  </button>
+                  <a href="hayvan-detay.html?id=boncuk" class="group inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Profili İncele</span>
+                    <span class="material-symbols-outlined text-[16px] transition-transform duration-state-change group-hover:translate-x-xs" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 5. Happy Tails Community Strip (Adopted Success Stories) -->
+        <section aria-labelledby="happy-tails-heading" class="bg-olive-tint border border-border-crisp rounded-xl p-xl lg:p-2xl flex flex-col gap-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-olive">Mutlu Sonlar</span>
+              <h2 id="happy-tails-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-charcoal">Yuvasına Kavuşan Dostlarımız</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal tabular-nums">Bu ay 14 dostumuz yeni ailesiyle buluştu</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img src="assets/poyraz-yuruyus.png" alt="Karamel" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Karamel &amp; Demir Ailesi</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">2 hafta önce sahiplenildi</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal text-pretty">
+                “Barınaktaki ilk buluşmamızda hemen kucağımıza geldi. Şimdi evimizin en neşeli üyesi.”
+              </p>
+            </div>
+
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img src="assets/tarcin.png" alt="Badem" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Badem &amp; Elif K.</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">1 ay önce sahiplenildi</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal text-pretty">
+                “Sahiplendirme süreci o kadar şeffaf ve destekleyiciydi ki ilk kez kedi bakarken hiç zorlanmadım.”
+              </p>
+            </div>
+
+            <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
+              <div class="flex items-center gap-md">
+                <img src="assets/poyraz-dinlenme.png" alt="Duman" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Duman &amp; Mert Y.</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">3 hafta önce sahiplenildi</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-charcoal text-pretty">
+                “Her sabah sahil koşularımızda bana eşlik ediyor. İyi ki PatiYuva ile yollarımız kesişti.”
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimalist Civic Footer (Shared Shell) -->
+    <footer class="border-t border-border-crisp bg-alabaster">
+      <div class="max-w-[1280px] mx-auto px-md lg:px-xl py-xl flex flex-col sm:flex-row items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-charcoal">PatiYuva</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">• Belediye Hayvan Barınağı ve Sahiplendirme Platformu</span>
+        </div>
+        <div class="flex items-center gap-lg text-light-on-surface-muted">
+          <a href="dostlarimiz.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Sahiplendirme Rehberi</span>
+          </a>
+          <a href="gonullu-basvuru.html" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Gönüllülük</span>
+          </a>
+          <a href="index.html#surec" class="hover:text-charcoal transition-colors duration-state-change">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">İletişim</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick-View Modal -->
+  <div id="quick-view-modal" hidden class="fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-md">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="bg-ivory border border-border-crisp rounded-xl max-w-2xl w-full overflow-hidden flex flex-col">
+      <div class="relative aspect-[16/9] bg-light-surface-container-low">
+        <img id="modal-img" src alt class="w-full h-full object-cover">
+        <button id="modal-close-btn" type="button" aria-label="Kapat" class="absolute top-md right-md w-xl h-xl rounded-full bg-ivory border border-border-crisp text-charcoal inline-flex items-center justify-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-xl flex flex-col gap-md">
+        <div class="flex items-baseline justify-between gap-md">
+          <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-charcoal"></h3>
+          <span id="modal-breed" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted"></span>
+        </div>
+        <p id="modal-story" data-design-text-token="body-md" class="font-body text-body-md text-charcoal text-pretty"></p>
+        <div id="modal-traits" class="flex flex-wrap gap-sm"></div>
+        <div class="pt-md border-t border-border-crisp flex items-center justify-end gap-md">
+          <a id="modal-detail-link" href="hayvan-detay.html?id=poyraz" class="inline-flex items-center gap-sm rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sahiplenme Başvurusu Yap</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const spotlightProfiles = [
+        {
+          id: 'poyraz',
+          name: 'Poyraz',
+          meta: '2 Yaş • Golden Kırması',
+          img: 'assets/poyraz.png',
+          quote: '“Sabah yürüyüşlerinde kuyruğum hiç durmaz! Top getirme oyununda iddialıyım, akşamları da ayaklarının dibinde kıvrılırım.”',
+          trait: 'Enerji Küpü • Çocuklarla Harika'
+        },
+        {
+          id: 'tarcin',
+          name: 'Tarçın',
+          meta: '1 Yaş • Tekir Kedi',
+          img: 'assets/tarcin.png',
+          quote: '“Pencere kenarında güneşi takip etmeyi, akşamları da kucağında mırlayarak uyumayı çok severim.”',
+          trait: 'Kucak Meraklısı • Apartman Dostu'
+        },
+        {
+          id: 'lokum',
+          name: 'Lokum',
+          meta: '4 Aylık • Anadolu Çoban Kırması',
+          img: 'assets/lokum.png',
+          quote: '“Yeni komutlar öğrenmeye çok hevesliyim! Bahçede birlikte koşacağımız günleri iple çekiyorum.”',
+          trait: 'Yavru Enerjisi • Eğitime Açık'
+        },
+        {
+          id: 'mavis',
+          name: 'Maviş',
+          meta: '8 Aylık • Van Kırması',
+          img: 'assets/mavis.png',
+          quote: '“Sessiz ve huzurlu bir ev arkadaşı arıyorsan, kitap okurken yanında kıvrılmaya hazırım.”',
+          trait: 'Sakin Ruh • Sessiz Karakter'
+        }
+      ];
+
+      let spotlightIdx = 0;
+      const shuffleBtn = document.getElementById('shuffle-spotlight-btn');
+      const spotlightImg = document.getElementById('spotlight-img');
+      const spotlightName = document.getElementById('spotlight-name');
+      const spotlightMeta = document.getElementById('spotlight-meta');
+      const spotlightQuote = document.getElementById('spotlight-quote');
+      const spotlightTrait = document.getElementById('spotlight-trait');
+
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', () => {
+          spotlightIdx = (spotlightIdx + 1) % spotlightProfiles.length;
+          const p = spotlightProfiles[spotlightIdx];
+          spotlightImg.src = p.img;
+          spotlightImg.alt = p.name;
+          spotlightName.textContent = p.name;
+          spotlightName.href = 'hayvan-detay.html?id=' + encodeURIComponent(p.id);
+          spotlightMeta.textContent = p.meta;
+          spotlightQuote.textContent = p.quote;
+          spotlightTrait.textContent = p.trait;
+          const sLink = document.getElementById('spotlight-detail-link');
+          if (sLink && p.id) sLink.href = 'hayvan-detay.html?id=' + encodeURIComponent(p.id);
+        });
+      }
+
+      const lifestylePills = document.querySelectorAll('.lifestyle-pill');
+      const speciesButtons = document.querySelectorAll('.species-toggle');
+      const statusFilter = document.getElementById('status-filter');
+      const searchInput = document.getElementById('search-input-dostlar');
+      const searchForm = document.getElementById('animal-search-form');
+      const shortlistBtn = document.getElementById('shortlist-filter-btn');
+      const shortlistCountEl = document.getElementById('shortlist-count');
+      const resultsCount = document.getElementById('results-count');
+      const cards = document.querySelectorAll('.animal-card');
+
+      let activeLifestyle = 'all';
+      let activeSpecies = 'all';
+      let onlyShortlist = false;
+      const favorites = new Set();
+
+      function applyFilters() {
+        const statusVal = statusFilter ? statusFilter.value : 'all';
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const lifestyles = (card.dataset.lifestyles || '').split(' ');
+          const matchLifestyle = activeLifestyle === 'all' || lifestyles.includes(activeLifestyle);
+          const matchSpecies = activeSpecies === 'all' || card.dataset.species === activeSpecies;
+          const matchStatus = statusVal === 'all' || card.dataset.status === statusVal;
+          const matchQuery = !query || (card.dataset.name && card.dataset.name.includes(query));
+          const matchFav = !onlyShortlist || favorites.has(card.dataset.id);
+
+          const show = matchLifestyle && matchSpecies && matchStatus && matchQuery && matchFav;
+          card.hidden = !show;
+          if (show) visible += 1;
+
+          const badge = card.querySelector('.match-badge');
+          if (badge) {
+            if (activeLifestyle !== 'all' && lifestyles.includes(activeLifestyle)) {
+              badge.classList.remove('hidden');
+            } else {
+              badge.classList.add('hidden');
+            }
+          }
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = visible + ' dostumuz listeleniyor';
+        }
+      }
+
+      lifestylePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeLifestyle = pill.dataset.lifestyle || 'all';
+          lifestylePills.forEach((other) => {
+            const isActive = other === pill;
+            other.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              other.classList.remove('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+              other.classList.add('bg-charcoal', 'text-ivory');
+            } else {
+              other.classList.remove('bg-charcoal', 'text-ivory');
+              other.classList.add('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      speciesButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSpecies = btn.dataset.species || 'all';
+          speciesButtons.forEach((other) => {
+            const isActive = other === btn;
+            other.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              other.classList.remove('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+              other.classList.add('bg-charcoal', 'text-ivory');
+            } else {
+              other.classList.remove('bg-charcoal', 'text-ivory');
+              other.classList.add('bg-alabaster', 'border', 'border-border-crisp', 'text-charcoal', 'hover:border-light-outline-strong');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('.fav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.animal-card');
+          const id = card ? card.dataset.id : '';
+          if (!id) return;
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (favorites.has(id)) {
+            favorites.delete(id);
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('bg-terracotta', 'text-charcoal');
+            btn.classList.add('bg-ivory/90', 'text-charcoal');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          } else {
+            favorites.add(id);
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.remove('bg-ivory/90');
+            btn.classList.add('bg-terracotta', 'text-charcoal');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          }
+          if (shortlistCountEl) shortlistCountEl.textContent = String(favorites.size);
+          applyFilters();
+        });
+      });
+
+      if (shortlistBtn) {
+        shortlistBtn.addEventListener('click', () => {
+          onlyShortlist = !onlyShortlist;
+          shortlistBtn.setAttribute('aria-pressed', String(onlyShortlist));
+          if (onlyShortlist) {
+            shortlistBtn.classList.remove('bg-ivory', 'text-charcoal');
+            shortlistBtn.classList.add('bg-charcoal', 'text-ivory');
+          } else {
+            shortlistBtn.classList.remove('bg-charcoal', 'text-ivory');
+            shortlistBtn.classList.add('bg-ivory', 'text-charcoal');
+          }
+          applyFilters();
+        });
+      }
+
+      if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (searchForm) searchForm.addEventListener('submit', (e) => { e.preventDefault(); applyFilters(); });
+
+      // Quick-View Modal
+      const modal = document.getElementById('quick-view-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBreed = document.getElementById('modal-breed');
+      const modalStory = document.getElementById('modal-story');
+      const modalTraits = document.getElementById('modal-traits');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      document.querySelectorAll('.quick-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.animal-card');
+          if (!card || !modal) return;
+          modalImg.src = card.dataset.img || '';
+          modalImg.alt = card.dataset.title || '';
+          modalTitle.textContent = '';
+          const tLink = document.createElement('a');
+          tLink.className = 'animal-name-link';
+          tLink.href = 'hayvan-detay.html?id=' + encodeURIComponent(card.dataset.id || '');
+          tLink.textContent = card.dataset.title || '';
+          modalTitle.appendChild(tLink);
+          modalBreed.textContent = card.dataset.breed || '';
+          modalStory.textContent = card.dataset.story || '';
+          const mLink = document.getElementById('modal-detail-link');
+          if (mLink && card.dataset.id) mLink.href = 'hayvan-detay.html?id=' + encodeURIComponent(card.dataset.id);
+          modalTraits.innerHTML = '';
+          (card.dataset.traits || '').split(',').filter(Boolean).forEach((t) => {
+            const span = document.createElement('span');
+            span.className = 'inline-flex items-center rounded-full bg-alabaster border border-border-crisp px-md py-xs font-label text-label-sm text-charcoal';
+            span.textContent = t;
+            modalTraits.appendChild(span);
+          });
+          modal.hidden = false;
+        });
+      });
+
+      if (modalCloseBtn && modal) {
+        modalCloseBtn.addEventListener('click', () => { modal.hidden = true; });
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+      }
+    })();
+  </script>
+
+
+  <script>
+    // Barınak seçimi → "Barınaktaki Dostlar" bölümünü aç (hayvan verisi backend ile doldurulacak)
+    document.addEventListener('patiyuva:shelter-select', function (e) {
+      var d = e.detail;
+      var section = document.getElementById('barinak-dostlari');
+      if (!section) return;
+      document.getElementById('shelter-animals-district').textContent = d.shelter.district;
+      document.getElementById('shelter-animals-heading').textContent = d.shelter.name + ' Dostları';
+      document.getElementById('shelter-animals-meta').textContent = d.shelter.address +
+        (d.distanceKm != null ? ' • Sana yaklaşık ' + d.distanceKm.toFixed(1).replace('.', ',') + ' km uzakta' : '');
+      var grid = document.getElementById('shelter-animals-grid');
+      grid.setAttribute('data-shelter-id', d.shelter.id);
+      grid.innerHTML = ''; // TODO: fetch('/api/shelters/' + d.shelter.id + '/animals') ile kartları doldur
+      document.getElementById('shelter-animals-empty').hidden = grid.children.length > 0;
+      section.hidden = false;
+    });
+  </script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/shelter-map.js"></script>
+  <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+</body></html>
