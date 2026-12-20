@@ -14,7 +14,7 @@ from app.core.security import DB, OptionalUser, passwords, token_for
 from app.models import SmsChallenge, StaffRequest, User
 from app.schemas import Input, Phone, UserRead
 from app.services.limits import limit_ip
-from app.services.requests import newest_first
+from app.services.requests import newest_first, owned_requests
 from app.services.tracking import tracking
 from app.utils.phone import normalize_phone
 
@@ -110,7 +110,7 @@ def verify(
 def lookup_records(db, number, user_id=None):
     condition = StaffRequest.phone_normalized == number
     if user_id:
-        condition = condition | (StaffRequest.user_id == user_id)
+        condition = owned_requests(user_id, number)
     return [tracking(db, row) for row in db.scalars(newest_first().where(condition))]
 
 

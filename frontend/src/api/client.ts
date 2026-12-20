@@ -53,12 +53,20 @@ export async function verifySms(phone: string, code: string) {
   return result.records
 }
 
-function saveSession(value: string, remember: boolean) {
+export async function saveContact(name: string, phone: string, email: string) {
+  const result = await api<{ access_token: string; user: User }>('/auth/me/contact', 'PATCH', {
+    full_name: name, phone, email,
+  })
+  saveSession(result.access_token, !!localStorage.getItem(key), false)
+  return result.user
+}
+
+function saveSession(value: string, remember: boolean, notify = true) {
   localStorage.removeItem(key)
   sessionStorage.removeItem(key)
   token = value
   ;(remember ? localStorage : sessionStorage).setItem(key, value)
-  window.dispatchEvent(new Event('patiyuva:login'))
+  if (notify) window.dispatchEvent(new Event('patiyuva:login'))
 }
 
 export async function createRequest(path: string, values: object) {

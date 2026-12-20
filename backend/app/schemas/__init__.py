@@ -97,6 +97,12 @@ class CaretakerNote(Input):
     author: str
 
 
+class ContactUpdate(Input):
+    full_name: Name
+    phone: Phone
+    email: EmailStr
+
+
 class UserCreate(Input):
     full_name: str
     email: EmailStr

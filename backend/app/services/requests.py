@@ -17,6 +17,12 @@ STATUSES = {
 }
 
 
+def owned_requests(user_id, phone):
+    return (StaffRequest.user_id == user_id) | (
+        StaffRequest.user_id.is_(None) & (StaffRequest.phone_normalized == phone)
+    )
+
+
 def newest_first():
     # A coarse system clock can give consecutive submissions identical timestamps.
     number = func.substr(StaffRequest.id, 5)

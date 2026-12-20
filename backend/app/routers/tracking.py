@@ -5,7 +5,7 @@ from app.enums import TrackingCategory
 from app.models import StaffRequest as R
 from app.services.common import Paging
 from app.services.limits import limit_ip
-from app.services.requests import newest_first
+from app.services.requests import newest_first, owned_requests
 from app.services.tracking import tracking
 from app.utils.phone import normalize_phone
 
@@ -33,7 +33,14 @@ def lookup(
     if user.role == "citizen" and number != normalize_phone(user.phone):
         raise HTTPException(403, "Yalnızca kendi kayıtlarınızı görebilirsiniz.")
     return (
-        records(db, page, R.phone_normalized == number, category)
+        records(
+            db,
+            page,
+            owned_requests(user.id, number)
+            if user.role == "citizen"
+            else R.phone_normalized == number,
+            category,
+        )
         if number
         else page.items([])
     )
@@ -44,7 +51,7 @@ def mine(db: DB, page: Paging, user: Current):
     condition = R.user_id == user.id
     number = normalize_phone(user.phone)
     if number and user.role == "citizen":
-        condition = condition | (R.phone_normalized == number)
+        condition = owned_requests(user.id, number)
     rows = page.rows(db, newest_first().where(condition))
     result = []
     for row in rows:

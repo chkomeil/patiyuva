@@ -1,3 +1,4 @@
+import { ContactFields } from '../components/common/ContactFields'
 import { useSubmission } from '../context/useSubmission'
 import { SubmissionReceipt } from '../components/common/SubmissionReceipt'
 import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
@@ -27,9 +28,6 @@ export function VolunteerPage() {
   const submission = useSubmission('volunteer')
   const profile = useCitizenFields()
   const sms = useSmsConfirmation()
-  const [name, setName] = useState(profile.name)
-  const [phone, setPhone] = useState(profile.phone)
-  const [email, setEmail] = useState('')
   const [experience, setExperience] = useState(volunteerExperienceOptions[0].value)
   const [note, setNote] = useState('')
   const [consent, setConsent] = useState(false)
@@ -38,13 +36,14 @@ export function VolunteerPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (profile.disabled) return
-    await sms.start(profile.phone || phone, async sms_code => {
-      const applicant = profile.name || name.trim()
+    if (profile.disabled || profile.saving) return
+    await sms.start(profile.phone, async sms_code => {
+      await profile.save()
+      const applicant = profile.name.trim()
       const request = await createRequest('/volunteer/applications', {
-        full_name: applicant, sms_code, phone: profile.phone || phone, email: profile.email || email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
+        full_name: applicant, sms_code, phone: profile.phone, email: profile.email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
       })
-      profile.rememberContact(applicant, profile.email || email)
+      profile.rememberContact(applicant, profile.email)
       submission.setSubmitted(request.id)
     })
   }
@@ -173,18 +172,7 @@ export function VolunteerPage() {
                 <fieldset className="flex flex-col gap-lg">
                   <legend className="font-title text-title-lg text-charcoal mb-md">3. İletişim ve Deneyim Bilgilerin</legend>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
-                    <div className="flex flex-col gap-xs">
-                      <label htmlFor="vol-name" className="font-label text-label-md text-charcoal">Ad Soyad</label>{' '}
-                      <input id="vol-name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} readOnly={!!profile.name} value={profile.name || name} onChange={(e) => setName(e.target.value)} />
-                    </div>
-                    <div className="flex flex-col gap-xs">
-                      <label htmlFor="vol-phone" className="font-label text-label-md text-charcoal">Telefon Numarası</label>{' '}
-                      <input id="vol-phone" type="tel" required placeholder="05XX XXX XX XX" className={INPUT} readOnly={!!profile.phone} value={profile.phone || phone} onChange={(e) => setPhone(e.target.value)} />
-                    </div>
-                    <div className="flex flex-col gap-xs">
-                      <label htmlFor="vol-email" className="font-label text-label-md text-charcoal">E-posta Adresi</label>{' '}
-                      <input id="vol-email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} readOnly={!!profile.email} value={profile.email || email} onChange={(e) => setEmail(e.target.value)} />
-                    </div>
+                    <div className="sm:col-span-2"><ContactFields profile={profile} prefix="vol" /></div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-exp" className="font-label text-label-md text-charcoal">Hayvan Bakım Deneyimin</label>{' '}
                       <select

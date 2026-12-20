@@ -120,3 +120,33 @@ def test_form_requires_fresh_code(client, sms, db):
     assert client.post("visit-requests", json=form).status_code == 201
     assert client.post("visit-requests", json=form).status_code == 400
     assert count() == before + 1
+
+
+def test_contact_edit_preserves_history_and_session(client, auth):
+    previous = auth("citizen")
+    data = {"phone": "12345678", "full_name": "Yeni İsim", "email": "new@example.com"}
+    assert (
+        client.patch("auth/me/contact", headers=auth("admin"), json=data).status_code
+        == 403
+    )
+    assert client.patch("auth/me/contact", json=data).status_code == 401
+    response = client.patch("auth/me/contact", headers=previous, json=data)
+    assert response.status_code == 200
+    current = {"Authorization": "Bearer " + response.json()["access_token"]}
+    assert client.get("auth/me", headers=previous).status_code == 401
+    profile = client.get("auth/me", headers=current).json()
+    assert profile["full_name"] == data["full_name"]
+    assert profile["contact_email"] == data["email"]
+    assert profile["phone"] == data["phone"]
+    assert len(client.get("me/requests", headers=current).json()) == 4
+    old = {"phone": "05324801924"}
+    client.post("auth/sms/request", json=old)
+    result = client.post("auth/sms/verify", json={**old, "code": "1"}).json()
+    assert result["records"] == []
+    assert (
+        client.patch(
+            "auth/me/contact", headers=current, json={**data, **old}
+        ).status_code
+        == 409
+    )
+    assert client.get("auth/me", headers=current).json() == profile

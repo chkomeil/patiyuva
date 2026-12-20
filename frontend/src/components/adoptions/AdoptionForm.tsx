@@ -1,3 +1,4 @@
+import { ContactFields } from '../common/ContactFields'
 import { useSubmission } from '../../context/useSubmission'
 import { SubmissionReceipt } from '../../components/common/SubmissionReceipt'
 import { useCitizenFields } from '../../context/DataContext'
@@ -34,20 +35,21 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
   const submission = useSubmission('adoption', animal.id)
   const profile = useCitizenFields()
   const sms = useSmsConfirmation()
-  const [values, setValues] = useState<AdoptionFormValues>(() => ({ ...EMPTY, name: profile.name, phone: profile.phone }))
+  const [values, setValues] = useState<AdoptionFormValues>(EMPTY)
   const [consent, setConsent] = useState(false)
 
   const set = <K extends keyof AdoptionFormValues>(key: K, value: AdoptionFormValues[K]) => setValues((v) => ({ ...v, [key]: value }))
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (profile.disabled) return
-    const contact = { ...values, name: profile.name || values.name, phone: profile.phone || values.phone, email: profile.email || values.email }
+    if (profile.disabled || profile.saving) return
+    const contact = { ...values, name: profile.name, phone: profile.phone, email: profile.email }
     await sms.start(contact.phone, async sms_code => {
+      await profile.save()
       const request = await onSubmit(contact, consent, sms_code)
       submission.setSubmitted(request.id)
       profile.rememberContact(contact.name, contact.email)
-      setValues({ ...EMPTY, name: profile.phone ? values.name.trim() : '', phone: profile.phone })
+      setValues(EMPTY)
       setConsent(false)
     })
   }
@@ -66,20 +68,7 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
       {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
       <form id="adoption-form" onSubmit={handleSubmit}>
         <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-md disabled:opacity-50">
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="applicant-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="applicant-name" name="name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} readOnly={!!profile.name} value={profile.name || values.name} onChange={(e) => set('name', e.target.value)} />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
-          <div className="flex flex-col gap-xs">
-            <label htmlFor="applicant-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} readOnly={!!profile.phone} value={profile.phone || values.phone} onChange={(e) => set('phone', e.target.value)} />
-          </div>
-          <div className="flex flex-col gap-xs">
-            <label htmlFor="applicant-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-            <input id="applicant-email" name="email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} readOnly={!!profile.email} value={profile.email || values.email} onChange={(e) => set('email', e.target.value)} />
-          </div>
-        </div>
+        <ContactFields profile={profile} prefix="applicant" />
         <div className="flex flex-col gap-xs">
           <label htmlFor="housing-type" className="font-label text-label-md text-charcoal">Yaşadığınız Konut Tipi</label>
           <select

@@ -3,13 +3,14 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, update
 
 from app.core.security import DB, Current, admin, passwords, token_for
 from app.enums import UserRole
-from app.models import User
-from app.schemas import UserCreate, UserRead, UserUpdate
+from app.models import StaffRequest, User
+from app.schemas import ContactUpdate, UserCreate, UserRead, UserUpdate
 from app.services.common import Paging, assign, get, save
+from app.utils.phone import normalize_phone
 
 router = APIRouter()
 
@@ -47,6 +48,40 @@ def write(db, row, values):
 @router.get("/auth/me", response_model=UserRead)
 def me(user: Current):
     return user
+
+
+@router.patch("/auth/me/contact")
+def update_contact(db: DB, user: Current, data: ContactUpdate):
+    if user.role != "citizen":
+        raise HTTPException(403, "Bu işlem yalnızca vatandaşlar içindir.")
+    phone = normalize_phone(data.phone)
+    name = data.full_name.strip()
+    if not name or not phone or not phone.isascii():
+        raise HTTPException(422, "Ad soyad ve telefon numarası gerekli.")
+    previous = normalize_phone(user.phone)
+    if phone != previous:
+        citizens = db.scalars(
+            select(User)
+            .where(User.role == "citizen", User.phone.is_not(None))
+            .order_by(User.id)
+            .with_for_update()
+        )
+        if any(u.id != user.id and normalize_phone(u.phone) == phone for u in citizens):
+            raise HTTPException(409, "Bu numara başka bir hesaba kayıtlı.")
+        # Bind older phone-only applications before changing the login number.
+        db.execute(
+            update(StaffRequest)
+            .where(
+                StaffRequest.phone_normalized == previous,
+                StaffRequest.user_id.is_(None),
+            )
+            .values(user_id=user.id)
+        )
+    user.phone = data.phone.strip()
+    user.full_name = user.title = name
+    user.contact_email = data.email
+    db.commit()
+    return {"access_token": token_for(user), "user": UserRead.model_validate(user)}
 
 
 @router.get("/users", dependencies=[admin], response_model=list[UserRead])

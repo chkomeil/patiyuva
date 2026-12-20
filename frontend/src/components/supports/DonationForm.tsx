@@ -1,3 +1,4 @@
+import { ContactFields } from '../common/ContactFields'
 import { useSubmission } from '../../context/useSubmission'
 import { SubmissionReceipt } from '../../components/common/SubmissionReceipt'
 import { useCitizenFields } from '../../context/DataContext'
@@ -8,9 +9,6 @@ import type { SupportNotification } from '../../types'
 import { Icon } from '../common/Icon'
 
 const PACKAGE_QTY = [1, 2, 5] as const
-
-const INPUT =
-  'w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0'
 
 export interface DonationValues {
   quantity: number
@@ -33,22 +31,18 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
   const submission = useSubmission('donation', support.id)
   const profile = useCitizenFields()
   const sms = useSmsConfirmation()
-  const [name, setName] = useState(profile.name)
-  const [phone, setPhone] = useState(profile.phone)
-  const [email, setEmail] = useState('')
   const [anonymous, setAnonymous] = useState(false)
 
   const amountOf = (i: number) => PACKAGE_QTY[i] * support.unit_price
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (profile.disabled) return
-    await sms.start(profile.phone || phone, async sms_code => {
-      const request = await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone || phone, sms_code, donor_name: profile.name || name, donor_email: profile.email || email, anonymous })
+    if (profile.disabled || profile.saving) return
+    await sms.start(profile.phone, async sms_code => {
+      await profile.save()
+      const request = await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone, sms_code, donor_name: profile.name, donor_email: profile.email, anonymous })
       submission.setSubmitted(request.id)
-      profile.rememberContact(profile.name || name, profile.email || email)
-      setName(profile.phone ? name.trim() : '')
-      setEmail('')
+      profile.rememberContact(profile.name, profile.email)
       setAnonymous(false)
     })
   }
@@ -91,18 +85,7 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
             })}
           </div>
         </div>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="donor-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="donor-name" name="donor_name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Emre Yılmaz" className={INPUT} readOnly={!!profile.name} value={profile.name || name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="donor-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-          <input id="donor-phone" type="tel" required maxLength={40} className={INPUT} readOnly={!!profile.phone} value={profile.phone || phone} onChange={e => setPhone(e.target.value)} />
-        </div>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="donor-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-          <input id="donor-email" name="donor_email" type="email" required placeholder="Teslimat tutanağı için e-posta" className={INPUT} readOnly={!!profile.email} value={profile.email || email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
+        <ContactFields profile={profile} prefix="donor" />
         <label className="flex items-center gap-sm cursor-pointer pt-xs">
           <input type="checkbox" name="anonymous" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} className="rounded-sm border-light-outline-strong text-charcoal focus:ring-charcoal" />{' '}
           <span className="font-body text-body-sm text-light-on-surface-muted">Destekçi listesinde ismim gizli kalsın</span>

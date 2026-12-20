@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useMatch } from 'react-router-dom'
-import { api, assetUrl, hasToken, showError } from '../api/client'
+import { api, assetUrl, hasToken, saveContact, showError } from '../api/client'
 import type { User } from '../types'
 import type {
   Animal,
@@ -31,6 +31,7 @@ interface DataContextValue {
   data: PatiData
   currentUser: User | null
   rememberContact: (name: string, email: string) => void
+  updateContact: (name: string, phone: string, email: string) => Promise<void>
   mutate: (path: string, method: string, body?: unknown) => Promise<void>
 }
 
@@ -121,7 +122,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  return <DataContext.Provider value={{ ...snapshot, mutate, rememberContact }}>{children}</DataContext.Provider>
+  async function updateContact(name: string, phone: string, email: string) {
+    const user = await saveContact(name, phone, email)
+    setSnapshot(prev => prev?.currentUser?.id === user.id ? { ...prev, currentUser: user } : prev)
+  }
+
+  return <DataContext.Provider value={{ ...snapshot, mutate, rememberContact, updateContact }}>{children}</DataContext.Provider>
 }
 
 export function usePatiData(): DataContextValue {
@@ -131,12 +137,36 @@ export function usePatiData(): DataContextValue {
 }
 
 export function useCitizenFields() {
-  const { currentUser, rememberContact } = usePatiData()
+  const { currentUser, rememberContact, updateContact } = usePatiData()
   const citizen = currentUser?.role === 'citizen' ? currentUser : null
-  return {
+  const saved = {
     name: citizen?.full_name === 'Vatandaş' ? '' : citizen?.full_name ?? '',
     phone: citizen?.phone ?? '',
     email: citizen?.contact_email ?? '',
+  }
+  const [draft, setDraft] = useState<Partial<typeof saved>>({})
+  const [editing, setEditing] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const values = { ...saved, ...draft }
+  const cancel = () => {
+    setDraft({})
+    setEditing(false)
+  }
+  async function save() {
+    if (!editing) return
+    setSaving(true)
+    try {
+      await updateContact(values.name.trim(), values.phone.trim(), values.email.trim())
+      cancel()
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return {
+    ...values, saved, editing, saving, save, cancel,
+    edit: () => setEditing(true),
+    change: (field: keyof typeof saved, value: string) => setDraft(prev => ({ ...prev, [field]: value })),
     disabled: currentUser?.role === 'admin',
     rememberContact,
   }
