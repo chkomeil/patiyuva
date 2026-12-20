@@ -1,0 +1,113 @@
+import forms from '@tailwindcss/forms'
+import containerQueries from '@tailwindcss/container-queries'
+
+/**
+ * Tailwind configuration copied 1:1 from the original pages' inline `tailwind-config`
+ * (CDN build with `?plugins=forms,container-queries`).
+ * @type {import('tailwindcss').Config}
+ */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'alabaster': '#F2FBF3',
+        'ivory': '#FFFFFF',
+        'border-crisp': '#D5EAD8',
+        'charcoal': '#0B3D12',
+        'terracotta': '#FF7A1A',
+        'terracotta-hover': '#B54200',
+        'terracotta-tint': '#FFF0E5',
+        'olive': '#145927',
+        'olive-tint': '#9EE4AC',
+        'ochre': '#F59E0B',
+        'ochre-tint': '#FEF3C7',
+        'light-surface': '#F2FBF3',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E3F5E6',
+        'light-on-surface': '#0B3D12',
+        'light-on-surface-muted': '#3D5E42',
+        'light-primary': '#B54200',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#145927',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#F59E0B',
+        'light-on-tertiary': '#0B3D12',
+        'light-outline': '#D5EAD8',
+        'light-outline-strong': '#A9D4B0',
+        'light-inverse-surface': '#0B3D12',
+        'light-on-inverse-surface': '#FFFFFF',
+        'dark-surface': '#07260B',
+        'dark-surface-container': '#0B3D12',
+        'dark-surface-container-low': '#09310E',
+        'dark-on-surface': '#F2FBF3',
+        'dark-on-surface-muted': '#A9D4B0',
+        'dark-primary': '#FF8533',
+        'dark-on-primary': '#07260B',
+        'dark-secondary': '#9EE4AC',
+        'dark-on-secondary': '#07260B',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#07260B',
+        'dark-outline': '#1B5623',
+        'dark-outline-strong': '#2D7A38',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-on-inverse-surface': '#0B3D12',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '72px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+  plugins: [forms, containerQueries],
+}
