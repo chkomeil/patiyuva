@@ -1,3 +1,4 @@
+import { usePatiData } from '../../context/DataContext'
 import { logout } from '../../api/client'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -113,6 +114,7 @@ const PRIMARY_BTN =
   'inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal'
 
 export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent, onStaffLogin }: NavbarProps) {
+  const { currentUser } = usePatiData()
   const nav: HeaderNavLink[] = [
     { to: '/dostlarimiz', label: 'Dostlarımız', current: current === 'animals', highlighted: highlighted === 'animals' },
     { to: '/acil-destek', label: 'Acil Destek', current: current === 'supports', highlighted: highlighted === 'supports' },
@@ -136,7 +138,14 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
       nav={nav}
       renderActions={() => (
         <>
-          {onStaffLogin ? (
+          {currentUser?.role === 'citizen' ? (
+            <button type="button" className={SECONDARY_BTN} onClick={logout}>
+              <Icon name="logout" className="text-[18px]" />
+              <span className="font-label text-label-lg">Çıkış</span>
+            </button>
+          ) : currentUser ? (
+            <Link to="/barinak-paneli" className={SECONDARY_BTN}>Personel Paneli</Link>
+          ) : onStaffLogin ? (
             <button type="button" className={SECONDARY_BTN} onClick={onStaffLogin}>
               {staffContent}
             </button>

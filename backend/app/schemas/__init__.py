@@ -401,13 +401,6 @@ class SiteSettingsRead(Read):
 SiteSettingsUpdate = partial(SiteSettingsCreate)
 
 
-class Registration(Input):
-    full_name: Name
-    email: EmailStr
-    password: Password
-    phone: Phone | None = None
-
-
 class Delta(Input):
     delta: int
 

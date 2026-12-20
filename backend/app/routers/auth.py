@@ -8,7 +8,7 @@ from sqlalchemy import or_, select
 from app.core.security import DB, Current, admin, passwords, token_for
 from app.enums import UserRole
 from app.models import User
-from app.schemas import Registration, UserCreate, UserRead, UserUpdate
+from app.schemas import UserCreate, UserRead, UserUpdate
 from app.services.common import Paging, assign, get, save
 
 router = APIRouter()
@@ -22,6 +22,7 @@ def login(db: DB, form: Annotated[OAuth2PasswordRequestForm, Depends()]):
     )
     if (
         not user
+        or user.role == "citizen"
         or not user.is_active
         or not passwords.verify(form.password, user.password_hash)
     ):
@@ -39,15 +40,6 @@ def write(db, row, values):
     if "password" in values:
         values["password_hash"] = passwords.hash(values.pop("password"))
     return save(db, assign(row, values))
-
-
-@router.post("/auth/register", status_code=201, response_model=UserRead)
-def register(db: DB, data: Registration):
-    return write(
-        db,
-        User(id="u-" + uuid4().hex[:12], role="citizen", title=data.full_name),
-        data.model_dump(),
-    )
 
 
 @router.get("/auth/me", response_model=UserRead)

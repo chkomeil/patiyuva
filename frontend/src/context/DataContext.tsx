@@ -84,10 +84,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
         if (active && version === generation.current) setError(err instanceof Error ? err.message : 'Veriler alınamadı.')
       }
     }
+    window.addEventListener('patiyuva:login', load)
     window.addEventListener('patiyuva:logout', clear)
     void load()
     return () => {
       active = false
+      window.removeEventListener('patiyuva:login', load)
       window.removeEventListener('patiyuva:logout', clear)
     }
   }, [panel])

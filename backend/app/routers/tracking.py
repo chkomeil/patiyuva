@@ -46,10 +46,13 @@ def lookup(
     page: Paging,
     request: Request,
     phone: str,
+    user: Current,
     category: TrackingCategory | None = None,
 ):
     limit_ip(request.client.host if request.client else "unknown")
     number = normalize_phone(phone)
+    if user.role == "citizen" and number != normalize_phone(user.phone):
+        raise HTTPException(403, "Yalnızca kendi kayıtlarınızı görebilirsiniz.")
     return (
         records(db, page, R.phone_normalized == number, category)
         if number
@@ -61,6 +64,6 @@ def lookup(
 def mine(db: DB, page: Paging, user: Current):
     condition = R.user_id == user.id
     number = normalize_phone(user.phone)
-    if number:
+    if number and user.role == "citizen":
         condition = condition | (R.phone_normalized == number)
     return records(db, page, condition)

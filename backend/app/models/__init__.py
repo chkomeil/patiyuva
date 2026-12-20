@@ -5,6 +5,7 @@ from .medical_records import MedicalRecord as MedicalRecord
 from .requests import StaffRequest as StaffRequest
 from .shelters import Shelter as Shelter
 from .site_settings import SiteSettings as SiteSettings
+from .sms import SmsChallenge as SmsChallenge
 from .support_notifications import Support as Support
 from .users import User as User
 from .volunteer_roles import VolunteerRole as VolunteerRole

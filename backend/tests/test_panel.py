@@ -53,6 +53,7 @@ def test_volunteer_visit(client, auth):
     assert result.status_code == 201 and result.json()["id"].startswith("GNL-")
     visit = client.post("visit-requests", json={**form, "note": "Gizli"}).json()
     assert visit["target"] == "Barınak Ziyareti"
+    client.headers.update(auth())
     response = client.get("tracking?phone=05551010101")
     assert "Gizli" not in response.text and form["phone"] not in response.text
     assert [r["category"] for r in response.json()] == ["visit", "volunteer"]
@@ -129,22 +130,24 @@ def test_site_shelter(client, auth):
     ).json() == {**story, "title": "Test"}
 
 
-def test_registration(client, auth):
+def test_admin_user_creation(client, auth):
     data = {
         "full_name": "Test",
         "email": "HELLO@example.com",
         "password": "TestExample-123",
     }
-    response = client.post("auth/register", json=data)
+    response = client.post(
+        "users", headers=auth("admin"), json={**data, "role": "staff", "title": "Test"}
+    )
     assert response.status_code == 201
     user = response.json()
     assert (
-        user["role"] == "citizen"
+        user["role"] == "staff"
         and user["email"] == "hello@example.com"
         and "password" not in response.text
     )
     assert (
-        client.post("auth/register", json={**data, "role": "admin"}).status_code == 422
+        client.post("auth/register", json={**data, "role": "admin"}).status_code == 404
     )
     headers = auth("admin")
     assert client.patch(

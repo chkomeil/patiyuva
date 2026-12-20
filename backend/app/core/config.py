@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     max_upload_mb: PositiveInt = 5
     public_base_url: str = ""
     seed_user_password: str = ""
+    demo_sms: bool = False
     port: int = 8000
 
     @model_validator(mode="after")

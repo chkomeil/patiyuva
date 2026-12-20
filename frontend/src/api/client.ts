@@ -1,4 +1,4 @@
-﻿import type { User } from '../types'
+import type { User } from '../types'
 
 const base = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
 const key = 'patiyuva.token'
@@ -44,10 +44,20 @@ export async function login(username: string, password: string, remember = true)
     '/auth/token', 'POST', new URLSearchParams({ username, password }),
   )
   if (result.user.role === 'citizen') throw new Error('Personel yetkisi gerekli.')
+  saveSession(result.access_token, remember)
+}
+
+export async function verifySms(phone: string, code: string) {
+  const result = await api<{access_token: string}>('/auth/sms/verify', 'POST', {phone, code})
+  saveSession(result.access_token, true)
+}
+
+function saveSession(value: string, remember: boolean) {
   localStorage.removeItem(key)
   sessionStorage.removeItem(key)
-  token = result.access_token
-  ;(remember ? localStorage : sessionStorage).setItem(key, result.access_token)
+  token = value
+  ;(remember ? localStorage : sessionStorage).setItem(key, value)
+  window.dispatchEvent(new Event('patiyuva:login'))
 }
 
 export function createRequest(path: string, values: object) {

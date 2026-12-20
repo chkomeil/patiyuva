@@ -12,6 +12,7 @@ from alembic import command
 temp = TemporaryDirectory()
 os.environ.update(
     ENVIRONMENT="test",
+    DEMO_SMS="true",
     DATABASE_URL=os.getenv("TEST_DATABASE_URL") or "sqlite://",
     SECRET_KEY=uuid4().hex,
     UPLOAD_DIR=temp.name,

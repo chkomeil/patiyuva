@@ -164,7 +164,8 @@ def test_donate(client, auth):
         assert client.get("supports/mama").json()["collected_amount"] == total
 
 
-def test_tracking(client):
+def test_tracking(client, auth):
+    client.headers.update(auth())
     rows = client.get("tracking", params={"phone": "+90 532 480 19 24"}).json()
     assert {r["id"]: r for r in rows} == {
         r["id"]: r for r in DATA["trackingRecords"]["05324801924"]

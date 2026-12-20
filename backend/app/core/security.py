@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.db import get_db
 from app.models import User
+from app.utils.phone import normalize_phone
 
 DB = Annotated[Session, Depends(get_db)]
 passwords = PasswordHash.recommended()
@@ -22,6 +23,9 @@ def token_for(user):
         {
             "sub": user.id,
             "role": user.role,
+            "verified_phone": normalize_phone(user.phone)
+            if user.role == "citizen"
+            else None,
             "exp": datetime.now(UTC)
             + timedelta(minutes=settings.access_token_expire_minutes),
         },
@@ -41,7 +45,13 @@ def optional_user(db: DB, token: str | None = Depends(oauth)):
             options={"require": ["exp", "sub", "role"]},
         )
         user = db.get(User, payload["sub"])
-        if user and user.is_active:
+        if user and user.is_active and user.role == payload["role"]:
+            if user.role == "citizen" and (
+                not settings.demo_sms
+                or not user.phone
+                or payload.get("verified_phone") != normalize_phone(user.phone)
+            ):
+                raise HTTPException(401, "Telefonunuzu yeniden doğrulayın.")
             return user
     except jwt.InvalidTokenError:
         pass
