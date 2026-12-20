@@ -1,6 +1,6 @@
 import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
-import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AdoptionStatusCard } from '../components/adoptions/AdoptionStatusCard'
 import { StaffLoginModal } from '../components/adoptions/StaffLoginModal'
 import { Icon } from '../components/common/Icon'
@@ -33,6 +33,21 @@ export function AdoptionTrackingPage() {
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [staffOpen, setStaffOpen] = useState(false)
   const [records, setRecords] = useState<TrackingRecord[]>([])
+  const [params] = useSearchParams()
+  const requestedId = params.get('id')
+  useEffect(() => {
+    if (!citizen || !requestedId || !currentUser?.phone) return
+    let active = true
+    api<TrackingRecord[]>('/me/requests').then(rows => {
+      if (!active) return
+      const match = rows.find(row => row.id === requestedId)
+      setRecords(match ? [match, ...rows.filter(row => row !== match)] : rows)
+      setPhone(currentUser.phone ?? '')
+      setCategory('all')
+      requestAnimationFrame(() => document.getElementById('results-section')?.scrollIntoView({ block: 'start' }))
+    }).catch(err => { if (active) window.alert(err.message) })
+    return () => { active = false }
+  }, [citizen, requestedId, currentUser?.phone])
   const hasRecords = records.length > 0
   const matches = (c: TrackingCategory) => category === 'all' || c === category
   const visibleCount = records.filter((r) => matches(r.category)).length
@@ -132,7 +147,7 @@ export function AdoptionTrackingPage() {
             </div>
           </section>
 
-          {currentUser && phone && <section id="results-section" aria-label="Talep ve Katkı Sonuçları" className="flex flex-col gap-xl">
+          {currentUser && phone && <section id="results-section" aria-label="Talep ve Katkı Sonuçları" className="scroll-mt-24 flex flex-col gap-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-md">
               <div className="flex flex-col gap-xs">
                 <h2 className="font-headline text-headline-md text-charcoal">

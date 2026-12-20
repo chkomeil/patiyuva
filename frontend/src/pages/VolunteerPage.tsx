@@ -1,3 +1,5 @@
+import { useSubmission } from '../context/useSubmission'
+import { SubmissionReceipt } from '../components/common/SubmissionReceipt'
 import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
 import { createRequest } from '../api/client'
 import { useState, type FormEvent } from 'react'
@@ -22,6 +24,7 @@ export function VolunteerPage() {
   const { data } = usePatiData()
   const [roleId, setRoleId] = useState(data.roles[0]?.id ?? '')
   const [shiftId, setShiftId] = useState(data.shifts[0]?.id ?? '')
+  const submission = useSubmission('volunteer')
   const profile = useCitizenFields()
   const sms = useSmsConfirmation()
   const [name, setName] = useState(profile.name)
@@ -30,9 +33,6 @@ export function VolunteerPage() {
   const [experience, setExperience] = useState(volunteerExperienceOptions[0].value)
   const [note, setNote] = useState('')
   const [consent, setConsent] = useState(false)
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [applicationId, setApplicationId] = useState('')
-
   const role = data.roles.find((r) => r.id === roleId) ?? data.roles[0]
   const shift = data.shifts.find((s) => s.id === shiftId) ?? data.shifts[0]
 
@@ -45,10 +45,7 @@ export function VolunteerPage() {
         full_name: applicant, sms_code, phone: profile.phone || phone, email: profile.email || email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
       })
       profile.rememberContact(applicant, profile.email || email)
-      setApplicationId(request.id)
-      setSuccessMessage(
-        `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,
-      )
+      submission.setSubmitted(request.id)
     })
   }
 
@@ -87,10 +84,10 @@ export function VolunteerPage() {
                   <span className="font-label text-label-sm text-dark-on-surface-muted tabular-nums">Süre: ~2 dk</span>
                 </div>
                 <div className="relative z-10 flex flex-col gap-sm">
-                  <h2 className="font-title text-title-lg text-ivory">Seçtiğin Gönüllü Rolü</h2>
+                  <h2 className="font-title text-title-lg text-ivory">{submission.id ? 'Gönüllü Başvurun' : 'Seçtiğin Gönüllü Rolü'}</h2>
                   <div className="rounded-lg bg-dark-surface-container-low border border-dark-outline p-md flex flex-col gap-xs">
-                    <span id="summary-role" className="font-body text-title-md text-olive-tint">{roleSummary(role)}</span>{' '}
-                    <span id="summary-shift" className="font-body text-body-sm text-dark-on-surface-muted">{shiftLabel(shift)}</span>
+                    <span id="summary-role" className="font-body text-title-md text-olive-tint">{submission.existing?.category === 'volunteer' ? submission.existing.title : roleSummary(role)}</span>{' '}
+                    <span id="summary-shift" className="font-body text-body-sm text-dark-on-surface-muted">{submission.existing?.category === 'volunteer' ? submission.existing.details : shiftLabel(shift)}</span>
                   </div>
                 </div>
                 <ul className="relative z-10 flex flex-col gap-sm pt-sm border-t border-dark-outline">
@@ -119,8 +116,11 @@ export function VolunteerPage() {
             </div>
 
             <div className="bg-ivory border border-border-crisp rounded-xl p-xl lg:p-3xl flex flex-col gap-2xl">
+              {submission.id ? <SubmissionReceipt id={submission.id} /> : submission.error || submission.loading ? (
+                <p role="status">{submission.error || 'Başvurular kontrol ediliyor…'}</p>
+              ) : <>
               {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
-              <form id="volunteer-form" hidden={successMessage !== null} onSubmit={handleSubmit}>
+              <form id="volunteer-form" onSubmit={handleSubmit}>
                 <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-2xl disabled:opacity-50">
                 <fieldset className="flex flex-col gap-lg">
                   <legend className="font-title text-title-lg text-charcoal mb-md">1. Hangi Alanda Destek Olmak İstersin?</legend>
@@ -238,22 +238,7 @@ export function VolunteerPage() {
                 </div>
                 </fieldset>
               </form>
-              <div id="volunteer-success" hidden={successMessage === null} className="bg-olive-tint border border-olive rounded-xl p-xl flex flex-col gap-md">
-                <div className="flex items-center gap-sm">
-                  <span className="inline-flex items-center justify-center w-xl h-xl rounded-full bg-olive text-ivory shrink-0">
-                    <Icon name="check" className="text-[18px]" />
-                  </span>
-                  <h2 className="font-headline text-headline-md text-charcoal">Gönüllü Başvurun Alındı!</h2>
-                </div>
-                <p id="success-message" className="font-body text-body-md text-charcoal text-pretty">{successMessage}</p>
-                <div className="flex flex-wrap items-center justify-between gap-md pt-sm border-t border-light-outline-strong">
-                  <span className="font-label text-label-md text-olive tabular-nums">Başvuru No: #{applicationId}</span>{' '}
-                  <Link to="/dostlarimiz" className="inline-flex items-center gap-xs text-charcoal hover:text-light-primary transition-colors duration-state-change">
-                    <span className="font-label text-label-lg">Dostlarımızı Keşfet</span>{' '}
-                    <Icon name="arrow_forward" className="text-[16px]" />
-                  </Link>
-                </div>
-              </div>
+              </>}
             </div>
           </section>
         </div>

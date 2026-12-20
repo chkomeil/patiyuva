@@ -16,8 +16,8 @@ const PORTAL_FEATURES = [
 export function AuthPage() {
   const navigate = useNavigate()
   const { currentUser } = usePatiData()
-  const [email, setEmail] = useState(currentUser?.email ?? 'elif.aydin@patiyuva.bel.tr')
-  const [password, setPassword] = useState('••••••••••')
+  const [email, setEmail] = useState(import.meta.env.VITE_DEMO_STAFF_ID ?? '')
+  const [password, setPassword] = useState(import.meta.env.VITE_DEMO_STAFF_PASSWORD ?? '')
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(true)
   const [forgotOpen, setForgotOpen] = useState(false)
@@ -135,7 +135,7 @@ export function AuthPage() {
               </Link>
             </form>
             <div className="pt-md border-t border-border-crisp flex items-center justify-between gap-md">
-              <span className="font-body text-body-sm text-light-on-surface-muted">Örnek Demo: {currentUser?.title ?? 'Vet. Dr. Elif Aydın'}</span>{' '}
+              <span className="font-body text-body-sm text-light-on-surface-muted">Örnek Demo: {currentUser?.title ?? 'Sistem Yöneticisi'}</span>{' '}
               <Link to="/barinak-paneli" onClick={e => {
                 if (!currentUser || currentUser.role === 'citizen') {
                   e.preventDefault()

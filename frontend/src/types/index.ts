@@ -249,6 +249,7 @@ export interface VolunteerApplication extends TrackingRecordBase {
 
 export interface Donation extends TrackingRecordBase {
   category: 'donation'
+  campaign_id?: string | null
   icon: string
   title: string
   /** Animals named (as links) at the start of the note */

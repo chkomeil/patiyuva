@@ -113,6 +113,15 @@ const SECONDARY_BTN =
 const PRIMARY_BTN =
   'inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal'
 
+function AdminLogout() {
+  return (
+    <button type="button" onClick={logout} className={PRIMARY_BTN}>
+      <Icon name="logout" className="text-[18px]" />
+      <span className="font-label text-label-lg">Çıkış</span>
+    </button>
+  )
+}
+
 export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent, onStaffLogin }: NavbarProps) {
   const { currentUser } = usePatiData()
   const name = currentUser?.full_name.trim()
@@ -172,10 +181,12 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
               {staffContent}
             </Link>
           )}
-          <Link to="/basvuru-takip" aria-current={trackingCurrent ? 'page' : undefined} className={PRIMARY_BTN}>
-            <Icon name="fact_check" className="text-[18px]" />
-            <span className="font-label text-label-lg">Başvuru Takip</span>
-          </Link>
+          {currentUser?.role === 'admin' ? <AdminLogout /> : (
+            <Link to="/basvuru-takip" aria-current={trackingCurrent ? 'page' : undefined} className={PRIMARY_BTN}>
+              <Icon name="fact_check" className="text-[18px]" />
+              <span className="font-label text-label-lg">Başvuru Takip</span>
+            </Link>
+          )}
         </>
       )}
     />
@@ -186,19 +197,22 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
 /* Minimal header of the staff login page                              */
 /* ------------------------------------------------------------------ */
 export function AuthHeader() {
+  const { currentUser } = usePatiData()
   return (
     <HeaderShell
       className="relative border-b border-border-crisp bg-alabaster/80 backdrop-blur-md"
       left={<BrandLink />}
       renderActions={() => (
         <>
-          <Link
-            to="/basvuru-takip"
-            className="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
-          >
-            <Icon name="fact_check" className="text-[18px]" />
-            <span className="font-label text-label-lg">Başvuru Takip</span>
-          </Link>
+          {currentUser?.role === 'admin' ? <AdminLogout /> : (
+            <Link
+              to="/basvuru-takip"
+              className="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
+            >
+              <Icon name="fact_check" className="text-[18px]" />
+              <span className="font-label text-label-lg">Başvuru Takip</span>
+            </Link>
+          )}
           <Link
             to="/"
             className="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"

@@ -91,7 +91,14 @@ def test_profile_follows_phone(client):
     )
     assert client.get("auth/me").json()["full_name"] == "Deniz Test"
     assert client.get("auth/me").json()["contact_email"] == "deniz@example.com"
-    assert len(client.get("me/requests").json()) == 2
+    records = client.get("me/requests").json()
+    assert len(records) == 2
+    assert (
+        next(r for r in records if r["category"] == "donation")["campaign_id"] == "mama"
+    )
+    assert (
+        next(r for r in records if r["category"] == "adoption")["animal_id"] == "poyraz"
+    )
 
 
 def test_form_requires_fresh_code(client, sms, db):

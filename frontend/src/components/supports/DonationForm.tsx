@@ -1,3 +1,5 @@
+import { useSubmission } from '../../context/useSubmission'
+import { SubmissionReceipt } from '../../components/common/SubmissionReceipt'
 import { useCitizenFields } from '../../context/DataContext'
 import { useSmsConfirmation } from '../common/useSmsConfirmation'
 import { useState, type FormEvent } from 'react'
@@ -22,19 +24,19 @@ export interface DonationValues {
 
 interface DonationFormProps {
   support: SupportNotification
-  onSubmit: (values: DonationValues) => Promise<unknown>
+  onSubmit: (values: DonationValues) => Promise<{ id: string }>
 }
 
 /** "Katkıda Bulun" card: package choice + donor details */
 export function DonationForm({ support, onSubmit }: DonationFormProps) {
   const [selected, setSelected] = useState(1) // the 2-unit package is preselected
+  const submission = useSubmission('donation', support.id)
   const profile = useCitizenFields()
   const sms = useSmsConfirmation()
   const [name, setName] = useState(profile.name)
   const [phone, setPhone] = useState(profile.phone)
   const [email, setEmail] = useState('')
   const [anonymous, setAnonymous] = useState(false)
-  const [sent, setSent] = useState(false)
 
   const amountOf = (i: number) => PACKAGE_QTY[i] * support.unit_price
 
@@ -42,14 +44,17 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
     e.preventDefault()
     if (profile.disabled) return
     await sms.start(profile.phone || phone, async sms_code => {
-      await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone || phone, sms_code, donor_name: profile.name || name, donor_email: profile.email || email, anonymous })
-      setSent(true)
+      const request = await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone || phone, sms_code, donor_name: profile.name || name, donor_email: profile.email || email, anonymous })
+      submission.setSubmitted(request.id)
       profile.rememberContact(profile.name || name, profile.email || email)
       setName(profile.phone ? name.trim() : '')
       setEmail('')
       setAnonymous(false)
     })
   }
+
+  if (submission.id) return <SubmissionReceipt id={submission.id} />
+  if (submission.error || submission.loading) return <p role="status">{submission.error || 'Başvurular kontrol ediliyor…'}</p>
 
   return (
     <section aria-labelledby="contribute-heading" className="bg-ivory border border-border-crisp rounded-lg p-xl flex flex-col gap-lg">
@@ -112,13 +117,6 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         </button>
         </fieldset>
       </form>
-      <div id="donation-success" hidden={!sent} className="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
-        <div className="flex items-center gap-sm text-olive">
-          <Icon name="check_circle" className="text-[18px]" />{' '}
-          <span className="font-label text-label-lg">Katkınız Kaydedildi</span>
-        </div>
-        <p className="font-body text-body-sm text-charcoal">Teşekkür ederiz. Resmi teslimat tutanağınız ve barınak kabul numaranız e-posta adresinize gönderildi.</p>
-      </div>
       {sms.modal}
     </section>
   )

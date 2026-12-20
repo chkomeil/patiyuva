@@ -45,4 +45,11 @@ def mine(db: DB, page: Paging, user: Current):
     number = normalize_phone(user.phone)
     if number and user.role == "citizen":
         condition = condition | (R.phone_normalized == number)
-    return records(db, page, condition)
+    rows = page.rows(db, newest_first().where(condition))
+    result = []
+    for row in rows:
+        item = tracking(db, row)
+        if row.type == "contribution":
+            item["campaign_id"] = row.campaign_id
+        result.append(item)
+    return result
