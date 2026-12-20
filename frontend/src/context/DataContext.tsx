@@ -30,7 +30,7 @@ export interface PatiData {
 interface DataContextValue {
   data: PatiData
   currentUser: User | null
-  rememberName: (name: string) => void
+  rememberContact: (name: string, email: string) => void
   mutate: (path: string, method: string, body?: unknown) => Promise<void>
 }
 
@@ -111,17 +111,17 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function rememberName(value: string) {
+  function rememberContact(value: string, email: string) {
     const name = value.trim()
     if (!name || snapshot?.currentUser?.role !== 'citizen') return
     setSnapshot(prev => {
       const user = prev?.currentUser
       if (!prev || !user || user.id !== snapshot?.currentUser?.id) return prev
-      return { ...prev, currentUser: { ...user, full_name: name, title: name } }
+      return { ...prev, currentUser: { ...user, full_name: name, title: name, contact_email: user.contact_email || email.trim() } }
     })
   }
 
-  return <DataContext.Provider value={{ ...snapshot, mutate, rememberName }}>{children}</DataContext.Provider>
+  return <DataContext.Provider value={{ ...snapshot, mutate, rememberContact }}>{children}</DataContext.Provider>
 }
 
 export function usePatiData(): DataContextValue {
@@ -131,12 +131,14 @@ export function usePatiData(): DataContextValue {
 }
 
 export function useCitizenFields() {
-  const { currentUser, rememberName } = usePatiData()
+  const { currentUser, rememberContact } = usePatiData()
   const citizen = currentUser?.role === 'citizen' ? currentUser : null
   return {
     name: citizen?.full_name === 'Vatandaş' ? '' : citizen?.full_name ?? '',
     phone: citizen?.phone ?? '',
-    rememberName,
+    email: citizen?.contact_email ?? '',
+    disabled: currentUser?.role === 'admin',
+    rememberContact,
   }
 }
 

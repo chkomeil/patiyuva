@@ -11,6 +11,7 @@ class User(Base):
     id: Mapped[str] = mapped_column(primary_key=True)
     full_name: Mapped[str] = mapped_column()
     email: Mapped[str] = mapped_column(unique=True)
+    contact_email: Mapped[str | None] = mapped_column()
     staff_no: Mapped[str | None] = mapped_column(unique=True)
     phone: Mapped[str | None] = mapped_column()
     role: Mapped[str] = mapped_column(

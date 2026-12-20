@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { usePatiData } from '../../context/DataContext'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, showError } from '../../api/client'
 import { Icon } from './Icon'
 
@@ -9,6 +10,7 @@ type Pending = {
 }
 
 export function useSmsConfirmation() {
+  const { currentUser } = usePatiData()
   const [pending, setPending] = useState<Pending | null>(null)
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
@@ -30,6 +32,10 @@ export function useSmsConfirmation() {
     locked.current = true
     setBusy(true)
     try {
+      if (currentUser) {
+        await submit('')
+        return
+      }
       const result = await api<{demo_code: string}>('/auth/sms/request', 'POST', { phone })
       setError('')
       setCode('')
@@ -73,13 +79,13 @@ export function useSmsConfirmation() {
           </span>
           <p className="font-body text-body-md break-words">{pending.phone} için doğrulama kodun <strong className="tabular-nums">{pending.preview}</strong>. Kod 5 dakika geçerli.</p>
         </div>
-        <label htmlFor="sms-code" className="font-label text-label-md">6 haneli kodu gir</label>
+        <label htmlFor="sms-code" className="font-label text-label-md">Doğrulama kodunu gir</label>
         <input ref={input} id="sms-code" type="text" inputMode="numeric" autoComplete="off"
-          pattern="[0-9]{6}" maxLength={6} required readOnly={busy}
+          maxLength={64} required readOnly={busy}
           className="rounded-lg border border-border-crisp bg-alabaster p-md font-title text-title-lg tracking-widest"
-          value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
+          value={code} onChange={e => setCode(e.target.value)} />
         {error && <p role="alert" className="font-body text-body-sm text-light-primary">{error}</p>}
-        <button type="submit" disabled={busy || code.length !== 6} className="rounded-full bg-terracotta text-charcoal px-lg py-sm font-label text-label-lg disabled:opacity-50">
+        <button type="submit" disabled={busy || !code.trim()} className="rounded-full bg-terracotta text-charcoal px-lg py-sm font-label text-label-lg disabled:opacity-50">
           {busy ? 'Bekleyin…' : 'Doğrula ve devam et'}
         </button>
         <div className="flex justify-between font-label text-label-md">

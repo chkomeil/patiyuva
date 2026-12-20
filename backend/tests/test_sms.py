@@ -7,14 +7,14 @@ from app.models import SmsChallenge
 
 
 @pytest.mark.parametrize("phone", ["05324801924", "05557893210"])
-def test_demo_session(client, phone, sms):
+def test_demo_session(client, phone):
     assert client.get("tracking?phone=" + phone).status_code == 401
     form = {"phone": phone}
     code = client.post("auth/sms/request", json=form).json()["demo_code"]
     assert len(code) == 6
-    bad = f"{(int(code) + 1) % 1000000:06}"
+    bad = "  "
     assert client.post("auth/sms/verify", json={**form, "code": bad}).status_code == 400
-    form["code"] = code
+    form["code"] = "7"
     result = client.post("auth/sms/verify", json=form)
     assert result.status_code == 200, result.text
     assert client.post("auth/sms/verify", json=form).status_code == 400
@@ -22,9 +22,7 @@ def test_demo_session(client, phone, sms):
     assert client.get("auth/me").json()["role"] == "citizen"
     assert client.get("requests").status_code == 403
     assert client.get("tracking?phone=05551111222").status_code == 403
-    assert len(
-        client.get("me/requests", headers={"X-SMS-Code": sms(phone)}).json()
-    ) == (4 if phone == "05324801924" else 0)
+    assert len(client.get("me/requests").json()) == (4 if phone == "05324801924" else 0)
 
 
 def test_expiry(client, db, monkeypatch):
@@ -48,7 +46,7 @@ def test_expiry(client, db, monkeypatch):
     )
 
 
-def test_profile_follows_phone(client, sms):
+def test_profile_follows_phone(client):
     def login(number):
         client.headers.pop("Authorization", None)
         data = {"phone": number}
@@ -62,7 +60,6 @@ def test_profile_follows_phone(client, sms):
         client.post(
             "adoption-applications",
             json={
-                "sms_code": sms("1234"),
                 "name": "  Deniz Test  ",
                 "phone": "9999",
                 "email": "deniz@example.com",
@@ -75,17 +72,15 @@ def test_profile_follows_phone(client, sms):
         == 201
     )
     assert client.get("auth/me").json()["full_name"] == "Deniz Test"
+    assert client.get("auth/me").json()["contact_email"] == "deniz@example.com"
     assert login("9999")["full_name"] == ""
-    assert client.get("me/requests", headers={"X-SMS-Code": sms("9999")}).json() == []
+    assert client.get("me/requests").json() == []
     assert login("12 34")["full_name"] == "Deniz Test"
-    assert (
-        len(client.get("me/requests", headers={"X-SMS-Code": sms("1234")}).json()) == 1
-    )
+    assert len(client.get("me/requests").json()) == 1
     assert (
         client.post(
             "supports/mama/contributions",
             json={
-                "sms_code": sms("1234"),
                 "anonymous": True,
                 "donor_name": "Deniz Test",
                 "donor_email": "deniz@example.com",
@@ -95,9 +90,8 @@ def test_profile_follows_phone(client, sms):
         == 201
     )
     assert client.get("auth/me").json()["full_name"] == "Deniz Test"
-    assert (
-        len(client.get("me/requests", headers={"X-SMS-Code": sms("1234")}).json()) == 2
-    )
+    assert client.get("auth/me").json()["contact_email"] == "deniz@example.com"
+    assert len(client.get("me/requests").json()) == 2
 
 
 def test_form_requires_fresh_code(client, sms, db):
@@ -110,12 +104,12 @@ def test_form_requires_fresh_code(client, sms, db):
 
     form = {"phone": "13579", "full_name": "Test"}
     before = count()
-    assert client.post("visit-requests", json=form).status_code == 422
-    code = sms(form["phone"])
-    form["sms_code"] = f"{(int(code) + 1) % 1000000:06}"
+    assert client.post("visit-requests", json=form).status_code == 400
+    sms(form["phone"])
+    form["sms_code"] = ""
     assert client.post("visit-requests", json=form).status_code == 400
     assert count() == before
-    form["sms_code"] = code
+    form["sms_code"] = "test"
     assert client.post("visit-requests", json=form).status_code == 201
     assert client.post("visit-requests", json=form).status_code == 400
     assert count() == before + 1

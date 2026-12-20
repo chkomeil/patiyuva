@@ -198,3 +198,24 @@ def test_staff_form_details(client, auth, sms):
     volunteer = client.get("requests/GNL-4812", headers=auth()).json()
     assert volunteer["role_id"] == "yuruyus"
     assert volunteer["shift_id"] == "cmt-sabah"
+
+
+def test_admin_deletion_and_session_profile(client, auth):
+    admin = auth("admin")
+    data = {"phone": "000000", "full_name": "Changed", "email": "other@example.com"}
+    assert client.post("visit-requests", json=data, headers=admin).status_code == 403
+    row = client.post("visit-requests", json=data, headers=auth("citizen"))
+    assert row.status_code == 201
+    path = "requests/" + row.json()["id"]
+    details = client.get(path, headers=admin).json()
+    assert details["applicant"] == "Örnek Vatandaş"
+    assert details["phone"] == "0532 480 19 24"
+    assert details["email"] == "vatandas@ornek.com"
+    for role in ("staff", "vet", "citizen"):
+        assert client.delete(path, headers=auth(role)).status_code == 403
+    assert client.delete(path, headers=admin).status_code == 204
+    assert client.get(path, headers=admin).status_code == 404
+    before = client.get("supports/asi").json()["collected_amount"]
+    assert client.delete("requests/KTK-3291", headers=admin).status_code == 204
+    assert client.get("supports/asi").json()["collected_amount"] == before - 2
+    assert client.delete("requests/KTK-3291", headers=admin).status_code == 404

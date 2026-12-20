@@ -1,8 +1,8 @@
 from fastapi import APIRouter
 
-from app.core.security import DB, staff
+from app.core.security import DB, admin, staff
 from app.enums import RequestType
-from app.models import StaffRequest, User
+from app.models import StaffRequest, Support, User
 from app.schemas import Resolve
 from app.services.common import Paging, get
 from app.services.requests import newest_first, panel, resolve
@@ -41,3 +41,13 @@ def request_detail(db: DB, id: str):
 @router.patch("/{id}/resolve")
 def answer(db: DB, id: str, data: Resolve, user: User = staff):
     return resolve(db, id, data, user)
+
+
+@router.delete("/{id}", dependencies=[admin], status_code=204)
+def delete_request(db: DB, id: str):
+    row = get(db, StaffRequest, id, lock=True)
+    if row.type == "contribution" and row.counted and row.campaign_id:
+        campaign = get(db, Support, row.campaign_id, lock=True)
+        campaign.collected_amount = max(0, campaign.collected_amount - row.quantity)
+    db.delete(row)
+    db.commit()

@@ -147,6 +147,7 @@ def seed(db, reset=False):
                     role=role,
                     full_name=name,
                     email=email,
+                    contact_email=email if role == "citizen" else None,
                     staff_no=number,
                     title=title,
                     phone=phone,

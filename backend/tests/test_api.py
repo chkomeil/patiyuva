@@ -119,7 +119,7 @@ def test_adopt(client, auth, sms):
     }
     row = client.post(
         "adoption-applications",
-        json={**data, "sms_code": sms("05324801924")},
+        json=data,
         headers=auth("citizen"),
     ).json()
     assert (
@@ -148,7 +148,7 @@ def test_adopt(client, auth, sms):
         len(
             client.get(
                 "me/requests",
-                headers={**auth("citizen"), "X-SMS-Code": sms("05324801924")},
+                headers=auth("citizen"),
             ).json()
         )
         == 5

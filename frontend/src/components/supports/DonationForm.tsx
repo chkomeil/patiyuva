@@ -40,10 +40,11 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    await sms.start(phone, async sms_code => {
-      await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: phone, sms_code, donor_name: name, donor_email: email, anonymous })
+    if (profile.disabled) return
+    await sms.start(profile.phone || phone, async sms_code => {
+      await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone || phone, sms_code, donor_name: profile.name || name, donor_email: profile.email || email, anonymous })
       setSent(true)
-      profile.rememberName(name)
+      profile.rememberContact(profile.name || name, profile.email || email)
       setName(profile.phone ? name.trim() : '')
       setEmail('')
       setAnonymous(false)
@@ -56,7 +57,9 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         <h2 id="contribute-heading" className="font-headline text-headline-md text-charcoal">Katkıda Bulun</h2>
         <p id="camp-contribute-text" className="font-body text-body-sm text-light-on-surface-muted text-pretty">{support.contribute_text}</p>
       </div>
-      <form id="donation-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
+      {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
+      <form id="donation-form" onSubmit={handleSubmit}>
+        <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-md disabled:opacity-50">
         <div className="flex flex-col gap-xs">
           <span className="font-label text-label-md text-charcoal">Paket Seçimi</span>
           <div id="package-group" className="grid grid-cols-1 gap-sm" role="group" aria-label={`${support.unit} seçenekleri`}>
@@ -85,15 +88,15 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="donor-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="donor-name" name="donor_name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Emre Yılmaz" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
+          <input id="donor-name" name="donor_name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Emre Yılmaz" className={INPUT} readOnly={!!profile.name} value={profile.name || name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="donor-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-          <input id="donor-phone" type="tel" required maxLength={40} className={INPUT} readOnly={!!profile.phone} value={phone} onChange={e => setPhone(e.target.value)} />
+          <input id="donor-phone" type="tel" required maxLength={40} className={INPUT} readOnly={!!profile.phone} value={profile.phone || phone} onChange={e => setPhone(e.target.value)} />
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="donor-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-          <input id="donor-email" name="donor_email" type="email" required placeholder="Teslimat tutanağı için e-posta" className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input id="donor-email" name="donor_email" type="email" required placeholder="Teslimat tutanağı için e-posta" className={INPUT} readOnly={!!profile.email} value={profile.email || email} onChange={(e) => setEmail(e.target.value)} />
         </div>
         <label className="flex items-center gap-sm cursor-pointer pt-xs">
           <input type="checkbox" name="anonymous" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} className="rounded-sm border-light-outline-strong text-charcoal focus:ring-charcoal" />{' '}
@@ -107,6 +110,7 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
           <span id="submit-donation-label" className="font-label text-label-lg tabular-nums">Destek Ol — {money(amountOf(selected))}</span>{' '}
           <Icon name="arrow_forward" className="text-[18px]" />
         </button>
+        </fieldset>
       </form>
       <div id="donation-success" hidden={!sent} className="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
         <div className="flex items-center gap-sm text-olive">

@@ -38,12 +38,13 @@ export function VolunteerPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    await sms.start(phone, async sms_code => {
-      const applicant = name.trim()
+    if (profile.disabled) return
+    await sms.start(profile.phone || phone, async sms_code => {
+      const applicant = profile.name || name.trim()
       const request = await createRequest('/volunteer/applications', {
-        full_name: applicant, sms_code, phone, email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
+        full_name: applicant, sms_code, phone: profile.phone || phone, email: profile.email || email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
       })
-      profile.rememberName(applicant)
+      profile.rememberContact(applicant, profile.email || email)
       setApplicationId(request.id)
       setSuccessMessage(
         `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,
@@ -118,7 +119,9 @@ export function VolunteerPage() {
             </div>
 
             <div className="bg-ivory border border-border-crisp rounded-xl p-xl lg:p-3xl flex flex-col gap-2xl">
-              <form id="volunteer-form" className="flex flex-col gap-2xl" hidden={successMessage !== null} onSubmit={handleSubmit}>
+              {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
+              <form id="volunteer-form" hidden={successMessage !== null} onSubmit={handleSubmit}>
+                <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-2xl disabled:opacity-50">
                 <fieldset className="flex flex-col gap-lg">
                   <legend className="font-title text-title-lg text-charcoal mb-md">1. Hangi Alanda Destek Olmak İstersin?</legend>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
@@ -172,15 +175,15 @@ export function VolunteerPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-name" className="font-label text-label-md text-charcoal">Ad Soyad</label>{' '}
-                      <input id="vol-name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
+                      <input id="vol-name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} readOnly={!!profile.name} value={profile.name || name} onChange={(e) => setName(e.target.value)} />
                     </div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-phone" className="font-label text-label-md text-charcoal">Telefon Numarası</label>{' '}
-                      <input id="vol-phone" type="tel" required placeholder="05XX XXX XX XX" className={INPUT} readOnly={!!profile.phone} value={phone} onChange={(e) => setPhone(e.target.value)} />
+                      <input id="vol-phone" type="tel" required placeholder="05XX XXX XX XX" className={INPUT} readOnly={!!profile.phone} value={profile.phone || phone} onChange={(e) => setPhone(e.target.value)} />
                     </div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-email" className="font-label text-label-md text-charcoal">E-posta Adresi</label>{' '}
-                      <input id="vol-email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} />
+                      <input id="vol-email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} readOnly={!!profile.email} value={profile.email || email} onChange={(e) => setEmail(e.target.value)} />
                     </div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-exp" className="font-label text-label-md text-charcoal">Hayvan Bakım Deneyimin</label>{' '}
@@ -233,6 +236,7 @@ export function VolunteerPage() {
                     <Icon name="arrow_forward" className="text-[18px] transition-transform duration-state-change group-hover:translate-x-xs" />
                   </button>
                 </div>
+                </fieldset>
               </form>
               <div id="volunteer-success" hidden={successMessage === null} className="bg-olive-tint border border-olive rounded-xl p-xl flex flex-col gap-md">
                 <div className="flex items-center gap-sm">

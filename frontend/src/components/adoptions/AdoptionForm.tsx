@@ -39,10 +39,12 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    await sms.start(values.phone, async sms_code => {
-      await onSubmit(values, consent, sms_code)
+    if (profile.disabled) return
+    const contact = { ...values, name: profile.name || values.name, phone: profile.phone || values.phone, email: profile.email || values.email }
+    await sms.start(contact.phone, async sms_code => {
+      await onSubmit(contact, consent, sms_code)
       setSent(true)
-      profile.rememberName(values.name)
+      profile.rememberContact(contact.name, contact.email)
       setValues({ ...EMPTY, name: profile.phone ? values.name.trim() : '', phone: profile.phone })
       setConsent(false)
     })
@@ -56,19 +58,21 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
           Ön başvurunuz barınak ekibimiz tarafından 48 saat içinde değerlendirilerek sizinle iletişime geçilir.
         </p>
       </div>
-      <form id="adoption-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
+      {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
+      <form id="adoption-form" onSubmit={handleSubmit}>
+        <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-md disabled:opacity-50">
         <div className="flex flex-col gap-xs">
           <label htmlFor="applicant-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="applicant-name" name="name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} value={values.name} onChange={(e) => set('name', e.target.value)} />
+          <input id="applicant-name" name="name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} readOnly={!!profile.name} value={profile.name || values.name} onChange={(e) => set('name', e.target.value)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
           <div className="flex flex-col gap-xs">
             <label htmlFor="applicant-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} readOnly={!!profile.phone} value={values.phone} onChange={(e) => set('phone', e.target.value)} />
+            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} readOnly={!!profile.phone} value={profile.phone || values.phone} onChange={(e) => set('phone', e.target.value)} />
           </div>
           <div className="flex flex-col gap-xs">
             <label htmlFor="applicant-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-            <input id="applicant-email" name="email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} value={values.email} onChange={(e) => set('email', e.target.value)} />
+            <input id="applicant-email" name="email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} readOnly={!!profile.email} value={profile.email || values.email} onChange={(e) => set('email', e.target.value)} />
           </div>
         </div>
         <div className="flex flex-col gap-xs">
@@ -121,6 +125,7 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
           <span className="font-label text-label-lg">Başvuruyu Gönder</span>{' '}
           <Icon name="arrow_forward" className="text-[18px]" />
         </button>
+        </fieldset>
       </form>
       <div id="application-success" hidden={!sent} className="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
         <div className="flex items-center gap-sm text-olive">

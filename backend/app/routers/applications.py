@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from app.core.security import DB, OptionalUser, token_for
 from app.routers.sms import citizen_for_phone, consume_code
@@ -29,14 +29,13 @@ def contribution(db: DB, user: OptionalUser, id: str, data: Contribution):
 
 
 def verified_submit(db, user, kind, data, campaign_id=None):
-    phone = (
-        user.phone
-        if user and user.role == "citizen"
-        else (data.donor_phone if kind == "contribution" else data.phone)
-    )
+    if user:
+        if user.role == "admin":
+            raise HTTPException(403, "Yönetici hesabıyla başvuru yapılamaz.")
+        return submit(db, user, kind, data, campaign_id)
+    phone = data.donor_phone if kind == "contribution" else data.phone
     number = consume_code(db, phone, data.sms_code)
-    actor = user or citizen_for_phone(db, number)
+    actor = citizen_for_phone(db, number)
     result = submit(db, actor, kind, data, campaign_id)
-    if user is None:
-        result["access_token"] = token_for(actor)
+    result["access_token"] = token_for(actor)
     return result

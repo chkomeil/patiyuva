@@ -316,6 +316,7 @@ export interface User {
   id: string
   full_name: string
   email: string
+  contact_email?: string | null
   phone?: string | null
   role: UserRole
   title: string

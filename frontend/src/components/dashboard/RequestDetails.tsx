@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { api } from '../../api/client'
 import { usePatiData } from '../../context/DataContext'
 import { volunteerExperienceOptions } from '../../data/mock'
@@ -77,6 +77,8 @@ interface Props {
 }
 
 export function RequestDetails({ id, target, onClose, onResolve }: Props) {
+  const { currentUser, mutate } = usePatiData()
+  const [deleting, setDeleting] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [request, setRequest] = useState<RequestDetail>()
   const [error, setError] = useState('')
@@ -89,6 +91,21 @@ export function RequestDetails({ id, target, onClose, onResolve }: Props) {
       .catch(err => { if (active) setError(err.message) })
     return () => { active = false; node.close() }
   }, [id])
+
+  async function remove() {
+    if (!request || deleting) return
+    const adjustment = request.counted && request.campaign_id
+      ? ' Sayılan katkı kampanya toplamından düşülecek.' : ''
+    if (!window.confirm(`#${id} numaralı talep kalıcı olarak silinsin mi?${adjustment}`)) return
+    setDeleting(true)
+    try {
+      await mutate('/requests/' + encodeURIComponent(id), 'DELETE')
+      onClose()
+    } catch (err) {
+      setDeleting(false)
+      window.alert(err instanceof Error ? err.message : 'Talep silinemedi.')
+    }
+  }
 
   return (
     <dialog ref={dialog} aria-labelledby="request-heading" onCancel={onClose}
@@ -112,8 +129,13 @@ export function RequestDetails({ id, target, onClose, onResolve }: Props) {
           </> : <p role="status">{error || 'Talep yükleniyor…'}</p>}
         </div>
         <div className="flex flex-wrap justify-end gap-sm p-lg border-t border-border-crisp">
+          {request && currentUser?.role === 'admin' && (
+            <button type="button" className="mr-auto inline-flex items-center gap-xs font-label text-label-md text-light-primary" disabled={deleting} onClick={remove}>
+              <Icon name="delete" className="text-[18px]" />{deleting ? 'Siliniyor…' : 'Talebi sil'}
+            </button>
+          )}
           <button type="button" className={BTN_GHOST} onClick={onClose}>Kapat</button>
-          {request && <button type="button" className={BTN_PRIMARY} onClick={() => onResolve(request)}>Yanıtla &amp; Sonuçlandır</button>}
+          {request && <button type="button" disabled={deleting} className={BTN_PRIMARY} onClick={() => onResolve(request)}>Yanıtla &amp; Sonuçlandır</button>}
         </div>
       </div>
     </dialog>

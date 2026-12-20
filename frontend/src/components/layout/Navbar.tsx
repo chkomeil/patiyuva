@@ -157,7 +157,9 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
               <span className="font-label text-label-lg">Çıkış</span>
             </button>
           ) : currentUser ? (
-            <Link to="/barinak-paneli" className={SECONDARY_BTN}>
+            <Link to="/barinak-paneli" className={currentUser.role === 'admin'
+              ? 'inline-flex items-center justify-center gap-xs rounded-full bg-olive text-ivory hover:bg-charcoal px-lg py-sm transition-colors duration-state-change'
+              : SECONDARY_BTN}>
               {staffBadge}
               <span className="font-label text-label-lg">Personel Paneli</span>
             </Link>

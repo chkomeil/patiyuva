@@ -109,6 +109,7 @@ class UserCreate(Input):
 
 
 class UserRead(Read):
+    contact_email: EmailStr | None
     id: str
     full_name: str
     email: EmailStr
@@ -406,7 +407,7 @@ class Delta(Input):
 
 
 class VerifiedForm(Input):
-    sms_code: str = Field(pattern=r"^[0-9]{6}$", exclude=True)
+    sms_code: str | None = Field(None, max_length=64, exclude=True)
 
 
 class Adoption(VerifiedForm):

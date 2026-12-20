@@ -82,11 +82,14 @@ def submit(db, user, kind, data, campaign_id=None):
     anonymous = kind == "contribution" and data.anonymous
     if user and user.role == "citizen":
         phone = user.phone
-        if name:
-            user.full_name = name
-            user.title = name
-        else:
+        if user.full_name.strip() and user.full_name != "Vatandaş":
             name = user.full_name.strip()
+        elif name:
+            user.full_name = user.title = name
+        if user.contact_email:
+            email = user.contact_email
+        elif email:
+            user.contact_email = email
     if anonymous:
         name = "İsimsiz Destekçi"
     elif not name:

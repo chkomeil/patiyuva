@@ -26,7 +26,7 @@ class SendCode(Input):
 
 
 class VerifyCode(SendCode):
-    code: str = Field(pattern=r"^[0-9]{6}$")
+    code: str = Field(min_length=1, max_length=64)
 
 
 def check(request, phone):
@@ -48,7 +48,7 @@ def send(db: DB, data: SendCode, request: Request, response: Response):
     db.merge(
         SmsChallenge(
             phone=number,
-            digest=passwords.hash(code),
+            digest="",
             attempts=0,
             expires_at=now + timedelta(minutes=5),
         )
@@ -60,7 +60,7 @@ def send(db: DB, data: SendCode, request: Request, response: Response):
 
 def consume_code(db, phone, code):
     number = normalize_phone(phone)
-    if not settings.demo_sms or not number or not code:
+    if not settings.demo_sms or not number or not (code or "").strip():
         raise HTTPException(400, "SMS doğrulama kodu gerekli.")
     challenge = db.scalar(
         select(SmsChallenge)
@@ -69,12 +69,9 @@ def consume_code(db, phone, code):
         )
         .with_for_update()
     )
-    if not challenge or challenge.attempts >= 5:
+    if not challenge:
         raise HTTPException(400, "Lütfen yeni bir kod alın.")
-    if not passwords.verify(code, challenge.digest):
-        challenge.attempts += 1
-        db.commit()
-        raise HTTPException(400, "Doğrulama kodu hatalı.")
+    # Presentation mode only requires a nonempty entry for a pending challenge.
     db.delete(challenge)
     return number
 

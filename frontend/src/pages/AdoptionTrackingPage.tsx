@@ -11,7 +11,7 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { findAnimal, usePatiData } from '../context/DataContext'
 import { trackingDemoPhones } from '../data/mock'
 import { cx } from '../lib/format'
-import { verifySms, logout } from '../api/client'
+import { api, verifySms, logout } from '../api/client'
 import type { TrackingCategory, TrackingRecord } from '../types'
 
 type CategoryFilter = TrackingCategory | 'all'
@@ -42,7 +42,9 @@ export function AdoptionTrackingPage() {
     setPhone('')
     setRecords([])
     return sms.start(value, async code => {
-      const rows = await verifySms(value, code)
+      const rows = currentUser
+        ? await api<TrackingRecord[]>(citizen ? '/me/requests' : '/tracking?phone=' + encodeURIComponent(value))
+        : await verifySms(value, code)
       setRecords(rows)
       setCategory('all')
       setPhone(value)

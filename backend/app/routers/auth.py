@@ -39,6 +39,8 @@ def write(db, row, values):
         values["email"] = values["email"].lower()
     if "password" in values:
         values["password_hash"] = passwords.hash(values.pop("password"))
+    if "email" in values and values.get("role", row.role) == "citizen":
+        row.contact_email = values["email"]
     return save(db, assign(row, values))
 
 
