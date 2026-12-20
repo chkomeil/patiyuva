@@ -24,7 +24,18 @@ def requests(
 
 @router.get("/{id}")
 def request_detail(db: DB, id: str):
-    return panel(get(db, StaffRequest, id))
+    row = get(db, StaffRequest, id)
+    return {
+        **panel(row),
+        "phone": row.phone,
+        "role_id": row.role_id,
+        "shift_id": row.shift_id,
+        "reply_author": row.reply_author,
+        "replied_at": row.replied_at,
+        "public_details": row.public_details,
+        "public_note": row.public_note,
+        "note_animal_ids": row.note_animal_ids,
+    }
 
 
 @router.patch("/{id}/resolve")

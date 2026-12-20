@@ -1,3 +1,4 @@
+import { RequestDetails } from '../components/dashboard/RequestDetails'
 import { api, showError } from '../api/client'
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimalNameLink } from '../components/animals/AnimalNameLink'
@@ -87,6 +88,7 @@ export function DashboardPage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const toastTimer = useRef(0)
 
+  const [selectedRequest, setSelectedRequest] = useState<string | null>(null)
   const [reqFilter, setReqFilter] = useState<RequestType | 'all'>('all')
   const [animalQuery, setAnimalQuery] = useState('')
   const [animalStatus, setAnimalStatus] = useState<AnimalStatus | 'all'>('all')
@@ -672,7 +674,7 @@ export function DashboardPage() {
             <div id="requests-list" className="flex flex-col gap-md">
               {requests.length === 0 && <PanelEmptyState text="Bu kategoride talep yok." />}
               {requests.map((r) => (
-                <article key={r.id} className={cx(CARD, 'p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-md')}>
+                <article key={r.id} className={cx(CARD, 'relative hover:border-olive focus-within:border-olive p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-md')}>
                   <div className="flex flex-col gap-xs">
                     <div className="flex flex-wrap items-center gap-sm">
                       <PanelBadge label={REQUEST_TYPE_LABEL[r.type]} className="bg-alabaster border border-border-crisp text-charcoal" />
@@ -682,9 +684,9 @@ export function DashboardPage() {
                       </span>
                     </div>
                     <h3 className="font-title text-title-lg text-charcoal">
-                      {r.applicant} — <span className="text-olive">{requestTarget(r)}</span>
+                      {r.applicant} — <span className="text-olive">{r.target}</span>
                     </h3>
-                    <span className="font-body text-body-sm text-light-on-surface-muted tabular-nums">Telefon: {r.phone}</span>
+                    <span className="font-body text-body-sm text-light-on-surface-muted tabular-nums">{r.phone.includes('@') ? 'E-posta' : 'Telefon'}: {r.phone || 'Belirtilmedi'}</span>
                     {r.reply && (
                       <p className="mt-xs rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-sm text-charcoal">
                         <strong>Personel Yanıtı:</strong> {r.reply}
@@ -692,7 +694,11 @@ export function DashboardPage() {
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-sm shrink-0">
-                    <button type="button" className={BTN_PRIMARY} onClick={() => resolveRequest(r)}>
+                    <button type="button" className={cx(BTN_GHOST, 'after:absolute after:inset-0 after:rounded-xl')} aria-haspopup="dialog" aria-label={`Talep detayları, ${r.applicant}, ${r.id}`} onClick={() => setSelectedRequest(r.id)}>
+                      <Icon name="description" className="text-[17px]" />
+                      <span>Detaylar</span>
+                    </button>
+                    <button type="button" className={cx(BTN_PRIMARY, 'relative z-10')} onClick={() => resolveRequest(r)}>
                       <Icon name="rate_review" className="text-[17px]" />
                       <span>Yanıtla &amp; Sonuçlandır</span>
                     </button>
@@ -1151,6 +1157,14 @@ export function DashboardPage() {
           </section>
         </div>
       </main>
+      {selectedRequest && (
+        <RequestDetails
+          id={selectedRequest}
+          target={requestTarget}
+          onClose={() => setSelectedRequest(null)}
+          onResolve={request => { setSelectedRequest(null); resolveRequest(request) }}
+        />
+      )}
       <EditorModal config={editor} photoSuggestions={panelPhotoSuggestions} onClose={() => setEditor(null)} />
       <PanelToast message={toastMsg} />
     </PageContainer>

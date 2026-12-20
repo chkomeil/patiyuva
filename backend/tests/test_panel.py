@@ -166,3 +166,30 @@ def test_health_cors(client):
     result = client.get("health", headers={"Origin": "http://localhost:5173"})
     assert result.json() == {"status": "ok"}
     assert "X-Total-Count" in result.headers["access-control-expose-headers"]
+
+
+def test_staff_form_details(client, auth):
+    data = {
+        "animal_id": "poyraz",
+        "name": "Test",
+        "phone": "123",
+        "email": "test@example.com",
+        "housing": "garden",
+        "other_pets": "yes",
+        "reason": "Bahçeli ev",
+        "consent": True,
+    }
+    key = client.post("adoption-applications", json=data).json()["id"]
+    path = "requests/" + key
+    assert client.get(path).status_code == 401
+    assert client.get(path, headers=auth("citizen")).status_code == 403
+    details = client.get(path, headers=auth("admin")).json()
+    assert details["email"] == data["email"]
+    assert details["details"] == {
+        k: data[k] for k in ("housing", "other_pets", "reason", "consent")
+    }
+    assert details["reply_author"] is None
+    assert details["replied_at"] is None
+    volunteer = client.get("requests/GNL-4812", headers=auth()).json()
+    assert volunteer["role_id"] == "yuruyus"
+    assert volunteer["shift_id"] == "cmt-sabah"

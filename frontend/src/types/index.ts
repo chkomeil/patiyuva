@@ -287,6 +287,29 @@ export interface StaffRequest {
   counted: boolean
 }
 
+export interface RequestDetail extends StaffRequest {
+  email: string | null
+  amount: number
+  created_at: string
+  role_id: string | null
+  shift_id: string | null
+  reply_author: string | null
+  replied_at: string | null
+  public_details: string | null
+  public_note: string | null
+  note_animal_ids: string[]
+  details: {
+    housing?: 'apartment' | 'garden' | 'detached'
+    other_pets?: 'yes' | 'no'
+    reason?: string
+    consent?: boolean
+    experience?: string
+    note?: string
+    preferred_date?: string | null
+    anonymous?: boolean
+  }
+}
+
 export type UserRole = 'citizen' | 'staff' | 'vet' | 'admin'
 
 export interface User {
