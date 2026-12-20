@@ -148,7 +148,6 @@ class AnimalPhotoCreate(Input):
 
 
 class AnimalPhotoRead(OmitMissing):
-    animal_id: str
     url: str
     alt: str
     thumb_alt: str | None
