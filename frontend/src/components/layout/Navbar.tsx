@@ -115,6 +115,8 @@ const PRIMARY_BTN =
 
 export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent, onStaffLogin }: NavbarProps) {
   const { currentUser } = usePatiData()
+  const name = currentUser?.full_name.trim()
+  const citizenLabel = name && name !== 'Vatandaş' ? name : currentUser?.phone
   const nav: HeaderNavLink[] = [
     { to: '/dostlarimiz', label: 'Dostlarımız', current: current === 'animals', highlighted: highlighted === 'animals' },
     { to: '/acil-destek', label: 'Acil Destek', current: current === 'supports', highlighted: highlighted === 'supports' },
@@ -148,6 +150,9 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
         <>
           {currentUser?.role === 'citizen' ? (
             <button type="button" className={SECONDARY_BTN} onClick={logout}>
+              {citizenLabel && (
+                <span className="max-w-[9rem] truncate font-label text-label-lg" title={citizenLabel}>{citizenLabel}</span>
+              )}
               <Icon name="logout" className="text-[18px]" />
               <span className="font-label text-label-lg">Çıkış</span>
             </button>
