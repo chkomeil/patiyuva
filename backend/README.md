@@ -1,0 +1,5 @@
+﻿# PatiYuva API
+
+Use Python 3.12 and PostgreSQL 15+. From backend, install requirements.txt, copy .env.example to .env and set database credentials and a random SECRET_KEY. Run `alembic upgrade head`, then `python seed.py` and `uvicorn app.main:app --reload`. Run `pytest` with SQLite or set TEST_DATABASE_URL to a dedicated disposable PostgreSQL database.
+
+On Railway set the service root to backend, ENVIRONMENT=production, DATABASE_URL, SECRET_KEY, CORS_ORIGINS and PUBLIC_BASE_URL. Mount a persistent volume at /data and set UPLOAD_DIR=/data/uploads. Without a volume uploads disappear on redeployment. Migrations run on startup. Demo data is optional and requires a manual python seed.py with SEED_USER_PASSWORD. Rotate demo credentials before public use.

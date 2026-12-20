@@ -23,3 +23,11 @@ npm-debug.log*
 # Local Claude Code settings & installer (not part of the project)
 .claude/settings.local.json
 install.cmd
+
+# Backend
+backend/.env
+backend/.venv/
+backend/uploads/
+backend/.pytest_cache/
+__pycache__/
+*.pyc
