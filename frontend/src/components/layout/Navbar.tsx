@@ -121,9 +121,17 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
     { to: '/#surec', label: 'Süreç Nasıl İşler?' },
   ]
 
+  const staffBadge = (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="3" />
+      <circle cx="8.5" cy="11" r="2" />
+      <path d="M5 16.5a4 4 0 0 1 7 0M15 10h4m-4 4h3" />
+    </svg>
+  )
+
   const staffContent = (
     <>
-      <Icon name="login" className="text-[18px]" />
+      {staffBadge}
       <span className="font-label text-label-lg">Personel Girişi</span>
     </>
   )
@@ -144,7 +152,10 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
               <span className="font-label text-label-lg">Çıkış</span>
             </button>
           ) : currentUser ? (
-            <Link to="/barinak-paneli" className={SECONDARY_BTN}>Personel Paneli</Link>
+            <Link to="/barinak-paneli" className={SECONDARY_BTN}>
+              {staffBadge}
+              <span className="font-label text-label-lg">Personel Paneli</span>
+            </Link>
           ) : onStaffLogin ? (
             <button type="button" className={SECONDARY_BTN} onClick={onStaffLogin}>
               {staffContent}
