@@ -249,6 +249,7 @@ export interface VolunteerApplication extends TrackingRecordBase {
 
 export interface Donation extends TrackingRecordBase {
   category: 'donation'
+  campaign_id?: string | null
   icon: string
   title: string
   /** Animals named (as links) at the start of the note */
@@ -256,7 +257,15 @@ export interface Donation extends TrackingRecordBase {
   note: string
 }
 
-export type TrackingRecord = Adoption | VolunteerApplication | Donation
+export interface Visit extends TrackingRecordBase {
+  category: 'visit'
+  animal_id: string
+  title: string
+  details: string
+  response: StaffResponse | null
+}
+
+export type TrackingRecord = Adoption | VolunteerApplication | Donation | Visit
 
 /* ------------------------------------------------------------------ */
 /* Staff panel                                                         */
@@ -279,12 +288,37 @@ export interface StaffRequest {
   counted: boolean
 }
 
-export type UserRole = 'staff' | 'veterinarian' | 'admin'
+export interface RequestDetail extends StaffRequest {
+  email: string | null
+  amount: number
+  created_at: string
+  role_id: string | null
+  shift_id: string | null
+  reply_author: string | null
+  replied_at: string | null
+  public_details: string | null
+  public_note: string | null
+  note_animal_ids: string[]
+  details: {
+    housing?: 'apartment' | 'garden' | 'detached'
+    other_pets?: 'yes' | 'no'
+    reason?: string
+    consent?: boolean
+    experience?: string
+    note?: string
+    preferred_date?: string | null
+    anonymous?: boolean
+  }
+}
+
+export type UserRole = 'citizen' | 'staff' | 'vet' | 'admin'
 
 export interface User {
   id: string
   full_name: string
   email: string
+  contact_email?: string | null
+  phone?: string | null
   role: UserRole
   title: string
 }

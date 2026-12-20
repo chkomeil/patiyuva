@@ -1,3 +1,4 @@
+import { login, showError } from '../../api/client'
 import { type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Icon } from '../common/Icon'
@@ -5,12 +6,16 @@ import { Modal } from '../common/Modal'
 
 const INPUT = 'rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-md text-charcoal focus:border-charcoal focus:ring-0'
 
-/** Quick staff sign-in dialog (no real authentication in this phase) */
+
 export function StaffLoginModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const navigate = useNavigate()
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    navigate('/barinak-paneli')
+    const form = new FormData(e.currentTarget)
+    try {
+      await login(String(form.get('username')), String(form.get('password')))
+      navigate('/barinak-paneli')
+    } catch (error) { showError(error) }
   }
   return (
     <Modal id="staff-modal" open={open} onClose={onClose} labelledBy="staff-modal-title" dialogClassName="bg-ivory border border-border-crisp rounded-xl max-w-md w-full p-xl flex flex-col gap-lg">
@@ -31,11 +36,11 @@ export function StaffLoginModal({ open, onClose }: { open: boolean; onClose: () 
       <form id="staff-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-xs">
           <label htmlFor="staff-id" className="font-label text-label-md text-charcoal">Kurum Sicil / E-posta</label>{' '}
-          <input id="staff-id" type="text" required placeholder="personel@patiyuva.bel.tr" className={INPUT} />
+          <input id="staff-id" name="username" type="text" required placeholder="personel@patiyuva.bel.tr" className={INPUT} />
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="staff-pass" className="font-label text-label-md text-charcoal">Şifre</label>{' '}
-          <input id="staff-pass" type="password" required placeholder="••••••••" className={INPUT} />
+          <input id="staff-pass" name="password" type="password" required placeholder="••••••••" className={INPUT} />
         </div>
         <button type="submit" className="rounded-full bg-charcoal text-ivory px-lg py-sm font-label text-label-lg hover:bg-olive transition-colors duration-state-change">
           Yönetim Paneline Gir

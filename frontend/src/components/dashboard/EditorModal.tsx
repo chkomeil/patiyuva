@@ -1,3 +1,4 @@
+import { showError } from '../../api/client'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { geocode } from '../../lib/geo'
 import { cx } from '../../lib/format'
@@ -39,9 +40,9 @@ export interface EditorConfig {
   values: FormValues
   submitLabel?: string
   /** Return false to keep the dialog open */
-  onSubmit: (values: FormValues) => boolean | void
+  onSubmit: (values: FormValues) => Promise<boolean | void>
   /** Shows the "Sil" button; return false to keep the dialog open */
-  onDelete?: () => boolean | void
+  onDelete?: () => Promise<boolean | void>
 }
 
 /* ------------------------------------------------------------------ */
@@ -115,14 +116,18 @@ export function EditorModal({ config, photoSuggestions, onClose }: EditorModalPr
 
   const set = (name: string, value: string | boolean | string[]) => setDraft((d) => ({ ...d, [name]: value }))
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!config) return
-    if (config.onSubmit(fromDraft(config.fields, draft)) !== false) onClose()
+    try {
+      if (await config.onSubmit(fromDraft(config.fields, draft)) !== false) onClose()
+    } catch (error) { showError(error) }
   }
 
-  const handleDelete = () => {
-    if (config?.onDelete && config.onDelete() !== false) onClose()
+  const handleDelete = async () => {
+    try {
+      if (config?.onDelete && await config.onDelete() !== false) onClose()
+    } catch (error) { showError(error) }
   }
 
   // Address → coordinates for shelters (local place list in this phase)

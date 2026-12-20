@@ -1,3 +1,8 @@
+import { ContactFields } from '../common/ContactFields'
+import { useSubmission } from '../../context/useSubmission'
+import { SubmissionReceipt } from '../../components/common/SubmissionReceipt'
+import { useCitizenFields } from '../../context/DataContext'
+import { useSmsConfirmation } from '../common/useSmsConfirmation'
 import { useState, type FormEvent } from 'react'
 import type { Animal } from '../../types'
 import { Icon } from '../common/Icon'
@@ -15,7 +20,7 @@ interface AdoptionFormProps {
   animal: Animal
   /** Label text of the reason field */
   reasonLabel: string
-  onSubmit: (values: AdoptionFormValues) => void
+  onSubmit: (values: AdoptionFormValues, consent: boolean, sms_code: string) => Promise<{ id: string }>
 }
 
 const INPUT =
@@ -27,19 +32,30 @@ const EMPTY: AdoptionFormValues = { name: '', phone: '', email: '', housing: 'ap
 
 /** "Sahiplenme Başvurusu" card on the animal detail page */
 export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProps) {
+  const submission = useSubmission('adoption', animal.id)
+  const profile = useCitizenFields()
+  const sms = useSmsConfirmation()
   const [values, setValues] = useState<AdoptionFormValues>(EMPTY)
   const [consent, setConsent] = useState(false)
-  const [sent, setSent] = useState(false)
 
   const set = <K extends keyof AdoptionFormValues>(key: K, value: AdoptionFormValues[K]) => setValues((v) => ({ ...v, [key]: value }))
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    onSubmit(values)
-    setSent(true)
-    setValues(EMPTY)
-    setConsent(false)
+    if (profile.disabled || profile.saving) return
+    const contact = { ...values, name: profile.name, phone: profile.phone, email: profile.email }
+    await sms.start(contact.phone, async sms_code => {
+      await profile.save()
+      const request = await onSubmit(contact, consent, sms_code)
+      submission.setSubmitted(request.id)
+      profile.rememberContact(contact.name, contact.email)
+      setValues(EMPTY)
+      setConsent(false)
+    })
   }
+
+  if (submission.id) return <SubmissionReceipt id={submission.id} />
+  if (submission.error || submission.loading) return <p role="status">{submission.error || 'Başvurular kontrol ediliyor…'}</p>
 
   return (
     <section aria-labelledby="application-heading" className="bg-ivory border border-border-crisp rounded-lg p-xl flex flex-col gap-lg">
@@ -49,21 +65,10 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
           Ön başvurunuz barınak ekibimiz tarafından 48 saat içinde değerlendirilerek sizinle iletişime geçilir.
         </p>
       </div>
-      <form id="adoption-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="applicant-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="applicant-name" name="name" type="text" required placeholder="Örn. Zeynep Kaya" className={INPUT} value={values.name} onChange={(e) => set('name', e.target.value)} />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
-          <div className="flex flex-col gap-xs">
-            <label htmlFor="applicant-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} value={values.phone} onChange={(e) => set('phone', e.target.value)} />
-          </div>
-          <div className="flex flex-col gap-xs">
-            <label htmlFor="applicant-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-            <input id="applicant-email" name="email" type="email" required placeholder="zeynep@ornek.com" className={INPUT} value={values.email} onChange={(e) => set('email', e.target.value)} />
-          </div>
-        </div>
+      {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
+      <form id="adoption-form" onSubmit={handleSubmit}>
+        <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-md disabled:opacity-50">
+        <ContactFields profile={profile} prefix="applicant" />
         <div className="flex flex-col gap-xs">
           <label htmlFor="housing-type" className="font-label text-label-md text-charcoal">Yaşadığınız Konut Tipi</label>
           <select
@@ -114,16 +119,9 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
           <span className="font-label text-label-lg">Başvuruyu Gönder</span>{' '}
           <Icon name="arrow_forward" className="text-[18px]" />
         </button>
+        </fieldset>
       </form>
-      <div id="application-success" hidden={!sent} className="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
-        <div className="flex items-center gap-sm text-olive">
-          <Icon name="check_circle" className="text-[18px]" />{' '}
-          <span className="font-label text-label-lg">Başvurunuz Alındı</span>
-        </div>
-        <p id="success-detail-msg" className="font-body text-body-sm text-charcoal">
-          {animal.name} için sahiplenme ön başvurunuz belediye barınak ekibimize iletildi. En kısa sürede telefonla randevu için dönüş yapılacaktır.
-        </p>
-      </div>
+      {sms.modal}
     </section>
   )
 }

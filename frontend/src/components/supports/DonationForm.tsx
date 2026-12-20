@@ -1,3 +1,8 @@
+import { ContactFields } from '../common/ContactFields'
+import { useSubmission } from '../../context/useSubmission'
+import { SubmissionReceipt } from '../../components/common/SubmissionReceipt'
+import { useCitizenFields } from '../../context/DataContext'
+import { useSmsConfirmation } from '../common/useSmsConfirmation'
 import { useState, type FormEvent } from 'react'
 import { cx, money, quantityLabel } from '../../lib/format'
 import type { SupportNotification } from '../../types'
@@ -5,12 +10,11 @@ import { Icon } from '../common/Icon'
 
 const PACKAGE_QTY = [1, 2, 5] as const
 
-const INPUT =
-  'w-full rounded-md bg-alabaster border border-border-crisp text-charcoal placeholder:text-light-on-surface-muted font-body text-body-md px-md py-sm focus:border-charcoal focus:ring-0'
-
 export interface DonationValues {
   quantity: number
   amount: number
+  donor_phone: string
+  sms_code: string
   donor_name: string
   donor_email: string
   anonymous: boolean
@@ -18,27 +22,33 @@ export interface DonationValues {
 
 interface DonationFormProps {
   support: SupportNotification
-  onSubmit: (values: DonationValues) => void
+  onSubmit: (values: DonationValues) => Promise<{ id: string }>
 }
 
 /** "Katkıda Bulun" card: package choice + donor details */
 export function DonationForm({ support, onSubmit }: DonationFormProps) {
   const [selected, setSelected] = useState(1) // the 2-unit package is preselected
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const submission = useSubmission('donation', support.id)
+  const profile = useCitizenFields()
+  const sms = useSmsConfirmation()
   const [anonymous, setAnonymous] = useState(false)
-  const [sent, setSent] = useState(false)
 
   const amountOf = (i: number) => PACKAGE_QTY[i] * support.unit_price
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_name: name, donor_email: email, anonymous })
-    setSent(true)
-    setName('')
-    setEmail('')
-    setAnonymous(false)
+    if (profile.disabled || profile.saving) return
+    await sms.start(profile.phone, async sms_code => {
+      await profile.save()
+      const request = await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: profile.phone, sms_code, donor_name: profile.name, donor_email: profile.email, anonymous })
+      submission.setSubmitted(request.id)
+      profile.rememberContact(profile.name, profile.email)
+      setAnonymous(false)
+    })
   }
+
+  if (submission.id) return <SubmissionReceipt id={submission.id} />
+  if (submission.error || submission.loading) return <p role="status">{submission.error || 'Başvurular kontrol ediliyor…'}</p>
 
   return (
     <section aria-labelledby="contribute-heading" className="bg-ivory border border-border-crisp rounded-lg p-xl flex flex-col gap-lg">
@@ -46,7 +56,9 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         <h2 id="contribute-heading" className="font-headline text-headline-md text-charcoal">Katkıda Bulun</h2>
         <p id="camp-contribute-text" className="font-body text-body-sm text-light-on-surface-muted text-pretty">{support.contribute_text}</p>
       </div>
-      <form id="donation-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
+      {profile.disabled && <p className="font-body text-body-sm text-light-on-surface-muted">Yönetici oturumunda başvuru yapılamaz.</p>}
+      <form id="donation-form" onSubmit={handleSubmit}>
+        <fieldset disabled={profile.disabled} className="min-w-0 flex flex-col gap-md disabled:opacity-50">
         <div className="flex flex-col gap-xs">
           <span className="font-label text-label-md text-charcoal">Paket Seçimi</span>
           <div id="package-group" className="grid grid-cols-1 gap-sm" role="group" aria-label={`${support.unit} seçenekleri`}>
@@ -73,14 +85,7 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
             })}
           </div>
         </div>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="donor-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="donor-name" name="donor_name" type="text" required placeholder="Örn. Emre Yılmaz" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
-        </div>
-        <div className="flex flex-col gap-xs">
-          <label htmlFor="donor-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
-          <input id="donor-email" name="donor_email" type="email" required placeholder="Teslimat tutanağı için e-posta" className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
+        <ContactFields profile={profile} prefix="donor" />
         <label className="flex items-center gap-sm cursor-pointer pt-xs">
           <input type="checkbox" name="anonymous" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} className="rounded-sm border-light-outline-strong text-charcoal focus:ring-charcoal" />{' '}
           <span className="font-body text-body-sm text-light-on-surface-muted">Destekçi listesinde ismim gizli kalsın</span>
@@ -93,14 +98,9 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
           <span id="submit-donation-label" className="font-label text-label-lg tabular-nums">Destek Ol — {money(amountOf(selected))}</span>{' '}
           <Icon name="arrow_forward" className="text-[18px]" />
         </button>
+        </fieldset>
       </form>
-      <div id="donation-success" hidden={!sent} className="rounded-md bg-olive-tint border border-olive p-md flex flex-col gap-xs">
-        <div className="flex items-center gap-sm text-olive">
-          <Icon name="check_circle" className="text-[18px]" />{' '}
-          <span className="font-label text-label-lg">Katkınız Kaydedildi</span>
-        </div>
-        <p className="font-body text-body-sm text-charcoal">Teşekkür ederiz. Resmi teslimat tutanağınız ve barınak kabul numaranız e-posta adresinize gönderildi.</p>
-      </div>
+      {sms.modal}
     </section>
   )
 }

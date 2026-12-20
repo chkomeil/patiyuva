@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AdoptionStatusCard } from '../components/adoptions/AdoptionStatusCard'
 import { StaffLoginModal } from '../components/adoptions/StaffLoginModal'
 import { Icon } from '../components/common/Icon'
@@ -8,9 +9,10 @@ import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
 import { findAnimal, usePatiData } from '../context/DataContext'
-import { trackingDemoPhones, trackingRecords } from '../data/mock'
+import { trackingDemoPhones } from '../data/mock'
 import { cx } from '../lib/format'
-import type { TrackingCategory } from '../types'
+import { api, verifySms, logout } from '../api/client'
+import type { TrackingCategory, TrackingRecord } from '../types'
 
 type CategoryFilter = TrackingCategory | 'all'
 
@@ -22,34 +24,54 @@ const CATEGORIES: { value: CategoryFilter; label: string }[] = [
   { value: 'visit', label: 'Ziyaret Randevuları' },
 ]
 
-const DEFAULT_PHONE = trackingDemoPhones[0].phone
-const normalizePhone = (p: string) => p.replace(/\s+/g, '')
-
 export function AdoptionTrackingPage() {
-  const { data } = usePatiData()
-  const [input, setInput] = useState(DEFAULT_PHONE)
-  const [phone, setPhone] = useState(DEFAULT_PHONE)
+  const { data, currentUser } = usePatiData()
+  const citizen = currentUser?.role === 'citizen'
+  const [input, setInput] = useState('')
+  const sms = useSmsConfirmation()
+  const [phone, setPhone] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('all')
-  const [queried, setQueried] = useState(false) // the badge wording changes after the first query
   const [staffOpen, setStaffOpen] = useState(false)
-
-  const records = trackingRecords[normalizePhone(phone)] ?? []
+  const [records, setRecords] = useState<TrackingRecord[]>([])
+  const [params] = useSearchParams()
+  const requestedId = params.get('id')
+  useEffect(() => {
+    if (!citizen || !requestedId || !currentUser?.phone) return
+    let active = true
+    api<TrackingRecord[]>('/me/requests').then(rows => {
+      if (!active) return
+      const match = rows.find(row => row.id === requestedId)
+      setRecords(match ? [match, ...rows.filter(row => row !== match)] : rows)
+      setPhone(currentUser.phone ?? '')
+      setCategory('all')
+      requestAnimationFrame(() => document.getElementById('results-section')?.scrollIntoView({ block: 'start' }))
+    }).catch(err => { if (active) window.alert(err.message) })
+    return () => { active = false }
+  }, [citizen, requestedId, currentUser?.phone])
   const hasRecords = records.length > 0
   const matches = (c: TrackingCategory) => category === 'all' || c === category
   const visibleCount = records.filter((r) => matches(r.category)).length
   const countOf = (c: CategoryFilter) => (c === 'all' ? records.length : records.filter((r) => r.category === c).length)
 
-  const runQuery = (value: string) => {
-    setPhone(value.trim() || DEFAULT_PHONE)
-    setQueried(true)
+  const send = (value: string) => {
+    setPhone('')
+    setRecords([])
+    return sms.start(value, async code => {
+      const rows = currentUser
+        ? await api<TrackingRecord[]>(citizen ? '/me/requests' : '/tracking?phone=' + encodeURIComponent(value))
+        : await verifySms(value, code)
+      setRecords(rows)
+      setCategory('all')
+      setPhone(value)
+    })
   }
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    runQuery(input)
+    void send(input)
   }
 
-  const badge = !queried ? `${records.length} kayıt bulundu` : hasRecords ? `${visibleCount} kayıt gösteriliyor` : '0 kayıt bulundu'
+  const badge = `${visibleCount} kayıt gösteriliyor`
 
   return (
     <PageContainer title="Başvuru ve Katkı Takip — PatiYuva">
@@ -73,21 +95,31 @@ export function AdoptionTrackingPage() {
               </p>
             </div>
             <div className="bg-alabaster border border-border-crisp rounded-xl p-lg flex flex-col gap-md">
+              {citizen ? (
+                <div className="flex flex-col gap-sm">
+                  <span className="font-label text-label-lg text-charcoal">{currentUser.phone} ile oturum açık</span>
+                  <button type="button" disabled={sms.busy} className="rounded-full bg-terracotta px-lg py-sm font-label text-label-lg text-charcoal" onClick={() => send(currentUser.phone ?? '')}>Sorgula</button>
+                  <button type="button" className="font-label text-label-md text-light-primary" onClick={logout}>Çıkış yap</button>
+                </div>
+              ) : <>
               <form id="lookup-form" className="flex flex-col gap-sm" onSubmit={handleSubmit}>
                 <label htmlFor="phone-lookup-input" className="font-label text-label-md text-charcoal">Telefon Numaran</label>
                 <div className="flex flex-col sm:flex-row gap-sm">
                   <input
                     id="phone-lookup-input"
                     type="tel"
+                    autoComplete="tel"
+                    maxLength={40}
+                    disabled={sms.busy}
                     placeholder="05XX XXX XX XX"
                     required
                     className="flex-1 rounded-full bg-ivory border border-border-crisp px-lg py-sm font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:border-charcoal focus:ring-0 tabular-nums"
                     value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    onChange={e => setInput(e.target.value)}
                   />{' '}
-                  <button type="submit" className="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
+                  <button disabled={sms.busy} type="submit" className="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
                     <Icon name="search" className="text-[18px]" />{' '}
-                    <span className="font-label text-label-lg">Sorgula</span>
+                    <span className="font-label text-label-lg">{sms.busy ? 'Bekleyin…' : 'Sorgula'}</span>
                   </button>
                 </div>
               </form>
@@ -95,11 +127,12 @@ export function AdoptionTrackingPage() {
                 <span className="font-body text-body-sm text-light-on-surface-muted">Hızlı dene:</span>
                 {trackingDemoPhones.map((d) => (
                   <button
+                    disabled={sms.busy}
                     key={d.phone}
                     type="button"
                     onClick={() => {
                       setInput(d.phone)
-                      runQuery(d.phone)
+                      void send(d.phone)
                     }}
                     className={cx(
                       'demo-phone-btn rounded-full bg-ivory border border-border-crisp hover:border-charcoal px-sm py-xs font-label text-label-sm tabular-nums transition-colors duration-state-change',
@@ -110,10 +143,11 @@ export function AdoptionTrackingPage() {
                   </button>
                 ))}
               </div>
+              </>}
             </div>
           </section>
 
-          <section id="results-section" aria-label="Talep ve Katkı Sonuçları" className="flex flex-col gap-xl">
+          {currentUser && phone && <section id="results-section" aria-label="Talep ve Katkı Sonuçları" className="scroll-mt-24 flex flex-col gap-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-md">
               <div className="flex flex-col gap-xs">
                 <h2 className="font-headline text-headline-md text-charcoal">
@@ -171,9 +205,10 @@ export function AdoptionTrackingPage() {
                 </Link>
               </div>
             </div>
-          </section>
+          </section>}
         </div>
       </main>
+      {sms.modal}
       <Footer />
       <StaffLoginModal open={staffOpen} onClose={() => setStaffOpen(false)} />
     </PageContainer>

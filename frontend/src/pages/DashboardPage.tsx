@@ -1,3 +1,5 @@
+import { RequestDetails } from '../components/dashboard/RequestDetails'
+import { api, showError } from '../api/client'
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimalNameLink } from '../components/animals/AnimalNameLink'
 import { PanelEmptyState } from '../components/common/EmptyState'
@@ -25,8 +27,8 @@ import {
 import { DashboardHeader } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
 import { usePatiData } from '../context/DataContext'
-import { currentUser, lifestyleOptions, panelPhotoSuggestions, roleIconOptions } from '../data/mock'
-import { ageLabel, campaignPercent, cx, genderLabel, longDate, money, parseAgeMonths, parseWeight, slugify, speciesLabel } from '../lib/format'
+import { lifestyleOptions, panelPhotoSuggestions, roleIconOptions } from '../data/mock'
+import { ageLabel, campaignPercent, cx, genderLabel, longDate, money, parseAgeMonths, parseWeight, speciesLabel } from '../lib/format'
 import type { Animal, AnimalStatus, HappyTail, RequestType, Shelter, SiteSettings, StaffRequest, SupportNotification, VolunteerRole, VolunteerShift } from '../types'
 
 type TabKey = 'requests' | 'animals' | 'campaigns' | 'shelters' | 'volunteer' | 'tails' | 'settings'
@@ -80,12 +82,13 @@ function SectionIntro({ title, text, children }: { title: string; text: string; 
 }
 
 export function DashboardPage() {
-  const { data, update } = usePatiData()
+  const { data, mutate, currentUser } = usePatiData()
   const [tab, setTab] = useState<TabKey>('requests')
   const [editor, setEditor] = useState<EditorConfig | null>(null)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
   const toastTimer = useRef(0)
 
+  const [selectedRequest, setSelectedRequest] = useState<string | null>(null)
   const [reqFilter, setReqFilter] = useState<RequestType | 'all'>('all')
   const [animalQuery, setAnimalQuery] = useState('')
   const [animalStatus, setAnimalStatus] = useState<AnimalStatus | 'all'>('all')
@@ -129,19 +132,10 @@ export function DashboardPage() {
           placeholder: 'Örn. Başvurunuz onaylanmıştır. Cumartesi 11:00’de barınağımıza kimliğinizle gelebilirsiniz.',
         },
       ],
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         const status = str(v.status)
-        // A received contribution is added to the campaign progress (only once)
-        const nowCounted = status === 'Teslim Alındı'
-        const countChanged = r.type === 'contribution' && !!r.campaign_id && nowCounted !== r.counted
-        if (countChanged) {
-          update('supports', (prev) =>
-            prev.map((c) => (c.id === r.campaign_id ? { ...c, collected_amount: Math.max(0, c.collected_amount + (nowCounted ? r.quantity : -r.quantity)) } : c)),
-          )
-        }
-        update('requests', (prev) =>
-          prev.map((x) => (x.id === r.id ? { ...x, status, reply: str(v.reply), counted: countChanged ? nowCounted : x.counted } : x)),
-        )
+        await mutate(`/requests/${r.id}/resolve`, 'PATCH', { status, reply: str(v.reply) })
+
         toast('Talep güncellendi; yanıt Başvuru Takip ekranında görünecek.')
       },
     })
@@ -205,7 +199,7 @@ export function DashboardPage() {
   })
 
   /** Applies editor values to an animal (new animals get sensible defaults) */
-  const formToAnimal = (v: FormValues, base: Animal | null): Animal => {
+  const formToAnimal = (v: FormValues, base: Animal | null) => {
     const photoUrl = str(v.photo)
     const vaccine = VACCINE_BY_LABEL[str(v.vaccine)] ?? 'complete'
     const neutered = str(v.neutered) === 'Yapıldı'
@@ -231,25 +225,9 @@ export function DashboardPage() {
     }
     if (base) {
       const photos = base.photos.length ? [{ ...base.photos[0], url: photoUrl }, ...base.photos.slice(1)] : [{ url: photoUrl, alt: fields.name }]
-      return { ...base, ...fields, photos }
+      return photoUrl === base.photos[0]?.url ? fields : { ...fields, photos }
     }
-    const id = slugify(fields.name)
-    return {
-      id,
-      ...fields,
-      photos: [{ url: photoUrl, alt: fields.name, thumb_alt: fields.name }],
-      vaccinations: [],
-      location_label: shelterName(shelterId),
-      character: '',
-      home_fit: '',
-      story: [fields.description],
-      card_tags: traits.slice(0, 2),
-      health_badges: [
-        ...(vaccine === 'complete' ? [{ icon: 'verified', tone: 'olive' as const, label: 'Aşıları Tam' }] : []),
-        ...(neutered ? [{ icon: 'medical_services', tone: 'olive' as const, label: 'Kısırlaştırılmış' }] : []),
-      ],
-      is_featured: false,
-    }
+    return { ...fields, photos: [{ url: photoUrl, alt: fields.name, thumb_alt: fields.name }] }
   }
 
   const editAnimal = (a: Animal | null) => {
@@ -261,26 +239,22 @@ export function DashboardPage() {
       values: a
         ? animalToForm(a)
         : { species: 'dog', gender: 'female', status: 'Sahiplenilebilir', shelter_id: data.shelters[0]?.id ?? '', vaccine: 'Tam', neutered: 'Yapılmadı', lifestyles: [], traits: [] },
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         if (a) {
-          update('animals', (prev) => prev.map((x) => (x.id === a.id ? formToAnimal(v, x) : x)))
+          await mutate('/animals/' + a.id, 'PATCH', formToAnimal(v, a))
           toast(`${str(v.name)} güncellendi.`)
         } else {
           const n = formToAnimal(v, null)
-          update('animals', (prev) => [n, ...prev])
+          await mutate('/animals', 'POST', n)
           toast(`${n.name} barınağa eklendi.`)
           setTab('animals')
         }
       },
       onDelete: a
-        ? () => {
+        ? async () => {
             if (!confirmDelete(a.name)) return false
-            update('animals', (prev) => {
-              const rest = prev.filter((x) => x.id !== a.id)
-              // The featured animal was deleted → the first one takes its place
-              if (a.is_featured && rest[0]) rest[0] = { ...rest[0], is_featured: true }
-              return rest
-            })
+            await mutate('/animals/' + a.id, 'DELETE')
+
             toast(`${a.name} silindi.`)
           }
         : undefined,
@@ -288,8 +262,8 @@ export function DashboardPage() {
   }
 
   const setAnimalOfMonth = (id: string) => {
-    update('animals', (prev) => prev.map((a) => ({ ...a, is_featured: a.id === id })))
-    toast('Ayın hayvanı güncellendi.')
+    void mutate('/animals/' + id + '/feature', 'POST').then(() => toast('Ayın hayvanı güncellendi.')).catch(showError)
+
   }
 
   const editStory = () => {
@@ -302,8 +276,8 @@ export function DashboardPage() {
         { name: 'note', label: 'Bakıcı Notu', type: 'textarea', required: true, full: true },
         { name: 'author', label: 'Notu Yazan', placeholder: 'Örn. Veteriner Teknikeri Selin K.', full: true },
       ],
-      onSubmit: (v) => {
-        update('story', (prev) => ({ ...prev, title: str(v.title), note: str(v.note), author: str(v.author) }))
+      onSubmit: async (v) => {
+        await mutate('/site/weekly-story', 'PUT', { title: str(v.title), note: str(v.note), author: str(v.author) })
         toast('Haftanın hikayesi güncellendi.')
       },
     })
@@ -329,7 +303,7 @@ export function DashboardPage() {
     { name: 'featured', label: 'Ana kampanya olarak öne çıkar (Acil Destek sayfası & özet kartı)', type: 'checkbox', full: true },
   ]
 
-  const formToCampaign = (v: FormValues, base: SupportNotification | null): SupportNotification => {
+  const formToCampaign = (v: FormValues, base: SupportNotification | null) => {
     const target = num(v.target)
     const fields = {
       title: str(v.title),
@@ -347,10 +321,9 @@ export function DashboardPage() {
       delivery: str(v.delivery),
       is_featured: bool(v.featured),
     }
-    if (base) return { ...base, ...fields }
+    if (base) return fields
     return {
-      id: slugify(fields.title),
-      code: `KD-${String(data.supports.length + 1).padStart(2, '0')}`,
+
       animal_id: null,
       support_type: 'supplies',
       unit_size_kg: null,
@@ -362,13 +335,6 @@ export function DashboardPage() {
       package_notes: ['', '', ''],
       ...fields,
     }
-  }
-
-  const saveCampaign = (c: SupportNotification, isNew: boolean) => {
-    update('supports', (prev) => {
-      const next = isNew ? [c, ...prev] : prev.map((x) => (x.id === c.id ? c : x))
-      return c.is_featured ? next.map((x) => ({ ...x, is_featured: x.id === c.id })) : next
-    })
   }
 
   const editCampaign = (c: SupportNotification | null) => {
@@ -395,14 +361,14 @@ export function DashboardPage() {
             featured: c.is_featured,
           }
         : { priority: 'Acil', status: 'Yayında', unit: 'Paket', target: 50, collected: 0, unit_price: 0, image: '/assets/acil-mama.png', featured: false },
-      onSubmit: (v) => {
-        saveCampaign(formToCampaign(v, c), !c)
+      onSubmit: async (v) => {
+        await mutate(c ? '/supports/' + c.id : '/supports', c ? 'PATCH' : 'POST', formToCampaign(v, c))
         toast(c ? 'Kampanya güncellendi.' : 'Kampanya oluşturuldu.')
       },
       onDelete: c
-        ? () => {
+        ? async () => {
             if (!confirmDelete(c.title)) return false
-            update('supports', (prev) => prev.filter((x) => x.id !== c.id))
+            await mutate('/supports/' + c.id, 'DELETE')
             toast('Kampanya silindi.')
           }
         : undefined,
@@ -410,11 +376,11 @@ export function DashboardPage() {
   }
 
   const changeCollected = (id: string, delta: number) =>
-    update('supports', (prev) => prev.map((c) => (c.id === id ? { ...c, collected_amount: Math.min(c.target_amount, Math.max(0, c.collected_amount + delta)) } : c)))
+    mutate('/supports/' + id + '/adjust', 'POST', { delta }).catch(showError)
 
   const featureCampaign = (id: string) => {
-    update('supports', (prev) => prev.map((c) => ({ ...c, is_featured: c.id === id })))
-    toast('Ana kampanya değiştirildi.')
+    void mutate('/supports/' + id + '/feature', 'POST').then(() => toast('Ana kampanya değiştirildi.')).catch(showError)
+
   }
 
   /* ================================================================ */
@@ -435,7 +401,7 @@ export function DashboardPage() {
         { name: 'lat', label: 'Enlem', type: 'number', step: 'any', required: true, help: 'Örn. 38.4622' },
         { name: 'lng', label: 'Boylam', type: 'number', step: 'any', required: true, help: 'Örn. 27.2196' },
       ],
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         const lat = num(v.lat)
         const lng = num(v.lng)
         if (!(lat > 35 && lat < 43 && lng > 25 && lng < 45)) {
@@ -444,20 +410,20 @@ export function DashboardPage() {
         }
         const fields = { name: str(v.name), district: str(v.district), phone: str(v.phone), address: str(v.address), lat, lng }
         if (s) {
-          update('shelters', (prev) => prev.map((x) => (x.id === s.id ? { ...x, ...fields } : x)))
+          await mutate('/shelters/' + s.id, 'PATCH', fields)
           toast('Barınak güncellendi.')
         } else {
-          update('shelters', (prev) => [...prev, { id: slugify(fields.name), ...fields }])
+          await mutate('/shelters', 'POST', fields)
           toast('Barınak eklendi; haritada görünecek.')
         }
       },
       onDelete: s
-        ? () => {
+        ? async () => {
             const count = data.animals.filter((a) => a.shelter_id === s.id).length
             if (count && !window.confirm(`${s.name} barınağında ${count} hayvan kayıtlı. Silerseniz bu hayvanlar “Barınak atanmadı” olarak kalır. Devam edilsin mi?`)) return false
             if (!count && !confirmDelete(s.name)) return false
-            update('shelters', (prev) => prev.filter((x) => x.id !== s.id))
-            update('animals', (prev) => prev.map((a) => (a.shelter_id === s.id ? { ...a, shelter_id: '' } : a)))
+            await mutate('/shelters/' + s.id, 'DELETE')
+
             toast('Barınak silindi; haritadan kaldırılacak.')
           }
         : undefined,
@@ -465,8 +431,10 @@ export function DashboardPage() {
   }
 
   // Downloads the list in the barinaklar.json format the map used to read
-  const downloadSheltersJson = () => {
-    const json = data.shelters.map((s) => ({ id: s.id, name: s.name, district: s.district, lat: Number(s.lat), lng: Number(s.lng), address: s.address }))
+  const downloadSheltersJson = async () => {
+    const json = await api<Shelter[]>('/shelters/export').catch(showError)
+    if (!json) return
+
     const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
@@ -491,16 +459,16 @@ export function DashboardPage() {
         { name: 'icon', label: 'Simge', type: 'select', options: roleIconOptions },
         { name: 'description', label: 'Kısa Açıklama', required: true, full: true, placeholder: 'Örn. Park gezisi & oyun' },
       ],
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         const fields = { title: str(v.title), icon: str(v.icon), description: str(v.description) }
-        if (r) update('roles', (prev) => prev.map((x) => (x.id === r.id ? { ...x, ...fields } : x)))
-        else update('roles', (prev) => [...prev, { id: slugify(fields.title), summary_label: fields.title, ...fields }])
+        await mutate(r ? '/volunteer/roles/' + r.id : '/volunteer/roles', r ? 'PATCH' : 'POST', fields)
+
         toast('Gönüllü rolü kaydedildi.')
       },
       onDelete: r
-        ? () => {
+        ? async () => {
             if (!confirmDelete(r.title)) return false
-            update('roles', (prev) => prev.filter((x) => x.id !== r.id))
+            await mutate('/volunteer/roles/' + r.id, 'DELETE')
             toast('Rol silindi.')
           }
         : undefined,
@@ -518,17 +486,17 @@ export function DashboardPage() {
         { name: 'quota', label: 'Toplam Kontenjan', type: 'number', min: 1, required: true },
         { name: 'filled', label: 'Dolu Kontenjan', type: 'number', min: 0 },
       ],
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         const quota = num(v.quota)
         const fields = { label: str(v.label), time: str(v.time), quota, filled: Math.min(num(v.filled), quota) }
-        if (s) update('shifts', (prev) => prev.map((x) => (x.id === s.id ? { ...x, ...fields } : x)))
-        else update('shifts', (prev) => [...prev, { id: slugify(fields.label), ...fields }])
+        await mutate(s ? '/volunteer/shifts/' + s.id : '/volunteer/shifts', s ? 'PATCH' : 'POST', fields)
+
         toast('Vardiya kaydedildi.')
       },
       onDelete: s
-        ? () => {
+        ? async () => {
             if (!confirmDelete(`${s.label} (${s.time})`)) return false
-            update('shifts', (prev) => prev.filter((x) => x.id !== s.id))
+            await mutate('/volunteer/shifts/' + s.id, 'DELETE')
             toast('Vardiya silindi.')
           }
         : undefined,
@@ -536,7 +504,7 @@ export function DashboardPage() {
   }
 
   const changeFilled = (id: string, delta: number) =>
-    update('shifts', (prev) => prev.map((s) => (s.id === id ? { ...s, filled: Math.min(s.quota, Math.max(0, s.filled + delta)) } : s)))
+    mutate('/volunteer/shifts/' + id + '/adjust', 'POST', { delta }).catch(showError)
 
   /* ================================================================ */
   /* 6) Happy tails                                                    */
@@ -553,16 +521,16 @@ export function DashboardPage() {
         { name: 'photo', label: 'Fotoğraf', type: 'photo', required: true },
         { name: 'quote', label: 'Aileden Söz', type: 'textarea', rows: 2, full: true },
       ],
-      onSubmit: (v) => {
+      onSubmit: async (v) => {
         const fields = { animal_name: str(v.animal), family: str(v.family), adopted_when: str(v.when), photo: str(v.photo), quote: str(v.quote) }
-        if (t) update('tails', (prev) => prev.map((x) => (x.id === t.id ? { ...x, ...fields } : x)))
-        else update('tails', (prev) => [{ id: slugify(fields.animal_name), ...fields }, ...prev])
+        await mutate(t ? '/happy-tails/' + t.id : '/happy-tails', t ? 'PATCH' : 'POST', fields)
+
         toast('Mutlu son kaydedildi.')
       },
       onDelete: t
-        ? () => {
+        ? async () => {
             if (!confirmDelete(`${t.animal_name} & ${t.family}`)) return false
-            update('tails', (prev) => prev.filter((x) => x.id !== t.id))
+            await mutate('/happy-tails/' + t.id, 'DELETE')
             toast('Kayıt silindi.')
           }
         : undefined,
@@ -575,13 +543,9 @@ export function DashboardPage() {
   const [settingsDraft, setSettingsDraft] = useState<SiteSettings>(data.settings)
   const saveSettings = (e: FormEvent) => {
     e.preventDefault()
-    update('settings', () => ({
-      weekday_hours: settingsDraft.weekday_hours.trim(),
-      weekend_hours: settingsDraft.weekend_hours.trim(),
-      visit_note: settingsDraft.visit_note.trim(),
-      monthly_adoptions: Number(settingsDraft.monthly_adoptions) || 0,
-    }))
-    toast('Site ayarları kaydedildi.')
+    void mutate('/site/settings', 'PUT', settingsDraft)
+      .then(() => toast('Site ayarları kaydedildi.')).catch(showError)
+
   }
 
   /* ================================================================ */
@@ -603,7 +567,7 @@ export function DashboardPage() {
 
   return (
     <PageContainer title="Barınak Yönetim Paneli — PatiYuva">
-      <DashboardHeader userTitle={currentUser.title} />
+      <DashboardHeader userTitle={currentUser?.title ?? ''} />
       <main className="flex-1">
         <div className="max-w-[1280px] mx-auto px-md lg:px-xl py-xl lg:py-2xl flex flex-col gap-xl">
           <section aria-labelledby="panel-heading" className="flex flex-col lg:flex-row lg:items-end justify-between gap-md">
@@ -710,7 +674,7 @@ export function DashboardPage() {
             <div id="requests-list" className="flex flex-col gap-md">
               {requests.length === 0 && <PanelEmptyState text="Bu kategoride talep yok." />}
               {requests.map((r) => (
-                <article key={r.id} className={cx(CARD, 'p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-md')}>
+                <article key={r.id} className={cx(CARD, 'relative hover:border-olive focus-within:border-olive p-lg flex flex-col lg:flex-row lg:items-center justify-between gap-md')}>
                   <div className="flex flex-col gap-xs">
                     <div className="flex flex-wrap items-center gap-sm">
                       <PanelBadge label={REQUEST_TYPE_LABEL[r.type]} className="bg-alabaster border border-border-crisp text-charcoal" />
@@ -720,9 +684,9 @@ export function DashboardPage() {
                       </span>
                     </div>
                     <h3 className="font-title text-title-lg text-charcoal">
-                      {r.applicant} — <span className="text-olive">{requestTarget(r)}</span>
+                      {r.applicant} — <span className="text-olive">{r.target}</span>
                     </h3>
-                    <span className="font-body text-body-sm text-light-on-surface-muted tabular-nums">Telefon: {r.phone}</span>
+                    <span className="font-body text-body-sm text-light-on-surface-muted tabular-nums">{r.phone.includes('@') ? 'E-posta' : 'Telefon'}: {r.phone || 'Belirtilmedi'}</span>
                     {r.reply && (
                       <p className="mt-xs rounded-lg bg-alabaster border border-border-crisp px-md py-sm font-body text-body-sm text-charcoal">
                         <strong>Personel Yanıtı:</strong> {r.reply}
@@ -730,7 +694,11 @@ export function DashboardPage() {
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-sm shrink-0">
-                    <button type="button" className={BTN_PRIMARY} onClick={() => resolveRequest(r)}>
+                    <button type="button" className={cx(BTN_GHOST, 'after:absolute after:inset-0 after:rounded-xl')} aria-haspopup="dialog" aria-label={`Talep detayları, ${r.applicant}, ${r.id}`} onClick={() => setSelectedRequest(r.id)}>
+                      <Icon name="description" className="text-[17px]" />
+                      <span>Detaylar</span>
+                    </button>
+                    <button type="button" className={cx(BTN_PRIMARY, 'relative z-10')} onClick={() => resolveRequest(r)}>
                       <Icon name="rate_review" className="text-[17px]" />
                       <span>Yanıtla &amp; Sonuçlandır</span>
                     </button>
@@ -1189,6 +1157,14 @@ export function DashboardPage() {
           </section>
         </div>
       </main>
+      {selectedRequest && (
+        <RequestDetails
+          id={selectedRequest}
+          target={requestTarget}
+          onClose={() => setSelectedRequest(null)}
+          onResolve={request => { setSelectedRequest(null); resolveRequest(request) }}
+        />
+      )}
       <EditorModal config={editor} photoSuggestions={panelPhotoSuggestions} onClose={() => setEditor(null)} />
       <PanelToast message={toastMsg} />
     </PageContainer>

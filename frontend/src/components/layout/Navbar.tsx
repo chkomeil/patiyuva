@@ -1,3 +1,5 @@
+import { usePatiData } from '../../context/DataContext'
+import { logout } from '../../api/client'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { cx } from '../../lib/format'
@@ -111,16 +113,36 @@ const SECONDARY_BTN =
 const PRIMARY_BTN =
   'inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-lg py-sm transition-colors duration-state-change ease-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal'
 
+function AdminLogout() {
+  return (
+    <button type="button" onClick={logout} className={PRIMARY_BTN}>
+      <Icon name="logout" className="text-[18px]" />
+      <span className="font-label text-label-lg">Çıkış</span>
+    </button>
+  )
+}
+
 export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent, onStaffLogin }: NavbarProps) {
+  const { currentUser } = usePatiData()
+  const name = currentUser?.full_name.trim()
+  const citizenLabel = name && name !== 'Vatandaş' ? name : currentUser?.phone
   const nav: HeaderNavLink[] = [
     { to: '/dostlarimiz', label: 'Dostlarımız', current: current === 'animals', highlighted: highlighted === 'animals' },
     { to: '/acil-destek', label: 'Acil Destek', current: current === 'supports', highlighted: highlighted === 'supports' },
     { to: '/#surec', label: 'Süreç Nasıl İşler?' },
   ]
 
+  const staffBadge = (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="5" width="20" height="15" rx="3" />
+      <circle cx="8.5" cy="11" r="2" />
+      <path d="M5 16.5a4 4 0 0 1 7 0M15 10h4m-4 4h3" />
+    </svg>
+  )
+
   const staffContent = (
     <>
-      <Icon name="login" className="text-[18px]" />
+      {staffBadge}
       <span className="font-label text-label-lg">Personel Girişi</span>
     </>
   )
@@ -135,7 +157,22 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
       nav={nav}
       renderActions={() => (
         <>
-          {onStaffLogin ? (
+          {currentUser?.role === 'citizen' ? (
+            <button type="button" className={SECONDARY_BTN} onClick={logout}>
+              {citizenLabel && (
+                <span className="max-w-[9rem] truncate font-label text-label-lg" title={citizenLabel}>{citizenLabel}</span>
+              )}
+              <Icon name="logout" className="text-[18px]" />
+              <span className="font-label text-label-lg">Çıkış</span>
+            </button>
+          ) : currentUser ? (
+            <Link to="/barinak-paneli" className={currentUser.role === 'admin'
+              ? 'inline-flex items-center justify-center gap-xs rounded-full bg-olive text-ivory hover:bg-charcoal px-lg py-sm transition-colors duration-state-change'
+              : SECONDARY_BTN}>
+              {staffBadge}
+              <span className="font-label text-label-lg">Personel Paneli</span>
+            </Link>
+          ) : onStaffLogin ? (
             <button type="button" className={SECONDARY_BTN} onClick={onStaffLogin}>
               {staffContent}
             </button>
@@ -144,10 +181,12 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
               {staffContent}
             </Link>
           )}
-          <Link to="/basvuru-takip" aria-current={trackingCurrent ? 'page' : undefined} className={PRIMARY_BTN}>
-            <Icon name="fact_check" className="text-[18px]" />
-            <span className="font-label text-label-lg">Başvuru Takip</span>
-          </Link>
+          {currentUser?.role === 'admin' ? <AdminLogout /> : (
+            <Link to="/basvuru-takip" aria-current={trackingCurrent ? 'page' : undefined} className={PRIMARY_BTN}>
+              <Icon name="fact_check" className="text-[18px]" />
+              <span className="font-label text-label-lg">Başvuru Takip</span>
+            </Link>
+          )}
         </>
       )}
     />
@@ -158,19 +197,22 @@ export function Navbar({ variant = 'blur', current, highlighted, trackingCurrent
 /* Minimal header of the staff login page                              */
 /* ------------------------------------------------------------------ */
 export function AuthHeader() {
+  const { currentUser } = usePatiData()
   return (
     <HeaderShell
       className="relative border-b border-border-crisp bg-alabaster/80 backdrop-blur-md"
       left={<BrandLink />}
       renderActions={() => (
         <>
-          <Link
-            to="/basvuru-takip"
-            className="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
-          >
-            <Icon name="fact_check" className="text-[18px]" />
-            <span className="font-label text-label-lg">Başvuru Takip</span>
-          </Link>
+          {currentUser?.role === 'admin' ? <AdminLogout /> : (
+            <Link
+              to="/basvuru-takip"
+              className="inline-flex items-center justify-center gap-xs rounded-full bg-ivory hover:bg-light-surface-container-low text-charcoal border border-border-crisp hover:border-light-outline-strong px-lg py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
+            >
+              <Icon name="fact_check" className="text-[18px]" />
+              <span className="font-label text-label-lg">Başvuru Takip</span>
+            </Link>
+          )}
           <Link
             to="/"
             className="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
@@ -222,6 +264,7 @@ export function DashboardHeader({ userTitle }: { userTitle: string }) {
           </Link>
           <Link
             to="/personel-giris"
+            onClick={logout}
             className="inline-flex items-center justify-center gap-xs rounded-full bg-alabaster hover:bg-light-surface-container-low text-charcoal border border-border-crisp px-md py-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
           >
             <Icon name="logout" className="text-[17px]" />

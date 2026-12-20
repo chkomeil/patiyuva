@@ -1,3 +1,4 @@
+import { createRequest } from '../api/client'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { PhotoGallery } from '../components/animals/PhotoGallery'
 import { VaccinationTimeline } from '../components/animals/VaccinationTimeline'
@@ -6,7 +7,7 @@ import { Icon } from '../components/common/Icon'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
-import { createRequest, findAnimal, usePatiData } from '../context/DataContext'
+import { findAnimal, usePatiData } from '../context/DataContext'
 import { ageLabel, genderLabel, vaccineLabel, weightLabel } from '../lib/format'
 
 /** Animal shown when the URL has no id (same as the original page) */
@@ -14,7 +15,7 @@ const DEFAULT_ANIMAL_ID = 'poyraz'
 
 export function AnimalDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const { data, update } = usePatiData()
+  const { data } = usePatiData()
   const animal = findAnimal(data.animals, (id ?? DEFAULT_ANIMAL_ID).toLowerCase())
 
   if (!animal) return <Navigate to="/dostlarimiz" replace />
@@ -32,18 +33,8 @@ export function AnimalDetailPage() {
     { label: 'Ev Uyumu', value: animal.home_fit, className: 'p-md flex flex-col gap-xs', tone: 'text-charcoal' },
   ]
 
-  const handleAdoption = (values: AdoptionFormValues) => {
-    update('requests', (prev) => [
-      createRequest({
-        type: 'adoption',
-        applicant: values.name,
-        phone: values.phone,
-        animal_id: animal.id,
-        target: `${animal.name} (${animal.breed})`,
-      }),
-      ...prev,
-    ])
-  }
+  const handleAdoption = (values: AdoptionFormValues, consent: boolean, sms_code: string) =>
+    createRequest('/adoption-applications', { ...values, animal_id: animal.id, consent, sms_code })
 
   return (
     <PageContainer title={`${animal.name} — Hayvan Detay ve Sahiplenme Başvurusu | PatiYuva`}>
