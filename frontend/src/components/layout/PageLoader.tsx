@@ -16,7 +16,7 @@ const VIDEO_WEIGHT = 0.7
  * Home page loading screen (port of page-loader.js).
  * While it is mounted `html.is-loading` hides everything except #page-loader.
  * It closes as soon as the hero section's own assets are ready:
- * progress = hero video buffer (70%) + hero images and web fonts (30%).
+ * progress = hero video (70%, ready once it can start playing) + hero images and web fonts (30%).
  * The rest of the page keeps loading in the background.
  */
 export function PageLoader({ heroRef, videoRef, onDone }: PageLoaderProps) {
@@ -94,7 +94,7 @@ export function PageLoader({ heroRef, videoRef, onDone }: PageLoaderProps) {
       timers.push(window.setTimeout(go, 100))
     }
 
-    /* ---- video: follow the browser's buffer progress ---- */
+    /* ---- video: ready as soon as playback can start (no need to buffer it all) ---- */
     const video = videoRef.current
     const videoDone = () => {
       videoProgress = 1
@@ -111,15 +111,12 @@ export function PageLoader({ heroRef, videoRef, onDone }: PageLoaderProps) {
         const d = video.duration
         if (d && Number.isFinite(d) && video.buffered.length) {
           const end = video.buffered.end(video.buffered.length - 1)
-          videoProgress = Math.min(0.98, end / d)
-          if (end >= d - 0.05 && video.readyState >= 3) videoDone()
+          videoProgress = Math.max(videoProgress, Math.min(0.98, end / d))
         }
+        // HAVE_FUTURE_DATA: enough is buffered for playback to start
+        if (video.readyState >= 3) videoDone()
       }
-      ;['progress', 'loadedmetadata', 'canplaythrough', 'suspend'].forEach((ev) => listen(video, ev, check))
-      // The browser stopped downloading and can play through → ready
-      listen(video, 'suspend', () => {
-        if (video.readyState >= 4) videoDone()
-      })
+      ;['progress', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((ev) => listen(video, ev, check))
       listen(video, 'error', videoDone, true)
       video.load()
       check()
