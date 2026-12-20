@@ -6,7 +6,7 @@ import { TogglePill } from '../components/common/TogglePill'
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { PageContainer } from '../components/layout/PageContainer'
-import { usePatiData } from '../context/DataContext'
+import { useCitizenFields, usePatiData } from '../context/DataContext'
 import { volunteerExperienceOptions, volunteerPerks, weekendQuotas } from '../data/mock'
 import { cx } from '../lib/format'
 import type { VolunteerRole, VolunteerShift } from '../types'
@@ -21,8 +21,9 @@ export function VolunteerPage() {
   const { data } = usePatiData()
   const [roleId, setRoleId] = useState(data.roles[0]?.id ?? '')
   const [shiftId, setShiftId] = useState(data.shifts[0]?.id ?? '')
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
+  const profile = useCitizenFields()
+  const [name, setName] = useState(profile.name)
+  const [phone, setPhone] = useState(profile.phone)
   const [email, setEmail] = useState('')
   const [experience, setExperience] = useState(volunteerExperienceOptions[0].value)
   const [note, setNote] = useState('')
@@ -35,11 +36,12 @@ export function VolunteerPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const applicant = name.trim() || 'Gönüllümüz'
+    const applicant = name.trim()
     const request = await createRequest('/volunteer/applications', {
       full_name: applicant, phone, email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
     }).catch(showError)
     if (!request) return
+    profile.rememberName(applicant)
     setApplicationId(request.id)
     setSuccessMessage(
       `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,
@@ -167,11 +169,11 @@ export function VolunteerPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-name" className="font-label text-label-md text-charcoal">Ad Soyad</label>{' '}
-                      <input id="vol-name" type="text" required placeholder="Örn. Zeynep Kaya" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
+                      <input id="vol-name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
                     </div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-phone" className="font-label text-label-md text-charcoal">Telefon Numarası</label>{' '}
-                      <input id="vol-phone" type="tel" required placeholder="05XX XXX XX XX" className={INPUT} value={phone} onChange={(e) => setPhone(e.target.value)} />
+                      <input id="vol-phone" type="tel" required placeholder="05XX XXX XX XX" className={INPUT} readOnly={!!profile.phone} value={phone} onChange={(e) => setPhone(e.target.value)} />
                     </div>
                     <div className="flex flex-col gap-xs">
                       <label htmlFor="vol-email" className="font-label text-label-md text-charcoal">E-posta Adresi</label>{' '}

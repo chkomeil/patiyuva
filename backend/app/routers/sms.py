@@ -32,7 +32,7 @@ def check(request, phone):
         raise HTTPException(403, "Sunum modu kapalı.")
     limit_ip("sms:" + (request.client.host if request.client else "unknown"))
     number = normalize_phone(phone)
-    if not re.fullmatch(r"05[0-9]{9}", number):
+    if not re.fullmatch(r"[0-9]{1,40}", number):
         raise HTTPException(422, "Geçerli bir cep telefonu numarası girin.")
     return number
 
@@ -82,7 +82,7 @@ def verify(db: DB, data: VerifyCode, request: Request, response: Response):
         user = User(
             id=key,
             phone=number,
-            full_name="Vatandaş",
+            full_name="",
             title="Vatandaş",
             role="citizen",
             email=key + "@example.com",

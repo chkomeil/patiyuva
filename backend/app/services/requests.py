@@ -53,7 +53,7 @@ def submit(db, user, kind, data, campaign_id=None):
         campaign = get(db, Support, campaign_id)
         if campaign.status != "published":
             raise HTTPException(409, "Kampanya yayında değil.")
-        name = "İsimsiz Destekçi" if data.anonymous else data.donor_name
+        name = values.pop("donor_name")
         phone = values.pop("donor_phone") or ""
         email = values.pop("donor_email")
         amount = quantity * campaign.unit_price
@@ -78,6 +78,19 @@ def submit(db, user, kind, data, campaign_id=None):
             )
         else:
             target = f"{get(db, VolunteerRole, role_id).title} • {get(db, VolunteerShift, shift_id).label}"
+    name = name.strip()
+    anonymous = kind == "contribution" and data.anonymous
+    if user and user.role == "citizen":
+        phone = user.phone
+        if name:
+            user.full_name = name
+            user.title = name
+        else:
+            name = user.full_name.strip()
+    if anonymous:
+        name = "İsimsiz Destekçi"
+    elif not name:
+        raise HTTPException(422, "Ad soyad gerekli.")
     n = (
         db.scalar(Sequence("request_number_seq").next_value())
         if db.bind.dialect.name == "postgresql"

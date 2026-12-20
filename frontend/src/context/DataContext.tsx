@@ -30,6 +30,7 @@ export interface PatiData {
 interface DataContextValue {
   data: PatiData
   currentUser: User | null
+  rememberName: (name: string) => void
   mutate: (path: string, method: string, body?: unknown) => Promise<void>
 }
 
@@ -110,13 +111,33 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  return <DataContext.Provider value={{ ...snapshot, mutate }}>{children}</DataContext.Provider>
+  function rememberName(value: string) {
+    const name = value.trim()
+    if (!name || snapshot?.currentUser?.role !== 'citizen') return
+    setSnapshot(prev => {
+      const user = prev?.currentUser
+      if (!prev || !user || user.id !== snapshot?.currentUser?.id) return prev
+      return { ...prev, currentUser: { ...user, full_name: name, title: name } }
+    })
+  }
+
+  return <DataContext.Provider value={{ ...snapshot, mutate, rememberName }}>{children}</DataContext.Provider>
 }
 
 export function usePatiData(): DataContextValue {
   const ctx = useContext(DataContext)
   if (!ctx) throw new Error('usePatiData must be used inside <DataProvider>')
   return ctx
+}
+
+export function useCitizenFields() {
+  const { currentUser, rememberName } = usePatiData()
+  const citizen = currentUser?.role === 'citizen' ? currentUser : null
+  return {
+    name: citizen?.full_name === 'Vatandaş' ? '' : citizen?.full_name ?? '',
+    phone: citizen?.phone ?? '',
+    rememberName,
+  }
 }
 
 /* ---------------- selectors ---------------- */

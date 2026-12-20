@@ -1,3 +1,4 @@
+import { useCitizenFields } from '../../context/DataContext'
 import { showError } from '../../api/client'
 import { useState, type FormEvent } from 'react'
 import type { Animal } from '../../types'
@@ -28,7 +29,8 @@ const EMPTY: AdoptionFormValues = { name: '', phone: '', email: '', housing: 'ap
 
 /** "Sahiplenme Başvurusu" card on the animal detail page */
 export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProps) {
-  const [values, setValues] = useState<AdoptionFormValues>(EMPTY)
+  const profile = useCitizenFields()
+  const [values, setValues] = useState<AdoptionFormValues>(() => ({ ...EMPTY, name: profile.name, phone: profile.phone }))
   const [consent, setConsent] = useState(false)
   const [sent, setSent] = useState(false)
 
@@ -38,7 +40,8 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
     e.preventDefault()
     try { await onSubmit(values, consent) } catch (error) { showError(error); return }
     setSent(true)
-    setValues(EMPTY)
+    profile.rememberName(values.name)
+    setValues({ ...EMPTY, name: profile.phone ? values.name.trim() : '', phone: profile.phone })
     setConsent(false)
   }
 
@@ -53,12 +56,12 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
       <form id="adoption-form" className="flex flex-col gap-md" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-xs">
           <label htmlFor="applicant-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="applicant-name" name="name" type="text" required placeholder="Örn. Zeynep Kaya" className={INPUT} value={values.name} onChange={(e) => set('name', e.target.value)} />
+          <input id="applicant-name" name="name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Zeynep Kaya" className={INPUT} value={values.name} onChange={(e) => set('name', e.target.value)} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
           <div className="flex flex-col gap-xs">
             <label htmlFor="applicant-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
-            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} value={values.phone} onChange={(e) => set('phone', e.target.value)} />
+            <input id="applicant-phone" name="phone" type="tel" required placeholder="0532 000 00 00" className={INPUT} readOnly={!!profile.phone} value={values.phone} onChange={(e) => set('phone', e.target.value)} />
           </div>
           <div className="flex flex-col gap-xs">
             <label htmlFor="applicant-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>

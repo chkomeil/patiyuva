@@ -63,7 +63,12 @@ export function AdoptionTrackingPage() {
       const result = await api<{demo_code: string}>('/auth/sms/request', 'POST', {phone: value})
       setRequested(value)
       setDemoCode(result.demo_code)
+      setCode(result.demo_code)
+      await new Promise(resolve => window.setTimeout(resolve, 900))
+      await verifySms(value, result.demo_code)
+      setRequested('')
       setCode('')
+      setDemoCode('')
     } catch (error) { showError(error) }
     finally { setBusy(false) }
   }
@@ -125,7 +130,7 @@ export function AdoptionTrackingPage() {
                     id="phone-lookup-input"
                     type="tel"
                     autoComplete={requested ? 'one-time-code' : 'tel'}
-                    maxLength={requested ? 6 : 24}
+                    maxLength={requested ? 6 : 40}
                     disabled={busy}
                     placeholder={requested ? '6 haneli kod' : '05XX XXX XX XX'}
                     required
@@ -135,7 +140,7 @@ export function AdoptionTrackingPage() {
                   />{' '}
                   <button disabled={busy} type="submit" className="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
                     <Icon name="search" className="text-[18px]" />{' '}
-                    <span className="font-label text-label-lg">{busy ? 'Bekleyin…' : currentUser ? 'Sorgula' : requested ? 'Doğrula' : 'Kod al'}</span>
+                    <span className="font-label text-label-lg">{busy ? 'Bekleyin…' : currentUser ? 'Sorgula' : requested ? 'Doğrula' : 'Giriş yap'}</span>
                   </button>
                 </div>
               </form>
@@ -147,6 +152,7 @@ export function AdoptionTrackingPage() {
                 <span className="font-body text-body-sm text-light-on-surface-muted">Hızlı dene:</span>
                 {trackingDemoPhones.map((d) => (
                   <button
+                    disabled={busy}
                     key={d.phone}
                     type="button"
                     onClick={() => {

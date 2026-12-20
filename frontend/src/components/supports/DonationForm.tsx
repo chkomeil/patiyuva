@@ -1,3 +1,4 @@
+import { useCitizenFields } from '../../context/DataContext'
 import { showError } from '../../api/client'
 import { useState, type FormEvent } from 'react'
 import { cx, money, quantityLabel } from '../../lib/format'
@@ -25,7 +26,8 @@ interface DonationFormProps {
 /** "Katkıda Bulun" card: package choice + donor details */
 export function DonationForm({ support, onSubmit }: DonationFormProps) {
   const [selected, setSelected] = useState(1) // the 2-unit package is preselected
-  const [name, setName] = useState('')
+  const profile = useCitizenFields()
+  const [name, setName] = useState(profile.name)
   const [email, setEmail] = useState('')
   const [anonymous, setAnonymous] = useState(false)
   const [sent, setSent] = useState(false)
@@ -36,7 +38,8 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
     e.preventDefault()
     try { await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_name: name, donor_email: email, anonymous }) } catch (error) { showError(error); return }
     setSent(true)
-    setName('')
+    profile.rememberName(name)
+    setName(profile.phone ? name.trim() : '')
     setEmail('')
     setAnonymous(false)
   }
@@ -76,7 +79,7 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="donor-name" className="font-label text-label-md text-charcoal">Adınız Soyadınız</label>
-          <input id="donor-name" name="donor_name" type="text" required placeholder="Örn. Emre Yılmaz" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
+          <input id="donor-name" name="donor_name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Emre Yılmaz" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div className="flex flex-col gap-xs">
           <label htmlFor="donor-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>

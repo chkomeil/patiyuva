@@ -44,3 +44,48 @@ def test_expiry(client, db, monkeypatch):
         ).status_code
         == 401
     )
+
+
+def test_profile_follows_phone(client):
+    def login(number):
+        data = {"phone": number}
+        code = client.post("auth/sms/request", json=data).json()["demo_code"]
+        result = client.post("auth/sms/verify", json={**data, "code": code}).json()
+        client.headers["Authorization"] = "Bearer " + result["access_token"]
+        return result["user"]
+
+    assert login("1234")["full_name"] == ""
+    assert (
+        client.post(
+            "adoption-applications",
+            json={
+                "name": "  Deniz Test  ",
+                "phone": "9999",
+                "email": "deniz@example.com",
+                "animal_id": "poyraz",
+                "housing": "garden",
+                "other_pets": "no",
+                "consent": True,
+            },
+        ).status_code
+        == 201
+    )
+    assert client.get("auth/me").json()["full_name"] == "Deniz Test"
+    assert login("9999")["full_name"] == ""
+    assert client.get("me/requests").json() == []
+    assert login("12 34")["full_name"] == "Deniz Test"
+    assert len(client.get("me/requests").json()) == 1
+    assert (
+        client.post(
+            "supports/mama/contributions",
+            json={
+                "anonymous": True,
+                "donor_name": "Deniz Test",
+                "donor_email": "deniz@example.com",
+                "quantity": 1,
+            },
+        ).status_code
+        == 201
+    )
+    assert client.get("auth/me").json()["full_name"] == "Deniz Test"
+    assert len(client.get("me/requests").json()) == 2
