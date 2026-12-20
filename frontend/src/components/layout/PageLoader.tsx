@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 're
 import { createPortal } from 'react-dom'
 
 interface PageLoaderProps {
+  /** Hero section: only the assets inside it are waited for */
+  heroRef: RefObject<HTMLElement | null>
   /** Hero video whose download progress drives 70% of the bar */
   videoRef: RefObject<HTMLVideoElement | null>
   onDone: () => void
@@ -13,9 +15,11 @@ const VIDEO_WEIGHT = 0.7
 /**
  * Home page loading screen (port of page-loader.js).
  * While it is mounted `html.is-loading` hides everything except #page-loader.
- * Progress = video buffer (70%) + images, fonts and window load (30%).
+ * It closes as soon as the hero section's own assets are ready:
+ * progress = hero video buffer (70%) + hero images and web fonts (30%).
+ * The rest of the page keeps loading in the background.
  */
-export function PageLoader({ videoRef, onDone }: PageLoaderProps) {
+export function PageLoader({ heroRef, videoRef, onDone }: PageLoaderProps) {
   const barRef = useRef<HTMLSpanElement>(null)
   const pctRef = useRef<HTMLSpanElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -121,12 +125,13 @@ export function PageLoader({ videoRef, onDone }: PageLoaderProps) {
       check()
     }
 
-    /* ---- images, fonts, window load ---- */
+    /* ---- hero images + fonts (the hero heading needs them) ---- */
     const one = () => {
       assetsDone += 1
+      if (assetsDone >= assetsTotal) assetsReady = true
     }
-    const imgs = Array.from(document.images).filter((img) => img.getAttribute('loading') !== 'lazy')
-    assetsTotal = imgs.length + 2 // + fonts + window load
+    const imgs = Array.from(heroRef.current?.querySelectorAll('img') ?? [])
+    assetsTotal = imgs.length + 1 // + fonts
     imgs.forEach((img) => {
       if (img.complete) one()
       else {
@@ -135,13 +140,6 @@ export function PageLoader({ videoRef, onDone }: PageLoaderProps) {
       }
     })
     ;(document.fonts ? document.fonts.ready : Promise.resolve()).then(one, one)
-    const onLoad = () => {
-      one()
-      assetsDone = assetsTotal
-      assetsReady = true
-    }
-    if (document.readyState === 'complete') onLoad()
-    else listen(window, 'load', onLoad, true)
 
     schedule()
     timers.push(
@@ -156,7 +154,7 @@ export function PageLoader({ videoRef, onDone }: PageLoaderProps) {
       timers.forEach((t) => window.clearTimeout(t))
       cleanups.forEach((fn) => fn())
     }
-  }, [videoRef])
+  }, [heroRef, videoRef])
 
   if (removed) return null
 

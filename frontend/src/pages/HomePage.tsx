@@ -421,7 +421,7 @@ export function HomePage() {
         </main>
         <Footer />
       </PageContainer>
-      {showLoader && <PageLoader videoRef={videoRef} onDone={() => setReady(true)} />}
+      {showLoader && <PageLoader heroRef={heroRef} videoRef={videoRef} onDone={() => setReady(true)} />}
     </PageReadyContext.Provider>
   )
 }
