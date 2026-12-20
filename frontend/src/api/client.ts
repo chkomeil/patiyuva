@@ -1,4 +1,4 @@
-import type { User } from '../types'
+import type { User, TrackingRecord } from '../types'
 
 const base = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
 const key = 'patiyuva.token'
@@ -48,8 +48,9 @@ export async function login(username: string, password: string, remember = true)
 }
 
 export async function verifySms(phone: string, code: string) {
-  const result = await api<{access_token: string}>('/auth/sms/verify', 'POST', {phone, code})
-  saveSession(result.access_token, true)
+  const result = await api<{access_token?: string; records: TrackingRecord[]}>('/auth/sms/verify', 'POST', {phone, code})
+  if (result.access_token) saveSession(result.access_token, true)
+  return result.records
 }
 
 function saveSession(value: string, remember: boolean) {
@@ -60,6 +61,8 @@ function saveSession(value: string, remember: boolean) {
   window.dispatchEvent(new Event('patiyuva:login'))
 }
 
-export function createRequest(path: string, values: object) {
-  return api<{ id: string; status: string; target: string; date_label: string }>(path, 'POST', values)
+export async function createRequest(path: string, values: object) {
+  const result = await api<{ id: string; status: string; target: string; date_label: string; access_token?: string }>(path, 'POST', values)
+  if (result.access_token) saveSession(result.access_token, true)
+  return result
 }

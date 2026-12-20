@@ -1,5 +1,5 @@
 import { useCitizenFields } from '../../context/DataContext'
-import { showError } from '../../api/client'
+import { useSmsConfirmation } from '../common/useSmsConfirmation'
 import { useState, type FormEvent } from 'react'
 import type { Animal } from '../../types'
 import { Icon } from '../common/Icon'
@@ -17,7 +17,7 @@ interface AdoptionFormProps {
   animal: Animal
   /** Label text of the reason field */
   reasonLabel: string
-  onSubmit: (values: AdoptionFormValues, consent: boolean) => Promise<unknown>
+  onSubmit: (values: AdoptionFormValues, consent: boolean, sms_code: string) => Promise<unknown>
 }
 
 const INPUT =
@@ -30,6 +30,7 @@ const EMPTY: AdoptionFormValues = { name: '', phone: '', email: '', housing: 'ap
 /** "Sahiplenme Başvurusu" card on the animal detail page */
 export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProps) {
   const profile = useCitizenFields()
+  const sms = useSmsConfirmation()
   const [values, setValues] = useState<AdoptionFormValues>(() => ({ ...EMPTY, name: profile.name, phone: profile.phone }))
   const [consent, setConsent] = useState(false)
   const [sent, setSent] = useState(false)
@@ -38,11 +39,13 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    try { await onSubmit(values, consent) } catch (error) { showError(error); return }
-    setSent(true)
-    profile.rememberName(values.name)
-    setValues({ ...EMPTY, name: profile.phone ? values.name.trim() : '', phone: profile.phone })
-    setConsent(false)
+    await sms.start(values.phone, async sms_code => {
+      await onSubmit(values, consent, sms_code)
+      setSent(true)
+      profile.rememberName(values.name)
+      setValues({ ...EMPTY, name: profile.phone ? values.name.trim() : '', phone: profile.phone })
+      setConsent(false)
+    })
   }
 
   return (
@@ -128,6 +131,7 @@ export function AdoptionForm({ animal, reasonLabel, onSubmit }: AdoptionFormProp
           {animal.name} için sahiplenme ön başvurunuz belediye barınak ekibimize iletildi. En kısa sürede telefonla randevu için dönüş yapılacaktır.
         </p>
       </div>
+      {sms.modal}
     </section>
   )
 }

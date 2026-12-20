@@ -1,36 +1,16 @@
-from collections import deque
-from threading import Lock
-from time import monotonic
-
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Header, HTTPException, Request
 
 from app.core.security import DB, Current
 from app.enums import TrackingCategory
 from app.models import StaffRequest as R
+from app.routers.sms import consume_code
 from app.services.common import Paging
+from app.services.limits import limit_ip
 from app.services.requests import newest_first
 from app.services.tracking import tracking
 from app.utils.phone import normalize_phone
 
 router = APIRouter()
-attempts = {}
-lock = Lock()
-
-
-def limit_ip(ip):
-    with lock:
-        now = monotonic()
-        for key in list(attempts):
-            if attempts[key][-1] <= now - 60:
-                del attempts[key]
-        times = attempts.setdefault(ip, deque())
-        while times and times[0] <= now - 60:
-            times.popleft()
-        if len(times) >= 20:
-            raise HTTPException(
-                429, "Çok fazla deneme, lütfen biraz sonra tekrar deneyin."
-            )
-        times.append(now)
 
 
 def records(db, page, condition, category=None):
@@ -47,12 +27,16 @@ def lookup(
     request: Request,
     phone: str,
     user: Current,
+    x_sms_code: str | None = Header(None),
     category: TrackingCategory | None = None,
 ):
     limit_ip(request.client.host if request.client else "unknown")
     number = normalize_phone(phone)
     if user.role == "citizen" and number != normalize_phone(user.phone):
         raise HTTPException(403, "Yalnızca kendi kayıtlarınızı görebilirsiniz.")
+    if user.role == "citizen":
+        consume_code(db, number, x_sms_code)
+        db.commit()
     return (
         records(db, page, R.phone_normalized == number, category)
         if number
@@ -61,9 +45,11 @@ def lookup(
 
 
 @router.get("/me/requests")
-def mine(db: DB, page: Paging, user: Current):
+def mine(db: DB, page: Paging, user: Current, x_sms_code: str | None = Header(None)):
     condition = R.user_id == user.id
     number = normalize_phone(user.phone)
     if number and user.role == "citizen":
+        consume_code(db, number, x_sms_code)
+        db.commit()
         condition = condition | (R.phone_normalized == number)
     return records(db, page, condition)

@@ -30,8 +30,8 @@ export function SupportsPage() {
 
   const others = published.filter((s) => s.id !== support.id)
 
-  const handleDonation = ({ quantity, donor_name, donor_email, anonymous }: DonationValues) =>
-    createRequest(`/supports/${support.id}/contributions`, { quantity, donor_name, donor_email, anonymous })
+  const handleDonation = ({ quantity, donor_name, donor_phone, donor_email, anonymous, sms_code }: DonationValues) =>
+    createRequest(`/supports/${support.id}/contributions`, { quantity, donor_name, donor_phone, donor_email, anonymous, sms_code })
 
   return (
     <PageContainer title={`${support.title} — Acil Destek | PatiYuva`}>

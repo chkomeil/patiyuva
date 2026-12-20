@@ -1,4 +1,5 @@
-import { createRequest, showError } from '../api/client'
+import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
+import { createRequest } from '../api/client'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/common/Icon'
@@ -22,6 +23,7 @@ export function VolunteerPage() {
   const [roleId, setRoleId] = useState(data.roles[0]?.id ?? '')
   const [shiftId, setShiftId] = useState(data.shifts[0]?.id ?? '')
   const profile = useCitizenFields()
+  const sms = useSmsConfirmation()
   const [name, setName] = useState(profile.name)
   const [phone, setPhone] = useState(profile.phone)
   const [email, setEmail] = useState('')
@@ -36,16 +38,17 @@ export function VolunteerPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const applicant = name.trim()
-    const request = await createRequest('/volunteer/applications', {
-      full_name: applicant, phone, email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
-    }).catch(showError)
-    if (!request) return
-    profile.rememberName(applicant)
-    setApplicationId(request.id)
-    setSuccessMessage(
-      `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,
-    )
+    await sms.start(phone, async sms_code => {
+      const applicant = name.trim()
+      const request = await createRequest('/volunteer/applications', {
+        full_name: applicant, sms_code, phone, email, experience, note, consent, role_id: role?.id, shift_id: shift?.id,
+      })
+      profile.rememberName(applicant)
+      setApplicationId(request.id)
+      setSuccessMessage(
+        `Teşekkürler ${applicant}! ${roleSummary(role)} alanı için ${shiftLabel(shift)} vardiyasına ön kaydın oluşturuldu. Oryantasyon saati bilgisi SMS ve e-posta ile iletilecek.`,
+      )
+    })
   }
 
   return (
@@ -251,6 +254,7 @@ export function VolunteerPage() {
           </section>
         </div>
       </main>
+      {sms.modal}
       <Footer volunteerCurrent />
     </PageContainer>
   )

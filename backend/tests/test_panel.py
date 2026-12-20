@@ -38,7 +38,7 @@ def test_photo_lifecycle(client, db, auth):
     )
 
 
-def test_volunteer_visit(client, auth):
+def test_volunteer_visit(client, auth, sms):
     form = {"full_name": "Deniz", "phone": "5551010101", "email": "test@example.com"}
     volunteer = dict(
         **form,
@@ -47,11 +47,14 @@ def test_volunteer_visit(client, auth):
         experience="experienced",
         consent=False,
     )
+    volunteer["sms_code"] = sms(form["phone"])
     assert client.post("volunteer/applications", json=volunteer).status_code == 422
     volunteer["consent"] = True
     result = client.post("volunteer/applications", json=volunteer)
     assert result.status_code == 201 and result.json()["id"].startswith("GNL-")
-    visit = client.post("visit-requests", json={**form, "note": "Gizli"}).json()
+    visit = client.post(
+        "visit-requests", json={**form, "note": "Gizli", "sms_code": sms(form["phone"])}
+    ).json()
     assert visit["target"] == "Barınak Ziyareti"
     client.headers.update(auth())
     response = client.get("tracking?phone=05551010101")
@@ -168,7 +171,7 @@ def test_health_cors(client):
     assert "X-Total-Count" in result.headers["access-control-expose-headers"]
 
 
-def test_staff_form_details(client, auth):
+def test_staff_form_details(client, auth, sms):
     data = {
         "animal_id": "poyraz",
         "name": "Test",
@@ -179,7 +182,9 @@ def test_staff_form_details(client, auth):
         "reason": "Bahçeli ev",
         "consent": True,
     }
-    key = client.post("adoption-applications", json=data).json()["id"]
+    key = client.post(
+        "adoption-applications", json={**data, "sms_code": sms(data["phone"])}
+    ).json()["id"]
     path = "requests/" + key
     assert client.get(path).status_code == 401
     assert client.get(path, headers=auth("citizen")).status_code == 403

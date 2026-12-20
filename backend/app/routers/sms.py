@@ -10,10 +10,12 @@ from pydantic import Field
 from sqlalchemy import delete, select
 
 from app.core.config import settings
-from app.core.security import DB, passwords, token_for
-from app.models import SmsChallenge, User
-from app.routers.tracking import limit_ip
+from app.core.security import DB, OptionalUser, passwords, token_for
+from app.models import SmsChallenge, StaffRequest, User
 from app.schemas import Input, Phone, UserRead
+from app.services.limits import limit_ip
+from app.services.requests import newest_first
+from app.services.tracking import tracking
 from app.utils.phone import normalize_phone
 
 router = APIRouter(prefix="/auth/sms")
@@ -56,9 +58,10 @@ def send(db: DB, data: SendCode, request: Request, response: Response):
     return {"demo_code": code, "expires_in": 300}
 
 
-@router.post("/verify")
-def verify(db: DB, data: VerifyCode, request: Request, response: Response):
-    number = check(request, data.phone)
+def consume_code(db, phone, code):
+    number = normalize_phone(phone)
+    if not settings.demo_sms or not number or not code:
+        raise HTTPException(400, "SMS doğrulama kodu gerekli.")
     challenge = db.scalar(
         select(SmsChallenge)
         .where(
@@ -68,11 +71,53 @@ def verify(db: DB, data: VerifyCode, request: Request, response: Response):
     )
     if not challenge or challenge.attempts >= 5:
         raise HTTPException(400, "Lütfen yeni bir kod alın.")
-    if not passwords.verify(data.code, challenge.digest):
+    if not passwords.verify(code, challenge.digest):
         challenge.attempts += 1
         db.commit()
         raise HTTPException(400, "Doğrulama kodu hatalı.")
     db.delete(challenge)
+    return number
+
+
+@router.post("/verify")
+def verify(
+    db: DB,
+    data: VerifyCode,
+    request: Request,
+    response: Response,
+    current: OptionalUser,
+):
+    number = check(request, data.phone)
+    if (
+        current
+        and current.role == "citizen"
+        and normalize_phone(current.phone) != number
+    ):
+        raise HTTPException(403, "Yalnızca kendi kayıtlarınızı görebilirsiniz.")
+    consume_code(db, number, data.code)
+    response.headers["Cache-Control"] = "no-store"
+    if current and current.role != "citizen":
+        db.commit()
+        return {"records": lookup_records(db, number)}
+    user = current or citizen_for_phone(db, number)
+    db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return {
+        "records": lookup_records(db, number, user.id),
+        "access_token": token_for(user),
+        "token_type": "bearer",
+        "user": UserRead.model_validate(user),
+    }
+
+
+def lookup_records(db, number, user_id=None):
+    condition = StaffRequest.phone_normalized == number
+    if user_id:
+        condition = condition | (StaffRequest.user_id == user_id)
+    return [tracking(db, row) for row in db.scalars(newest_first().where(condition))]
+
+
+def citizen_for_phone(db, number):
     citizens = db.scalars(
         select(User).where(User.role == "citizen", User.phone.is_not(None))
     )
@@ -91,10 +136,5 @@ def verify(db: DB, data: VerifyCode, request: Request, response: Response):
         db.add(user)
     elif not user.is_active:
         raise HTTPException(403, "Hesap pasif.")
-    db.commit()
-    response.headers["Cache-Control"] = "no-store"
-    return {
-        "access_token": token_for(user),
-        "token_type": "bearer",
-        "user": UserRead.model_validate(user),
-    }
+    db.flush()
+    return user

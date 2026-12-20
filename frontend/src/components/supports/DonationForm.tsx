@@ -1,5 +1,5 @@
 import { useCitizenFields } from '../../context/DataContext'
-import { showError } from '../../api/client'
+import { useSmsConfirmation } from '../common/useSmsConfirmation'
 import { useState, type FormEvent } from 'react'
 import { cx, money, quantityLabel } from '../../lib/format'
 import type { SupportNotification } from '../../types'
@@ -13,6 +13,8 @@ const INPUT =
 export interface DonationValues {
   quantity: number
   amount: number
+  donor_phone: string
+  sms_code: string
   donor_name: string
   donor_email: string
   anonymous: boolean
@@ -27,7 +29,9 @@ interface DonationFormProps {
 export function DonationForm({ support, onSubmit }: DonationFormProps) {
   const [selected, setSelected] = useState(1) // the 2-unit package is preselected
   const profile = useCitizenFields()
+  const sms = useSmsConfirmation()
   const [name, setName] = useState(profile.name)
+  const [phone, setPhone] = useState(profile.phone)
   const [email, setEmail] = useState('')
   const [anonymous, setAnonymous] = useState(false)
   const [sent, setSent] = useState(false)
@@ -36,12 +40,14 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    try { await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_name: name, donor_email: email, anonymous }) } catch (error) { showError(error); return }
-    setSent(true)
-    profile.rememberName(name)
-    setName(profile.phone ? name.trim() : '')
-    setEmail('')
-    setAnonymous(false)
+    await sms.start(phone, async sms_code => {
+      await onSubmit({ quantity: PACKAGE_QTY[selected], amount: amountOf(selected), donor_phone: phone, sms_code, donor_name: name, donor_email: email, anonymous })
+      setSent(true)
+      profile.rememberName(name)
+      setName(profile.phone ? name.trim() : '')
+      setEmail('')
+      setAnonymous(false)
+    })
   }
 
   return (
@@ -82,6 +88,10 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
           <input id="donor-name" name="donor_name" type="text" required maxLength={120} pattern=".*\S.*" placeholder="Örn. Emre Yılmaz" className={INPUT} value={name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div className="flex flex-col gap-xs">
+          <label htmlFor="donor-phone" className="font-label text-label-md text-charcoal">Telefon Numaranız</label>
+          <input id="donor-phone" type="tel" required maxLength={40} className={INPUT} readOnly={!!profile.phone} value={phone} onChange={e => setPhone(e.target.value)} />
+        </div>
+        <div className="flex flex-col gap-xs">
           <label htmlFor="donor-email" className="font-label text-label-md text-charcoal">E-posta Adresiniz</label>
           <input id="donor-email" name="donor_email" type="email" required placeholder="Teslimat tutanağı için e-posta" className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
@@ -105,6 +115,7 @@ export function DonationForm({ support, onSubmit }: DonationFormProps) {
         </div>
         <p className="font-body text-body-sm text-charcoal">Teşekkür ederiz. Resmi teslimat tutanağınız ve barınak kabul numaranız e-posta adresinize gönderildi.</p>
       </div>
+      {sms.modal}
     </section>
   )
 }

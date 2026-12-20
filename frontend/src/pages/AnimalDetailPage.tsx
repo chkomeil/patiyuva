@@ -33,8 +33,8 @@ export function AnimalDetailPage() {
     { label: 'Ev Uyumu', value: animal.home_fit, className: 'p-md flex flex-col gap-xs', tone: 'text-charcoal' },
   ]
 
-  const handleAdoption = (values: AdoptionFormValues, consent: boolean) =>
-    createRequest('/adoption-applications', { ...values, animal_id: animal.id, consent })
+  const handleAdoption = (values: AdoptionFormValues, consent: boolean, sms_code: string) =>
+    createRequest('/adoption-applications', { ...values, animal_id: animal.id, consent, sms_code })
 
   return (
     <PageContainer title={`${animal.name} — Hayvan Detay ve Sahiplenme Başvurusu | PatiYuva`}>

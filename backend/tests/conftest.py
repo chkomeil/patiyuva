@@ -24,7 +24,7 @@ from app.core.security import token_for
 from app.db import Base, engine, get_db
 from app.main import create_app
 from app.models import User
-from app.routers.tracking import attempts
+from app.services.limits import attempts
 from seed import seed
 
 
@@ -77,3 +77,13 @@ def auth(db):
         return {"Authorization": "Bearer " + token_for(user)}
 
     return headers
+
+
+@pytest.fixture
+def sms(client):
+    def request_code(phone):
+        result = client.post("auth/sms/request", json={"phone": phone})
+        assert result.is_success, result.text
+        return result.json()["demo_code"]
+
+    return request_code

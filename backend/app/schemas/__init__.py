@@ -405,7 +405,11 @@ class Delta(Input):
     delta: int
 
 
-class Adoption(Input):
+class VerifiedForm(Input):
+    sms_code: str = Field(pattern=r"^[0-9]{6}$", exclude=True)
+
+
+class Adoption(VerifiedForm):
     animal_id: Name
     name: Name
     phone: Phone
@@ -416,7 +420,7 @@ class Adoption(Input):
     consent: Literal[True]
 
 
-class Visit(Input):
+class Visit(VerifiedForm):
     animal_id: Name | None = None
     full_name: Name
     phone: Phone
@@ -425,7 +429,7 @@ class Visit(Input):
     note: Note = ""
 
 
-class Volunteer(Input):
+class Volunteer(VerifiedForm):
     role_id: Name
     shift_id: Name
     full_name: Name
@@ -436,7 +440,7 @@ class Volunteer(Input):
     consent: Literal[True]
 
 
-class Contribution(Input):
+class Contribution(VerifiedForm):
     quantity: PositiveInt
     donor_name: Annotated[str, Field(max_length=120)]
     donor_email: EmailStr

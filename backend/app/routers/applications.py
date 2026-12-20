@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
-from app.core.security import DB, OptionalUser
+from app.core.security import DB, OptionalUser, token_for
+from app.routers.sms import citizen_for_phone, consume_code
 from app.schemas import Adoption, Contribution, Visit, Volunteer
 from app.services.requests import submit
 
@@ -9,19 +10,33 @@ router = APIRouter()
 
 @router.post("/adoption-applications", status_code=201)
 def adoption(db: DB, user: OptionalUser, data: Adoption):
-    return submit(db, user, "adoption", data)
+    return verified_submit(db, user, "adoption", data)
 
 
 @router.post("/visit-requests", status_code=201)
 def visit(db: DB, user: OptionalUser, data: Visit):
-    return submit(db, user, "visit", data)
+    return verified_submit(db, user, "visit", data)
 
 
 @router.post("/volunteer/applications", status_code=201)
 def volunteer(db: DB, user: OptionalUser, data: Volunteer):
-    return submit(db, user, "volunteer", data)
+    return verified_submit(db, user, "volunteer", data)
 
 
 @router.post("/supports/{id}/contributions", status_code=201)
 def contribution(db: DB, user: OptionalUser, id: str, data: Contribution):
-    return submit(db, user, "contribution", data, id)
+    return verified_submit(db, user, "contribution", data, id)
+
+
+def verified_submit(db, user, kind, data, campaign_id=None):
+    phone = (
+        user.phone
+        if user and user.role == "citizen"
+        else (data.donor_phone if kind == "contribution" else data.phone)
+    )
+    number = consume_code(db, phone, data.sms_code)
+    actor = user or citizen_for_phone(db, number)
+    result = submit(db, actor, kind, data, campaign_id)
+    if user is None:
+        result["access_token"] = token_for(actor)
+    return result

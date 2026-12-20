@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useSmsConfirmation } from '../components/common/useSmsConfirmation'
+import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AdoptionStatusCard } from '../components/adoptions/AdoptionStatusCard'
 import { StaffLoginModal } from '../components/adoptions/StaffLoginModal'
@@ -10,7 +11,7 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { findAnimal, usePatiData } from '../context/DataContext'
 import { trackingDemoPhones } from '../data/mock'
 import { cx } from '../lib/format'
-import { api, showError, verifySms, logout } from '../api/client'
+import { verifySms, logout } from '../api/client'
 import type { TrackingCategory, TrackingRecord } from '../types'
 
 type CategoryFilter = TrackingCategory | 'all'
@@ -27,64 +28,30 @@ export function AdoptionTrackingPage() {
   const { data, currentUser } = usePatiData()
   const citizen = currentUser?.role === 'citizen'
   const [input, setInput] = useState('')
-  const [requested, setRequested] = useState('')
-  const [code, setCode] = useState('')
-  const [demoCode, setDemoCode] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [staffPhone, setStaffPhone] = useState('')
-  const phone = citizen ? currentUser.phone : staffPhone
+  const sms = useSmsConfirmation()
+  const [phone, setPhone] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [staffOpen, setStaffOpen] = useState(false)
   const [records, setRecords] = useState<TrackingRecord[]>([])
-  const [query, setQuery] = useState(0)
-  useEffect(() => {
-    if (!currentUser || !phone) return
-    let active = true
-    api<TrackingRecord[]>(citizen ? '/me/requests' : '/tracking?phone=' + encodeURIComponent(phone))
-      .then(rows => { if (active) setRecords(rows) })
-      .catch(error => { if (active) showError(error) })
-    return () => { active = false }
-  }, [phone, query, citizen, currentUser])
   const hasRecords = records.length > 0
   const matches = (c: TrackingCategory) => category === 'all' || c === category
   const visibleCount = records.filter((r) => matches(r.category)).length
   const countOf = (c: CategoryFilter) => (c === 'all' ? records.length : records.filter((r) => r.category === c).length)
 
-  const send = async (value: string) => {
-    if (busy) return
-    if (currentUser) {
-      setRecords([])
-      setStaffPhone(value)
-      setQuery(n => n + 1)
-      return
-    }
-    setBusy(true)
-    try {
-      const result = await api<{demo_code: string}>('/auth/sms/request', 'POST', {phone: value})
-      setRequested(value)
-      setDemoCode(result.demo_code)
-      setCode(result.demo_code)
-      await new Promise(resolve => window.setTimeout(resolve, 900))
-      await verifySms(value, result.demo_code)
-      setRequested('')
-      setCode('')
-      setDemoCode('')
-    } catch (error) { showError(error) }
-    finally { setBusy(false) }
+  const send = (value: string) => {
+    setPhone('')
+    setRecords([])
+    return sms.start(value, async code => {
+      const rows = await verifySms(value, code)
+      setRecords(rows)
+      setCategory('all')
+      setPhone(value)
+    })
   }
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (!requested) return send(input)
-    if (busy) return
-    setBusy(true)
-    try {
-      await verifySms(requested, code)
-      setRequested('')
-      setDemoCode('')
-      setCode('')
-    } catch (error) { showError(error) }
-    finally { setBusy(false) }
+    void send(input)
   }
 
   const badge = `${visibleCount} kayıt gösteriliyor`
@@ -113,46 +80,37 @@ export function AdoptionTrackingPage() {
             <div className="bg-alabaster border border-border-crisp rounded-xl p-lg flex flex-col gap-md">
               {citizen ? (
                 <div className="flex flex-col gap-sm">
-                  <span className="font-label text-label-lg text-charcoal">{phone} ile oturum açık</span>
+                  <span className="font-label text-label-lg text-charcoal">{currentUser.phone} ile oturum açık</span>
+                  <button type="button" disabled={sms.busy} className="rounded-full bg-terracotta px-lg py-sm font-label text-label-lg text-charcoal" onClick={() => send(currentUser.phone ?? '')}>Sorgula</button>
                   <button type="button" className="font-label text-label-md text-light-primary" onClick={logout}>Çıkış yap</button>
                 </div>
               ) : <>
-              {requested && (
-                <div role="status" className="rounded-lg bg-ivory border border-border-crisp p-md flex flex-col gap-xs">
-                  <span className="font-label text-label-md text-olive">PatiYuva • SMS önizlemesi</span>
-                  <span className="font-body text-body-md text-charcoal">{requested} için doğrulama kodun <strong>{demoCode}</strong>. Kod 5 dakika geçerli.</span>
-                </div>
-              )}
               <form id="lookup-form" className="flex flex-col gap-sm" onSubmit={handleSubmit}>
-                <label htmlFor="phone-lookup-input" className="font-label text-label-md text-charcoal">{requested ? 'SMS doğrulama kodu' : 'Telefon Numaran'}</label>
+                <label htmlFor="phone-lookup-input" className="font-label text-label-md text-charcoal">Telefon Numaran</label>
                 <div className="flex flex-col sm:flex-row gap-sm">
                   <input
                     id="phone-lookup-input"
                     type="tel"
-                    autoComplete={requested ? 'one-time-code' : 'tel'}
-                    maxLength={requested ? 6 : 40}
-                    disabled={busy}
-                    placeholder={requested ? '6 haneli kod' : '05XX XXX XX XX'}
+                    autoComplete="tel"
+                    maxLength={40}
+                    disabled={sms.busy}
+                    placeholder="05XX XXX XX XX"
                     required
                     className="flex-1 rounded-full bg-ivory border border-border-crisp px-lg py-sm font-body text-body-md text-charcoal placeholder:text-light-on-surface-muted focus:border-charcoal focus:ring-0 tabular-nums"
-                    value={requested ? code : input}
-                    onChange={(e) => requested ? setCode(e.target.value.replace(/\D/g, '')) : setInput(e.target.value)}
+                    value={input}
+                    onChange={e => setInput(e.target.value)}
                   />{' '}
-                  <button disabled={busy} type="submit" className="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
+                  <button disabled={sms.busy} type="submit" className="inline-flex items-center justify-center gap-xs rounded-full bg-terracotta hover:bg-terracotta-hover text-charcoal px-xl py-sm transition-colors duration-state-change shrink-0">
                     <Icon name="search" className="text-[18px]" />{' '}
-                    <span className="font-label text-label-lg">{busy ? 'Bekleyin…' : currentUser ? 'Sorgula' : requested ? 'Doğrula' : 'Giriş yap'}</span>
+                    <span className="font-label text-label-lg">{sms.busy ? 'Bekleyin…' : 'Sorgula'}</span>
                   </button>
                 </div>
               </form>
               <div className="flex flex-wrap items-center gap-xs pt-xs border-t border-border-crisp">
-                {requested ? <>
-                  <button type="button" disabled={busy} onClick={() => setRequested('')}>Numarayı değiştir</button>
-                  <button type="button" disabled={busy} onClick={() => send(requested)}>Yeni kod al</button>
-                </> : <>
                 <span className="font-body text-body-sm text-light-on-surface-muted">Hızlı dene:</span>
                 {trackingDemoPhones.map((d) => (
                   <button
-                    disabled={busy}
+                    disabled={sms.busy}
                     key={d.phone}
                     type="button"
                     onClick={() => {
@@ -167,7 +125,6 @@ export function AdoptionTrackingPage() {
                     {d.label}
                   </button>
                 ))}
-                </>}
               </div>
               </>}
             </div>
@@ -234,6 +191,7 @@ export function AdoptionTrackingPage() {
           </section>}
         </div>
       </main>
+      {sms.modal}
       <Footer />
       <StaffLoginModal open={staffOpen} onClose={() => setStaffOpen(false)} />
     </PageContainer>

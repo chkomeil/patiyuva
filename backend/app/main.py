@@ -33,7 +33,7 @@ def create_app():
         CORSMiddleware,
         allow_origins=[s.strip() for s in settings.cors_origins.split(",")],
         allow_methods=["*"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "X-SMS-Code"],
         expose_headers=["X-Total-Count", "Content-Disposition"],
         allow_credentials=False,
     )

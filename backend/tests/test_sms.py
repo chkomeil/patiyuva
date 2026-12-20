@@ -7,7 +7,7 @@ from app.models import SmsChallenge
 
 
 @pytest.mark.parametrize("phone", ["05324801924", "05557893210"])
-def test_demo_session(client, phone):
+def test_demo_session(client, phone, sms):
     assert client.get("tracking?phone=" + phone).status_code == 401
     form = {"phone": phone}
     code = client.post("auth/sms/request", json=form).json()["demo_code"]
@@ -22,7 +22,9 @@ def test_demo_session(client, phone):
     assert client.get("auth/me").json()["role"] == "citizen"
     assert client.get("requests").status_code == 403
     assert client.get("tracking?phone=05551111222").status_code == 403
-    assert len(client.get("me/requests").json()) == (4 if phone == "05324801924" else 0)
+    assert len(
+        client.get("me/requests", headers={"X-SMS-Code": sms(phone)}).json()
+    ) == (4 if phone == "05324801924" else 0)
 
 
 def test_expiry(client, db, monkeypatch):
@@ -46,8 +48,9 @@ def test_expiry(client, db, monkeypatch):
     )
 
 
-def test_profile_follows_phone(client):
+def test_profile_follows_phone(client, sms):
     def login(number):
+        client.headers.pop("Authorization", None)
         data = {"phone": number}
         code = client.post("auth/sms/request", json=data).json()["demo_code"]
         result = client.post("auth/sms/verify", json={**data, "code": code}).json()
@@ -59,6 +62,7 @@ def test_profile_follows_phone(client):
         client.post(
             "adoption-applications",
             json={
+                "sms_code": sms("1234"),
                 "name": "  Deniz Test  ",
                 "phone": "9999",
                 "email": "deniz@example.com",
@@ -72,13 +76,16 @@ def test_profile_follows_phone(client):
     )
     assert client.get("auth/me").json()["full_name"] == "Deniz Test"
     assert login("9999")["full_name"] == ""
-    assert client.get("me/requests").json() == []
+    assert client.get("me/requests", headers={"X-SMS-Code": sms("9999")}).json() == []
     assert login("12 34")["full_name"] == "Deniz Test"
-    assert len(client.get("me/requests").json()) == 1
+    assert (
+        len(client.get("me/requests", headers={"X-SMS-Code": sms("1234")}).json()) == 1
+    )
     assert (
         client.post(
             "supports/mama/contributions",
             json={
+                "sms_code": sms("1234"),
                 "anonymous": True,
                 "donor_name": "Deniz Test",
                 "donor_email": "deniz@example.com",
@@ -88,4 +95,27 @@ def test_profile_follows_phone(client):
         == 201
     )
     assert client.get("auth/me").json()["full_name"] == "Deniz Test"
-    assert len(client.get("me/requests").json()) == 2
+    assert (
+        len(client.get("me/requests", headers={"X-SMS-Code": sms("1234")}).json()) == 2
+    )
+
+
+def test_form_requires_fresh_code(client, sms, db):
+    from sqlalchemy import func, select
+
+    from app.models import StaffRequest
+
+    def count():
+        return db.scalar(select(func.count()).select_from(StaffRequest))
+
+    form = {"phone": "13579", "full_name": "Test"}
+    before = count()
+    assert client.post("visit-requests", json=form).status_code == 422
+    code = sms(form["phone"])
+    form["sms_code"] = f"{(int(code) + 1) % 1000000:06}"
+    assert client.post("visit-requests", json=form).status_code == 400
+    assert count() == before
+    form["sms_code"] = code
+    assert client.post("visit-requests", json=form).status_code == 201
+    assert client.post("visit-requests", json=form).status_code == 400
+    assert count() == before + 1

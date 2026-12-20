@@ -107,7 +107,7 @@ def test_login(client, auth):
     assert client.delete("users/u-admin", headers=auth("admin")).status_code == 409
 
 
-def test_adopt(client, auth):
+def test_adopt(client, auth, sms):
     data = {
         "animal_id": "poyraz",
         "name": "Can",
@@ -118,7 +118,9 @@ def test_adopt(client, auth):
         "consent": True,
     }
     row = client.post(
-        "adoption-applications", json=data, headers=auth("citizen")
+        "adoption-applications",
+        json={**data, "sms_code": sms("05324801924")},
+        headers=auth("citizen"),
     ).json()
     assert (
         row["id"].startswith("TAL-")
@@ -136,17 +138,32 @@ def test_adopt(client, auth):
     assert client.patch(
         "animals/poyraz", json={"status": "adopted"}, headers=auth()
     ).is_success
-    assert client.post("adoption-applications", json=data).status_code == 409
-    assert len(client.get("me/requests", headers=auth("citizen")).json()) == 5
+    assert (
+        client.post(
+            "adoption-applications", json={**data, "sms_code": sms(data["phone"])}
+        ).status_code
+        == 409
+    )
+    assert (
+        len(
+            client.get(
+                "me/requests",
+                headers={**auth("citizen"), "X-SMS-Code": sms("05324801924")},
+            ).json()
+        )
+        == 5
+    )
 
 
-def test_donate(client, auth):
+def test_donate(client, auth, sms):
     row = client.post(
         "supports/mama/contributions",
         json={
             "quantity": 2,
             "anonymous": True,
             "donor_name": "",
+            "donor_phone": "1234",
+            "sms_code": sms("1234"),
             "donor_email": "a@example.com",
         },
     ).json()
