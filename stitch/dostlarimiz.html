@@ -126,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
   <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
   <style>.motion-pending main{visibility:hidden}</style>
   <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
@@ -257,7 +257,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-lg">
               <div class="w-full sm:w-[160px] lg:w-full xl:w-[172px] aspect-[4/3] rounded-lg overflow-hidden shrink-0 border border-dark-outline-strong">
-                <img id="spotlight-img" src="assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
+                <img id="spotlight-img" src="../assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
               </div>
               <div class="flex flex-col gap-sm">
                 <div class="flex items-baseline gap-sm">
@@ -300,7 +300,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- 3. Editorial Story Feature: Caretaker's Pick (Breaks the Grid Rhythm) -->
         <section aria-labelledby="story-heading" class="bg-ivory border border-border-crisp rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-stretch">
           <div class="relative min-h-[280px] bg-light-surface-container-low">
-            <img src="assets/pamuk.png" alt="Haftanın hikayesi Pamuk" class="w-full h-full object-cover">
+            <img src="../assets/pamuk.png" alt="Haftanın hikayesi Pamuk" class="w-full h-full object-cover">
             <span class="glass-tag glass-tag--star absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">favorite</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Haftanın Hikayesi</span></span>
           </div>
 
@@ -397,9 +397,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="animals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
 
             <!-- Card 1: Poyraz -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="poyraz" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce cocuklu aktif" data-name="poyraz golden kırması oyuncu yürüyüş" data-title="Poyraz" data-breed="Golden Kırması • 2 Yaş" data-img="assets/poyraz.png" data-story="Sabah yürüyüşlerinde kuyruğu hiç durmayan, top getirme oyunlarına bayılan sosyal bir delikanlı. Çocuklarla ve diğer köpeklerle iletişimi çok güçlü." data-traits="Aşıları Tam,Kısırlaştırılmış,Çocuklarla Uyumlu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="poyraz" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce cocuklu aktif" data-name="poyraz golden kırması oyuncu yürüyüş" data-title="Poyraz" data-breed="Golden Kırması • 2 Yaş" data-img="../assets/poyraz.png" data-story="Sabah yürüyüşlerinde kuyruğu hiç durmayan, top getirme oyunlarına bayılan sosyal bir delikanlı. Çocuklarla ve diğer köpeklerle iletişimi çok güçlü." data-traits="Aşıları Tam,Kısırlaştırılmış,Çocuklarla Uyumlu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
+                <img src="../assets/poyraz.png" alt="Poyraz" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
                 <button type="button" aria-label="Poyraz&#39;ı tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -438,9 +438,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Card 2: Tarçın -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="tarcin" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin cocuklu" data-name="tarçın tekir kedi kucak sakin apartman" data-title="Tarçın" data-breed="Tekir Kedi • 1 Yaş" data-img="assets/tarcin.png" data-story="Pencere kenarında güneşlenmeyi ve akşamları diz üstünde mırlamayı seven uysal bir tekir. Apartman hayatına ve kum eğitimine %100 alışkın." data-traits="Kum Eğitimli,Kısırlaştırılmış,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="tarcin" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin cocuklu" data-name="tarçın tekir kedi kucak sakin apartman" data-title="Tarçın" data-breed="Tekir Kedi • 1 Yaş" data-img="../assets/tarcin.png" data-story="Pencere kenarında güneşlenmeyi ve akşamları diz üstünde mırlamayı seven uysal bir tekir. Apartman hayatına ve kum eğitimine %100 alışkın." data-traits="Kum Eğitimli,Kısırlaştırılmış,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/tarcin.png" alt="Tarçın" class="w-full h-full object-cover">
+                <img src="../assets/tarcin.png" alt="Tarçın" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
                 <button type="button" aria-label="Tarçın&#39;ı tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -479,9 +479,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Card 3: Lokum -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="lokum" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce aktif cocuklu" data-name="lokum anadolu çoban yavru köpek enerjik" data-title="Lokum" data-breed="Anadolu Çoban Kırması • 4 Aylık" data-img="assets/lokum.png" data-story="Meraklı bakışlarıyla herkesin kalbini çalan yavru dostumuz. Temel komutları hızla öğreniyor, bahçeli bir evde koşup oynamayı çok ister." data-traits="İlk Aşıları Tam,Eğitime Açık,Enerjik" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="lokum" data-species="dog" data-status="sahiplenilebilir" data-lifestyles="bahce aktif cocuklu" data-name="lokum anadolu çoban yavru köpek enerjik" data-title="Lokum" data-breed="Anadolu Çoban Kırması • 4 Aylık" data-img="../assets/lokum.png" data-story="Meraklı bakışlarıyla herkesin kalbini çalan yavru dostumuz. Temel komutları hızla öğreniyor, bahçeli bir evde koşup oynamayı çok ister." data-traits="İlk Aşıları Tam,Eğitime Açık,Enerjik" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/lokum.png" alt="Lokum" class="w-full h-full object-cover">
+                <img src="../assets/lokum.png" alt="Lokum" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
                 <button type="button" aria-label="Lokum&#39;u tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -520,9 +520,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Card 4: Maviş -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="mavis" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin" data-name="maviş van kedisi kırması beyaz sakin apartman" data-title="Maviş" data-breed="Van Kırması • 8 Aylık" data-img="assets/mavis.png" data-story="Badem gözlü, sessiz ve oldukça zarif bir kedi. Evdeki sakin köşeleri sever; düzenli oyun saatlerinde tüy oyuncakları yakalamaya bayılır." data-traits="Aşıları Tam,Sessiz Karakter,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="mavis" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman sakin" data-name="maviş van kedisi kırması beyaz sakin apartman" data-title="Maviş" data-breed="Van Kırması • 8 Aylık" data-img="../assets/mavis.png" data-story="Badem gözlü, sessiz ve oldukça zarif bir kedi. Evdeki sakin köşeleri sever; düzenli oyun saatlerinde tüy oyuncakları yakalamaya bayılır." data-traits="Aşıları Tam,Sessiz Karakter,Apartman Dostu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/mavis.png" alt="Maviş" class="w-full h-full object-cover">
+                <img src="../assets/mavis.png" alt="Maviş" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
                 <button type="button" aria-label="Maviş&#39;i tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -561,9 +561,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Card 5: Zeytin -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="zeytin" data-species="dog" data-status="tedavide" data-lifestyles="apartman sakin bahce" data-name="zeytin labrador kırması siyah tedavi uysal" data-title="Zeytin" data-breed="Labrador Kırması • 3 Yaş" data-img="assets/zeytin.png" data-story="Pati iyileşme süreci tamamlanmak üzere olan olgun ve çok sadık bir dostumuz. Tasmayla yürüyüş eğitimi kusursuz, kalabalık ortamlarda bile son derece sakin." data-traits="Tedavi Son Aşamada,Tasma Eğitimli,Çok Uysal" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="zeytin" data-species="dog" data-status="tedavide" data-lifestyles="apartman sakin bahce" data-name="zeytin labrador kırması siyah tedavi uysal" data-title="Zeytin" data-breed="Labrador Kırması • 3 Yaş" data-img="../assets/zeytin.png" data-story="Pati iyileşme süreci tamamlanmak üzere olan olgun ve çok sadık bir dostumuz. Tasmayla yürüyüş eğitimi kusursuz, kalabalık ortamlarda bile son derece sakin." data-traits="Tedavi Son Aşamada,Tasma Eğitimli,Çok Uysal" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/zeytin.png" alt="Zeytin" class="w-full h-full object-cover">
+                <img src="../assets/zeytin.png" alt="Zeytin" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
                 <button type="button" aria-label="Zeytin&#39;i tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -602,9 +602,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Card 6: Boncuk -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="boncuk" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman cocuklu aktif" data-name="boncuk sarman kedi oyuncu meraklı" data-title="Boncuk" data-breed="Sarman • 2 Yaş" data-img="assets/boncuk.png" data-story="Her kutuyu inceleyen, kapıda sizi karşılayan konuşkan ve neşeli bir sarman. Çocuklu evlerde oyun arkadaşlığı yapmaya bayılır." data-traits="Aşıları Tam,Kısırlaştırılmış,Oyuncu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-id="boncuk" data-species="cat" data-status="sahiplenilebilir" data-lifestyles="apartman cocuklu aktif" data-name="boncuk sarman kedi oyuncu meraklı" data-title="Boncuk" data-breed="Sarman • 2 Yaş" data-img="../assets/boncuk.png" data-story="Her kutuyu inceleyen, kapıda sizi karşılayan konuşkan ve neşeli bir sarman. Çocuklu evlerde oyun arkadaşlığı yapmaya bayılır." data-traits="Aşıları Tam,Kısırlaştırılmış,Oyuncu" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/boncuk.png" alt="Boncuk" class="w-full h-full object-cover">
+                <img src="../assets/boncuk.png" alt="Boncuk" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
                 <button type="button" aria-label="Boncuk&#39;u tanışma listene ekle" aria-pressed="false" class="fav-btn absolute top-md right-md w-xl h-xl rounded-full bg-ivory/90 border border-border-crisp text-charcoal inline-flex items-center justify-center transition-colors duration-state-change hover:border-terracotta">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
@@ -658,7 +658,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
             <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
               <div class="flex items-center gap-md">
-                <img src="assets/poyraz-yuruyus.png" alt="Karamel" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <img src="../assets/poyraz-yuruyus.png" alt="Karamel" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
                 <div class="flex flex-col">
                   <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Karamel &amp; Demir Ailesi</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">2 hafta önce sahiplenildi</span>
@@ -671,7 +671,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
               <div class="flex items-center gap-md">
-                <img src="assets/tarcin.png" alt="Badem" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <img src="../assets/tarcin.png" alt="Badem" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
                 <div class="flex flex-col">
                   <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Badem &amp; Elif K.</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">1 ay önce sahiplenildi</span>
@@ -684,7 +684,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="bg-ivory border border-border-crisp rounded-lg p-lg flex flex-col gap-md">
               <div class="flex items-center gap-md">
-                <img src="assets/poyraz-dinlenme.png" alt="Duman" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
+                <img src="../assets/poyraz-dinlenme.png" alt="Duman" class="w-3xl h-3xl rounded-full object-cover border border-border-crisp shrink-0">
                 <div class="flex flex-col">
                   <span data-design-text-token="title-md" class="font-body text-title-md text-charcoal">Duman &amp; Mert Y.</span>
                   <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">3 hafta önce sahiplenildi</span>
@@ -756,7 +756,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'poyraz',
           name: 'Poyraz',
           meta: '2 Yaş • Golden Kırması',
-          img: 'assets/poyraz.png',
+          img: '../assets/poyraz.png',
           quote: '“Sabah yürüyüşlerinde kuyruğum hiç durmaz! Top getirme oyununda iddialıyım, akşamları da ayaklarının dibinde kıvrılırım.”',
           trait: 'Enerji Küpü • Çocuklarla Harika'
         },
@@ -764,7 +764,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'tarcin',
           name: 'Tarçın',
           meta: '1 Yaş • Tekir Kedi',
-          img: 'assets/tarcin.png',
+          img: '../assets/tarcin.png',
           quote: '“Pencere kenarında güneşi takip etmeyi, akşamları da kucağında mırlayarak uyumayı çok severim.”',
           trait: 'Kucak Meraklısı • Apartman Dostu'
         },
@@ -772,7 +772,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'lokum',
           name: 'Lokum',
           meta: '4 Aylık • Anadolu Çoban Kırması',
-          img: 'assets/lokum.png',
+          img: '../assets/lokum.png',
           quote: '“Yeni komutlar öğrenmeye çok hevesliyim! Bahçede birlikte koşacağımız günleri iple çekiyorum.”',
           trait: 'Yavru Enerjisi • Eğitime Açık'
         },
@@ -780,7 +780,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           id: 'mavis',
           name: 'Maviş',
           meta: '8 Aylık • Van Kırması',
-          img: 'assets/mavis.png',
+          img: '../assets/mavis.png',
           quote: '“Sessiz ve huzurlu bir ev arkadaşı arıyorsan, kitap okurken yanında kıvrılmaya hazırım.”',
           trait: 'Sakin Ruh • Sessiz Karakter'
         }
@@ -997,10 +997,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       section.hidden = false;
     });
   </script>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/shelter-map.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/shelter-map.js"></script>
   <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="assets/js/motion.js"></script>
+  <script src="../assets/js/motion.js"></script>
 </body></html>

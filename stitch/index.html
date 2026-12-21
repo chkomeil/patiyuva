@@ -126,8 +126,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <!-- Yükleme ekranı: sayfa yalnızca #page-loader ile açılır; animasyonlar yükleme bitince başlar (assets/js/page-loader.js).
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- Yükleme ekranı: sayfa yalnızca #page-loader ile açılır; animasyonlar yükleme bitince başlar (../assets/js/page-loader.js).
        patiyuvaReady(fn): fn'i yükleme bittiğinde çalıştırır (motion.js ve paw-trail.js kullanır). -->
   <style>.motion-pending main{visibility:hidden}</style>
   <script>(function(d){var r=d.documentElement;r.classList.add('is-loading');if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('motion-pending');window.patiyuvaReady=function(fn){if(!r.classList.contains('is-loading'))fn();else d.addEventListener('patiyuva:loaded',function(){fn()},{once:true})}})(document)</script>
@@ -147,7 +147,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <span class="page-loader__pct" data-loader-pct>%0</span>
     </div>
   </div>
-  <script src="assets/js/page-loader.js"></script>
+  <script src="../assets/js/page-loader.js"></script>
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- 1. Minimalist Navigation Bar -->
@@ -210,14 +210,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Left Mint Block + Fixed-Width Anchored Puppy Figure -->
             <div class="relative bg-olive-tint text-charcoal px-xl py-2xl flex flex-col items-center justify-center text-center gap-sm rounded-none md:rounded-l-xl">
               <div class="hero-fig hero-fig--photo pointer-events-none z-20" style="--fig-w:260px;--fig-y:48px">
-                <img src="assets/hero-lokum.png" alt="Barınak dostumuz Lokum" class="w-full h-auto block">
+                <img src="../assets/hero-lokum.png" alt="Barınak dostumuz Lokum" class="w-full h-auto block">
               </div>
 
               <div class="relative z-10 flex items-center gap-sm">
                 <span data-design-text-token="headline-lg" class="font-headline text-[32px] leading-[39px] lg:text-[41px] lg:leading-[48px] tracking-[-0.75px] font-semibold text-charcoal tabular-nums" data-count-up>48+</span>
                 <div class="flex items-center -space-x-2">
-                  <img src="assets/poyraz.png" alt="Poyraz" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
-                  <img src="assets/tarcin.png" alt="Tarçın" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
+                  <img src="../assets/poyraz.png" alt="Poyraz" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
+                  <img src="../assets/tarcin.png" alt="Tarçın" class="w-[37px] h-[37px] rounded-full object-cover border-2 border-ivory">
                   <span class="w-[37px] h-[37px] rounded-full bg-charcoal text-ivory inline-flex items-center justify-center font-label text-[14px] font-semibold border-2 border-ivory">+</span>
                 </div>
               </div>
@@ -231,8 +231,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="hero-fig hero-fig--video aspect-[4/3] pointer-events-none z-20 bg-transparent" style="--fig-w:640px;--fig-y:145px">
                 <video data-kopek-video muted playsinline preload="none" aria-label="Barınak dostumuz Poyraz videosu" class="w-full h-full object-cover object-bottom bg-transparent">
                   <!-- Safari: şeffaf HEVC (.mov). Chrome/Firefox bu türü desteklemediği için atlar ve WebM'i (VP9 alfa) seçer. -->
-                  <source src="assets/kopek-seffaf.mov" type="video/quicktime">
-                  <source src="assets/kopek-seffaf.webm" type="video/webm">
+                  <source src="../assets/kopek-seffaf.mov" type="video/quicktime">
+                  <source src="../assets/kopek-seffaf.webm" type="video/webm">
                 </video>
               </div>
 
@@ -250,7 +250,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Right Mint Block + Fixed-Width Anchored Cat Figure -->
             <div class="relative bg-olive-tint text-charcoal px-xl py-2xl flex flex-col items-center justify-center text-center gap-sm rounded-b-xl md:rounded-bl-none md:rounded-r-xl max-md:border-t max-md:border-charcoal/15">
               <div class="hero-fig hero-fig--photo pointer-events-none z-20" style="--fig-w:260px;--fig-y:49px">
-                <img src="assets/hero-tarcin.png" alt="Barınak dostumuz Tarçın" class="w-full h-auto block">
+                <img src="../assets/hero-tarcin.png" alt="Barınak dostumuz Tarçın" class="w-full h-auto block">
               </div>
 
               <div class="relative z-10 flex items-center gap-xs">
@@ -326,7 +326,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: card-elevated -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="adult" data-status="available" data-name="poyraz golden kırması" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
+                <img src="../assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -362,7 +362,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Card 2: Tarçın -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="young" data-status="available" data-name="tarçın tekir kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/tarcin.png" alt="Tarçın, pencere kenarında oturan sarman tekir kedi" class="w-full h-full object-cover">
+                <img src="../assets/tarcin.png" alt="Tarçın, pencere kenarında oturan sarman tekir kedi" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -398,7 +398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Card 3: Maviş -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="adult" data-status="treatment" data-name="maviş ankara kırması kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/mavis.png" alt="Maviş, yün örtü üzerinde dinlenen gri tüylü kedi" class="w-full h-full object-cover">
+                <img src="../assets/mavis.png" alt="Maviş, yün örtü üzerinde dinlenen gri tüylü kedi" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -434,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Card 4: Lokum -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="young" data-status="available" data-name="lokum anadolu çoban kırması yavru köpek" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/lokum.png" alt="Lokum, meraklı bakışlı genç Anadolu çoban kırması köpek" class="w-full h-full object-cover">
+                <img src="../assets/lokum.png" alt="Lokum, meraklı bakışlı genç Anadolu çoban kırması köpek" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -470,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Card 5: Zeytin -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="cat" data-age="adult" data-status="available" data-name="zeytin smokin kedi" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/zeytin.png" alt="Zeytin, meşe bank üzerinde oturan siyah beyaz smokin kedi" class="w-full h-full object-cover">
+                <img src="../assets/zeytin.png" alt="Zeytin, meşe bank üzerinde oturan siyah beyaz smokin kedi" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Sahiplenilebilir</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -506,7 +506,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Card 6: Boncuk -->
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-species="dog" data-age="senior" data-status="treatment" data-name="boncuk teriyer kırması köpek" class="animal-card bg-ivory border border-border-crisp rounded-lg overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-outline-strong">
               <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img src="assets/boncuk.png" alt="Boncuk, dokuma kilim üzerinde oturan kahverengi teriyer kırması köpek" class="w-full h-full object-cover">
+                <img src="../assets/boncuk.png" alt="Boncuk, dokuma kilim üzerinde oturan kahverengi teriyer kırması köpek" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--care absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">healing</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Tedavide</span></span>
               </div>
               <div class="p-lg flex flex-col gap-md flex-1 justify-between">
@@ -545,7 +545,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- 4.5. Editorial Spotlight: Haftanın Dostu (Pamuk) -->
         <section aria-labelledby="featured-friend-heading" class="bg-olive-tint border border-border-crisp rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] items-stretch">
           <div class="relative min-h-[280px] bg-light-surface-container-low">
-            <img src="assets/pamuk.png" alt="Haftanın dostu Pamuk, beyaz teriyer kırması" class="w-full h-full object-cover">
+            <img src="../assets/pamuk.png" alt="Haftanın dostu Pamuk, beyaz teriyer kırması" class="w-full h-full object-cover">
             <span class="glass-tag glass-tag--star absolute top-md left-md inline-flex items-center gap-xs z-10"><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">star</span></span><span data-design-text-token="label-sm" class="font-label text-label-sm">Haftanın Öne Çıkan Dostu</span></span>
           </div>
           <div class="p-xl lg:p-2xl flex flex-col justify-between gap-lg">
@@ -754,9 +754,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-olive-tint border border-border-crisp rounded-xl p-xl flex flex-col justify-between gap-lg">
             <div class="flex items-center justify-between gap-md">
               <div class="flex items-center -space-x-2">
-                <img src="assets/poyraz-yuruyus.png" alt="Karamel" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
-                <img src="assets/tarcin.png" alt="Badem" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
-                <img src="assets/poyraz-dinlenme.png" alt="Duman" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+                <img src="../assets/poyraz-yuruyus.png" alt="Karamel" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+                <img src="../assets/tarcin.png" alt="Badem" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
+                <img src="../assets/poyraz-dinlenme.png" alt="Duman" class="w-2xl h-2xl rounded-full object-cover border-2 border-ivory">
               </div>
               <span data-design-text-token="label-md" class="font-label text-label-md text-charcoal tabular-nums">Bu ay 14 yeni yuva</span>
             </div>
@@ -877,18 +877,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="assets/js/site.js"></script>
+  <script src="../assets/js/site.js"></script>
   <script>
     // Barınak haritası ayarları — Google anahtarı girilince harita Google Maps'e geçer
     window.PATIYUVA_CONFIG = {
       googleMapsApiKey: '',
-      sheltersUrl: 'assets/data/barinaklar.json' // admin panelinin yönettiği liste (ör. /api/shelters)
+      sheltersUrl: '../assets/data/barinaklar.json' // admin panelinin yönettiği liste (ör. /api/shelters)
     };
   </script>
-  <script src="assets/js/shelter-map.js"></script>
+  <script src="../assets/js/shelter-map.js"></script>
   <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="assets/js/motion.js"></script>
-  <script src="assets/js/paw-trail.js"></script>
+  <script src="../assets/js/motion.js"></script>
+  <script src="../assets/js/paw-trail.js"></script>
 </body></html>

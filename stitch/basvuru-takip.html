@@ -126,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
   <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
   <style>.motion-pending main{visibility:hidden}</style>
   <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
@@ -264,7 +264,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
                 <div class="flex items-center gap-md">
-                  <img src="assets/poyraz.png" alt="Poyraz" class="w-3xl h-3xl rounded-lg object-cover border border-border-crisp shrink-0">
+                  <img src="../assets/poyraz.png" alt="Poyraz" class="w-3xl h-3xl rounded-lg object-cover border border-border-crisp shrink-0">
                   <div class="flex flex-col gap-xs">
                     <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-charcoal"><a href="hayvan-detay.html?id=poyraz" class="animal-name-link">Poyraz</a> (Golden Kırması • 2 Yaş)</h3>
                     <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Apartman dairesi • Bahçeye erişim • İlk görüşme talebi</p>
@@ -566,9 +566,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="assets/js/site.js"></script>
+  <script src="../assets/js/site.js"></script>
   <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="assets/js/motion.js"></script>
+  <script src="../assets/js/motion.js"></script>
 </body></html>
