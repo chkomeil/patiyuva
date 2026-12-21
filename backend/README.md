@@ -7,3 +7,4 @@ On Railway set the service root to backend, ENVIRONMENT=production, DATABASE_URL
 ## Presentation login
 
 Set DEMO_SMS=true only for demonstrations with fictional data. The browser displays the six-digit code instead of sending any message. Anyone who knows a number can view its demo records. Leave this disabled for real data. Any nonblank code is accepted for a pending demo challenge. Challenges expire after five minutes and are single-use. Signed-in users skip challenges. Administrators can delete requests from their details dialog and cannot submit applications. Citizen sessions use the same JWT lifetime as staff sessions (eight hours by default). Staff still use email or personnel number and password. Run alembic upgrade head before starting the server.
+Presentation SMS verification is enabled by default in every environment, including production. Any nonblank code is accepted for an active challenge. No SMS provider is contacted.

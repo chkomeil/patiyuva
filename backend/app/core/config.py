@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from typing import Literal
 
 from pydantic import PositiveInt, model_validator
@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     max_upload_mb: PositiveInt = 5
     public_base_url: str = ""
     seed_user_password: str = ""
-    demo_sms: bool = False
+    demo_sms: bool = True
     port: int = 8000
 
     @model_validator(mode="after")
@@ -37,3 +37,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
