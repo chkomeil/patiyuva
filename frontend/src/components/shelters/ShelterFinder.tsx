@@ -6,13 +6,12 @@ import { Icon } from '../common/Icon'
 export interface ShelterSelection {
   shelter: Shelter
   distanceKm: number | null
+  point: LatLng
 }
 
 interface ShelterFinderProps {
   shelters: Shelter[]
   onSelect: (selection: ShelterSelection) => void
-  /** Called by the "Dostları gör ↓" link */
-  onShowResults: () => void
 }
 
 interface Status {
@@ -26,7 +25,7 @@ const INITIAL: Status = {
 }
 
 /** Address / geolocation → nearest shelter (no map, no network geocoding in this phase) */
-export function ShelterFinder({ shelters, onSelect, onShowResults }: ShelterFinderProps) {
+export function ShelterFinder({ shelters, onSelect }: ShelterFinderProps) {
   const [query, setQuery] = useState('')
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<Status>(INITIAL)
@@ -49,20 +48,11 @@ export function ShelterFinder({ shelters, onSelect, onShowResults }: ShelterFind
             </>
           )}
           en yakın barınak: <strong>{near.shelter.name}</strong> · yaklaşık <strong>{km} km</strong> ·{' '}
-          <a
-            className="shelter-status__link"
-            href="#barinak-dostlari"
-            onClick={(e) => {
-              e.preventDefault()
-              onShowResults()
-            }}
-          >
-            Dostları gör ↓
-          </a>
+
         </>
       ),
     })
-    onSelect({ shelter: near.shelter, distanceKm: near.distanceKm })
+    onSelect({ shelter: near.shelter, distanceKm: near.distanceKm, point })
   }
 
   const handleSubmit = (e: FormEvent) => {

@@ -1,11 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ShowcaseAnimalCard } from '../components/animals/AnimalCard'
 import { AnimalGrid } from '../components/animals/AnimalGrid'
 import { AnimalNameLink, animalPath } from '../components/animals/AnimalNameLink'
 import { QuickViewModal } from '../components/animals/QuickViewModal'
 import { SpotlightCard } from '../components/animals/SpotlightCard'
-import { EmptyState } from '../components/common/EmptyState'
 import { FilterBar, type FilterOption } from '../components/common/FilterBar'
 import { Icon } from '../components/common/Icon'
 import { StatusBadge } from '../components/common/StatusBadge'
@@ -17,6 +16,7 @@ import { ShelterFinder, type ShelterSelection } from '../components/shelters/She
 import { findAnimal, listedAnimals, usePatiData } from '../context/DataContext'
 import { lifestyleOptions } from '../data/mock'
 import { animalStatusMeta, cx, searchText } from '../lib/format'
+import { haversineKm } from '../lib/geo'
 import type { Animal, Lifestyle, Species } from '../types'
 
 type SpeciesFilter = Species | 'all'
@@ -42,7 +42,6 @@ export function AnimalsPage() {
   const [onlyShortlist, setOnlyShortlist] = useState(false)
   const [quickView, setQuickView] = useState<Animal | null>(null)
   const [selection, setSelection] = useState<ShelterSelection | null>(null)
-  const shelterSectionRef = useRef<HTMLElement>(null)
 
   const toggleFavorite = useCallback((id: string) => {
     setFavorites((prev) => {
@@ -63,7 +62,22 @@ export function AnimalsPage() {
   const visibleCount = listed.filter(isVisible).length
   const isMatch = (a: Animal) => lifestyle !== 'all' && a.lifestyles.includes(lifestyle)
 
-  const shelterAnimals = selection ? listed.filter((a) => a.shelter_id === selection.shelter.id) : []
+  const spotlightAnimals = useMemo(() => {
+    const profiles = listed.filter((animal) => animal.spotlight)
+    if (lifestyle === 'all' && !selection) return profiles
+
+    const distanceToAddress = (animal: Animal) => {
+      if (!selection) return Infinity
+      const shelter = data.shelters.find((item) => item.id === animal.shelter_id)
+      return shelter ? haversineKm(selection.point, shelter) : Infinity
+    }
+
+    return [...profiles].sort((a, b) => {
+      const aMatchesLifestyle = lifestyle !== 'all' && a.lifestyles.includes(lifestyle) ? 1 : 0
+      const bMatchesLifestyle = lifestyle !== 'all' && b.lifestyles.includes(lifestyle) ? 1 : 0
+      return bMatchesLifestyle - aMatchesLifestyle || distanceToAddress(a) - distanceToAddress(b)
+    })
+  }, [data.shelters, listed, lifestyle, selection])
   const story = data.story
   const storyAnimal = findAnimal(data.animals, story.animal_id)
 
@@ -78,8 +92,6 @@ export function AnimalsPage() {
       onQuickView={setQuickView}
     />
   )
-
-  const scrollToShelter = () => shelterSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
     <PageContainer title="Dostlarımız — PatiYuva Belediye Hayvan Barınağı">
@@ -127,42 +139,9 @@ export function AnimalsPage() {
                   ))}
                 </div>
               </div>
-              <ShelterFinder shelters={data.shelters} onSelect={setSelection} onShowResults={scrollToShelter} />
+              <ShelterFinder shelters={data.shelters} onSelect={setSelection} />
             </div>
-            <SpotlightCard animals={listed} />
-          </section>
-
-          {/* Animals of the selected shelter */}
-          <section
-            ref={shelterSectionRef}
-            id="barinak-dostlari"
-            aria-labelledby="shelter-animals-heading"
-            className="flex flex-col gap-lg scroll-mt-[96px]"
-            hidden={!selection}
-          >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-md">
-              <div className="flex flex-col gap-xs">
-                <span id="shelter-animals-district" className="font-label text-label-md text-olive">{selection?.shelter.district}</span>
-                <h2 id="shelter-animals-heading" className="font-headline text-headline-md text-charcoal">
-                  {selection ? `${selection.shelter.name} Dostları` : 'Barınaktaki Dostlar'}
-                </h2>
-                <p id="shelter-animals-meta" className="font-body text-body-md text-light-on-surface-muted">
-                  {selection &&
-                    selection.shelter.address +
-                      (selection.distanceKm != null ? ` • Sana yaklaşık ${selection.distanceKm.toFixed(1).replace('.', ',')} km uzakta` : '')}
-                </p>
-              </div>
-            </div>
-            {shelterAnimals.length > 0 && <AnimalGrid id="shelter-animals-grid">{shelterAnimals.map((a) => renderCard(a))}</AnimalGrid>}
-            {shelterAnimals.length === 0 && (
-              <EmptyState
-                icon="pets"
-                className="bg-ivory border border-dashed border-light-outline-strong rounded-xl p-xl flex flex-col items-center text-center gap-sm"
-                iconClassName="text-[32px] text-olive"
-              >
-                <p className="font-body text-body-md text-light-on-surface-muted">Bu barınaktaki dostlarımız yakında burada listelenecek.</p>
-              </EmptyState>
-            )}
+            <SpotlightCard key={`${lifestyle}:${selection?.point.lat ?? ''}:${selection?.point.lng ?? ''}`} animals={spotlightAnimals} />
           </section>
 
           {/* Story of the week */}
