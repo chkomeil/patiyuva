@@ -126,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
   <!-- Motion: ilk karede main'i gizle (yanıp sönmeyi önler); GSAP gelmezse 1.8 sn sonra koşulsuz açılır. -->
   <style>.motion-pending main{visibility:hidden}</style>
   <script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('motion-pending');setTimeout(function(){d.documentElement.classList.remove('motion-pending')},1800)})(document)</script>
@@ -200,19 +200,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Editorial Photo Gallery -->
             <section aria-label="Fotoğraf galerisi" class="flex flex-col gap-md">
               <div class="relative aspect-[4/3] bg-light-surface-container-low border border-border-crisp rounded-lg overflow-hidden">
-                <img id="main-gallery-photo" src="assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
+                <img id="main-gallery-photo" src="../assets/poyraz.png" alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" class="w-full h-full object-cover">
                 <span class="glass-tag glass-tag--ok absolute top-md left-md inline-flex items-center gap-xs z-10" data-auto-status><span class="glass-tag__icon" aria-hidden="true"><span class="material-symbols-outlined">home</span></span><span id="detail-status" data-design-text-token="label-sm" data-tag-label class="font-label text-label-sm">Sahiplenilebilir</span></span>
               </div>
 
               <div class="grid grid-cols-3 gap-md">
-                <button type="button" data-src="assets/poyraz.png" data-alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" aria-pressed="true" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border-2 border-charcoal bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
-                  <img src="assets/poyraz.png" alt="Poyraz avlu portresi" class="w-full h-full object-cover">
+                <button type="button" data-src="../assets/poyraz.png" data-alt="Poyraz, güneşli bir avluda oturan Golden kırması köpek" aria-pressed="true" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border-2 border-charcoal bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="../assets/poyraz.png" alt="Poyraz avlu portresi" class="w-full h-full object-cover">
                 </button>
-                <button type="button" data-src="assets/poyraz-yuruyus.png" data-alt="Poyraz, güneşli belediye parkında tasmasıyla yürüyüş yaparken" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
-                  <img src="assets/poyraz-yuruyus.png" alt="Poyraz yürüyüşte" class="w-full h-full object-cover">
+                <button type="button" data-src="../assets/poyraz-yuruyus.png" data-alt="Poyraz, güneşli belediye parkında tasmasıyla yürüyüş yaparken" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="../assets/poyraz-yuruyus.png" alt="Poyraz yürüyüşte" class="w-full h-full object-cover">
                 </button>
-                <button type="button" data-src="assets/poyraz-dinlenme.png" data-alt="Poyraz, meşe bankın üzerinde dinlenen yakın plan portre" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
-                  <img src="assets/poyraz-dinlenme.png" alt="Poyraz dinlenirken" class="w-full h-full object-cover">
+                <button type="button" data-src="../assets/poyraz-dinlenme.png" data-alt="Poyraz, meşe bankın üzerinde dinlenen yakın plan portre" aria-pressed="false" class="gallery-thumb aspect-[4/3] rounded-md overflow-hidden border border-border-crisp hover:border-light-outline-strong bg-light-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
+                  <img src="../assets/poyraz-dinlenme.png" alt="Poyraz dinlenirken" class="w-full h-full object-cover">
                 </button>
               </div>
             </section>
@@ -411,49 +411,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         poyraz: {
           name: 'Poyraz', code: 'Kayıt #PY-204', status: 'Sahiplenilebilir',
           subtitle: 'Golden Kırması • Erkek • 2 Yaş • 24 kg',
-          photos: ['assets/poyraz.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/poyraz.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Poyraz, altı ay önce park kenarında bulunduktan sonra belediye veteriner ekibimiz tarafından koruma altına alındı. İlk günden bu yana insanlarla kurduğu sıcak iletişim ve tasma eğitimine hızlı uyumuyla barınak gönüllülerimizin en sevdiği dostlarından biri haline geldi.',
           story2: 'Sabah yürüyüşlerini çok seviyor, ancak ev içinde son derece sakin ve sessiz bir karaktere sahip. Düzenli yürüyüş imkanı sunabilen apartman dairelerine veya bahçeli evlere kolaylıkla uyum sağlayabilir.'
         },
         tarcin: {
           name: 'Tarçın', code: 'Kayıt #PY-209', status: 'Sahiplenilebilir',
           subtitle: 'Tekir Kedi • Dişi • 1 Yaş • 3.8 kg',
-          photos: ['assets/tarcin.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/tarcin.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Tarçın, güneşli pencere kenarlarında uyumayı ve kucakta mırlamayı çok seven uysal bir tekir kedi. Barınağımızdaki sosyalleşme sürecinde apartman hayatına ve kum eğitimine tamamen uyum sağladı.',
           story2: 'İç ve dış parazit uygulamaları ile temel aşıları eksiksiz tamamlandı. Sakin yapısıyla çocuklu aileler ve ilk kez kedi sahiplenecekler için harika bir yol arkadaşıdır.'
         },
         mavis: {
           name: 'Maviş', code: 'Kayıt #PY-214', status: 'Tedavide',
           subtitle: 'Ankara Kırması • Dişi • 3 Yaş • 4.1 kg',
-          photos: ['assets/mavis.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/mavis.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Maviş, badem gözlü ve oldukça zarif bir kedi. Veteriner ekibimizin kontrolü altında rutin bakım sürecini tamamlıyor ve evdeki sakin köşelerde kitap akşamlarına eşlik etmeyi bekliyor.',
           story2: 'Tüm aşıları tamdır; düzenli oyun saatlerinde tüy oyuncaklarla vakit geçirmekten büyük keyif alır. Ön sahiplenme başvurusu ile tanışma randevusu oluşturabilirsiniz.'
         },
         lokum: {
           name: 'Lokum', code: 'Kayıt #PY-218', status: 'Sahiplenilebilir',
           subtitle: 'Anadolu Çoban Kırması • Erkek • 8 Aylık • 14 kg',
-          photos: ['assets/lokum.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/lokum.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Lokum, meraklı bakışlarıyla herkesin kalbini kazanan enerjik bir yavru. Temel itaat komutlarını hızla öğreniyor ve açık hava oyunlarına bayılıyor.',
           story2: 'İlk aşıları tamamlandı ve diğer köpeklerle sosyalleşmesi çok güçlü. Bahçeli bir evde veya aktif doğa yürüyüşleri sunabilecek bir aileyle çok mutlu olacaktır.'
         },
         zeytin: {
           name: 'Zeytin', code: 'Kayıt #PY-223', status: 'Sahiplenilebilir',
           subtitle: 'Smokin Kedi • Erkek • 2 Yaş • 4.3 kg',
-          photos: ['assets/zeytin.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/zeytin.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Zeytin, siyah beyaz tüyleri ve meraklı bakışlarıyla barınağımızın en cana yakın dostlarından biri. Kısırlaştırma ve aşı süreçleri tamamlanmış olup yuvasını bekliyor.',
           story2: 'İnsanlarla hızla bağ kurar, sakin bir ev düzenine kısa sürede alışır.'
         },
         boncuk: {
           name: 'Boncuk', code: 'Kayıt #PY-227', status: 'Tedavide',
           subtitle: 'Teriyer Kırması • Dişi • 4 Yaş • 9 kg',
-          photos: ['assets/boncuk.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/boncuk.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Boncuk, diş bakım tedavisi başarıyla devam eden sevecen ve oyuncu bir teriyer kırması. Kısa yürüyüşlerden ve dokuma kilim üzerinde dinlenmekten çok hoşlanıyor.',
           story2: 'Kısırlaştırılmış ve aşıları günceldir; apartman yaşamına rahatlıkla uyum sağlayabilecek olgunlukta bir dosttur.'
         },
         pamuk: {
           name: 'Pamuk', code: 'Kayıt #PY-201', status: 'Sahiplenilebilir',
           subtitle: 'Beyaz Teriyer Kırması • Dişi • 2 Yaş • 8.5 kg',
-          photos: ['assets/pamuk.png', 'assets/poyraz-yuruyus.png', 'assets/poyraz-dinlenme.png'],
+          photos: ['../assets/pamuk.png', '../assets/poyraz-yuruyus.png', '../assets/poyraz-dinlenme.png'],
           story1: 'Haftanın öne çıkan dostu Pamuk, sakin mizacı, tam tuvalet eğitimi ve insanlarla kurduğu sıcak bağ sayesinde ilk kez köpek sahiplenecek aileler için ideal bir yol arkadaşı.',
           story2: 'Sabahları kapıda kuyruk sallayarak bekler, akşamları ise sessizce yanınızda uyur. Tüm veteriner kontrolleri ve mikroçip kaydı hazırdır.'
         }
@@ -536,9 +536,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-  <script src="assets/js/site.js"></script>
+  <script src="../assets/js/site.js"></script>
   <!-- Motion: GSAP + ScrollTrigger (CDN) ve ortak animasyon katmanı -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="assets/js/motion.js"></script>
+  <script src="../assets/js/motion.js"></script>
 </body></html>
