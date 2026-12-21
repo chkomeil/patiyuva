@@ -29,7 +29,6 @@ const SPECIES_OPTIONS: FilterOption<SpeciesFilter>[] = [
 ]
 
 const SELECT = 'rounded-full bg-alabaster border border-border-crisp text-charcoal font-label text-label-md pl-md pr-xl py-sm focus:border-charcoal focus:ring-0'
-const END_HOLD_MS = 9900 // the hero video holds its last frame this long before replaying
 
 // The loading screen is shown once per app session (on the first home page visit)
 let loaderShown = false
@@ -56,29 +55,36 @@ export function HomePage() {
     return initPawTrails(heroRef.current)
   }, [ready])
 
-  // Hero video: plays after loading, holds the last frame, then replays
+  // Hero video stops at its end and restarts whenever the user scrolls afterward.
   useEffect(() => {
     const video = videoRef.current
     if (!ready || !video) return
-    let timer = 0
+    let stoppedAtEnd = false
     const playFromStart = () => {
+      stoppedAtEnd = false
       try {
         video.currentTime = 0
       } catch {
         /* not seekable yet */
       }
-      video.play().catch(() => {})
+      video.play().catch(() => {
+        stoppedAtEnd = true
+      })
     }
     const onEnded = () => {
-      timer = window.setTimeout(playFromStart, END_HOLD_MS)
+      stoppedAtEnd = true
+    }
+    const onScroll = () => {
+      if (stoppedAtEnd) playFromStart()
     }
     video.loop = false
     video.preload = 'auto'
     video.addEventListener('ended', onEnded)
+    window.addEventListener('scroll', onScroll, { passive: true })
     playFromStart()
     return () => {
       video.removeEventListener('ended', onEnded)
-      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
     }
   }, [ready])
 
