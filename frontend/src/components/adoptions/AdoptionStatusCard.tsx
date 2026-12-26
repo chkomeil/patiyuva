@@ -37,12 +37,14 @@ function trackingResult(record: TrackingRecord) {
 }
 
 function ResponseBox({ response }: { response: StaffResponse }) {
+  // Some older replies contain a literal question mark in the admin title.
+  const author = response.author?.replace('Sistem Y?neticisi', 'Sistem Yöneticisi')
   return (
     <div className="bg-alabaster border border-border-crisp rounded-lg p-md flex flex-col gap-xs">
       <div className="flex items-center justify-between gap-sm">
         <span className="inline-flex items-center gap-xs text-olive">
           <Icon name="mark_chat_read" className="text-[16px]" />{' '}
-          <span className="font-label text-label-sm">{response.author}</span>
+          <span className="font-label text-label-sm">{author}</span>
         </span>{' '}
         <span className="font-label text-label-sm text-light-on-surface-muted tabular-nums">{response.time}</span>
       </div>
