@@ -518,8 +518,8 @@ export const heroStats = {
   waiting: { value: '48+', label: 'Yeni yuvasını bekleyen sağlıklı ve aşılı dostumuz', avatarIds: ['poyraz', 'tarcin'] },
   adoptions: { value: '124', label: 'Mutlu sahiplendirme ve düzenli gönüllü desteği' },
   photos: {
-    left: { url: '/assets/animals/lokum-3.jpg', alt: 'Barınak dostumuz Lokum' },
-    right: { url: '/assets/animals/tarcin-3.jpg', alt: 'Barınak dostumuz Tarçın' },
+    left: { url: '/assets/hero-lokum.png', alt: 'Barınak dostumuz Lokum' },
+    right: { url: '/assets/hero-tarcin.png', alt: 'Barınak dostumuz Tarçın' },
   },
   video: {
     label: 'Barınak dostumuz Poyraz videosu',
