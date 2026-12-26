@@ -1,3 +1,4 @@
+import { galleryPhotos } from './gallery'
 /**
  * Central mock data. Every piece of content shown on the site comes from here
  * (via DataContext) so the backend can replace it collection by collection.
@@ -49,11 +50,6 @@ function records(animalId: string, entries: RecordInput[]): MedicalRecord[] {
   }))
 }
 
-/** Generic shelter photos reused in every gallery (as on the original detail page) */
-const galleryExtras = (name: string) => [
-  { url: '/assets/poyraz-yuruyus.png', alt: name, thumb_alt: name },
-  { url: '/assets/poyraz-dinlenme.png', alt: name, thumb_alt: name },
-]
 
 /* ------------------------------------------------------------------ */
 /* Animals                                                             */
@@ -69,11 +65,7 @@ export const animals: Animal[] = [
     weight_kg: 24,
     description: 'Sabah yürüyüşlerinde kuyruğu hiç durmayan, top getirme oyunlarına bayılan sosyal bir delikanlı. Çocuklarla ve diğer köpeklerle iletişimi çok güçlü.',
     status: 'available',
-    photos: [
-      { url: '/assets/poyraz.png', alt: 'Poyraz, güneşli bir avluda oturan Golden kırması köpek', thumb_alt: 'Poyraz avlu portresi' },
-      { url: '/assets/poyraz-yuruyus.png', alt: 'Poyraz, güneşli belediye parkında tasmasıyla yürüyüş yaparken', thumb_alt: 'Poyraz yürüyüşte' },
-      { url: '/assets/poyraz-dinlenme.png', alt: 'Poyraz, meşe bankın üzerinde dinlenen yakın plan portre', thumb_alt: 'Poyraz dinlenirken' },
-    ],
+    photos: galleryPhotos('poyraz', 'Poyraz'),
     vaccinations: records('poyraz', [
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-11-14', '2027-11-14'],
       ['surgery', 'Kısırlaştırma Operasyonu', '', '2026-10-03', null],
@@ -116,10 +108,7 @@ export const animals: Animal[] = [
     weight_kg: 3.8,
     description: 'Pencere kenarında güneşlenmeyi ve akşamları diz üstünde mırlamayı seven uysal bir tekir. Apartman hayatına ve kum eğitimine %100 alışkın.',
     status: 'available',
-    photos: [
-      { url: '/assets/tarcin.png', alt: 'Tarçın, pencere kenarında oturan sarman tekir kedi', thumb_alt: 'Tarçın' },
-      ...galleryExtras('Tarçın'),
-    ],
+    photos: galleryPhotos('tarcin', 'Tarçın'),
     vaccinations: records('tarcin', [
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-11-02', '2027-11-02'],
       ['treatment', 'İç & Dış Parazit Uygulaması', '', '2026-11-20', '2027-02-20'],
@@ -162,10 +151,7 @@ export const animals: Animal[] = [
     weight_kg: 4.1,
     description: 'Badem gözlü, sessiz ve oldukça zarif bir kedi. Evdeki sakin köşeleri sever; düzenli oyun saatlerinde tüy oyuncakları yakalamaya bayılır.',
     status: 'under_treatment',
-    photos: [
-      { url: '/assets/mavis.png', alt: 'Maviş, yün örtü üzerinde dinlenen gri tüylü kedi', thumb_alt: 'Maviş' },
-      ...galleryExtras('Maviş'),
-    ],
+    photos: galleryPhotos('mavis', 'Maviş'),
     vaccinations: records('mavis', [
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-10-21', '2027-10-21'],
       ['checkup', 'Rutin Bakım Kontrolü', 'Tedavi süreci devam ediyor', '2026-12-10', '2026-12-28'],
@@ -208,10 +194,7 @@ export const animals: Animal[] = [
     weight_kg: 14,
     description: 'Meraklı bakışlarıyla herkesin kalbini çalan yavru dostumuz. Temel komutları hızla öğreniyor, bahçeli bir evde koşup oynamayı çok ister.',
     status: 'available',
-    photos: [
-      { url: '/assets/lokum.png', alt: 'Lokum, meraklı bakışlı genç Anadolu Çoban kırması köpek', thumb_alt: 'Lokum' },
-      ...galleryExtras('Lokum'),
-    ],
+    photos: galleryPhotos('lokum', 'Lokum'),
     vaccinations: records('lokum', [
       ['vaccination', 'Yavru Karma Aşı Serisi', '', '2026-11-28', '2027-01-09'],
       ['vaccination', 'Kuduz Aşısı', '', '2026-12-05', '2027-12-05'],
@@ -254,10 +237,7 @@ export const animals: Animal[] = [
     weight_kg: 4.3,
     description: 'Her kutuyu inceleyen, kapıda sizi karşılayan konuşkan ve neşeli bir smokin. Çocuklu evlerde oyun arkadaşlığı yapmaya bayılır.',
     status: 'available',
-    photos: [
-      { url: '/assets/zeytin.png', alt: 'Zeytin, meşe bank üzerinde oturan siyah beyaz smokin kedi', thumb_alt: 'Zeytin' },
-      ...galleryExtras('Zeytin'),
-    ],
+    photos: galleryPhotos('zeytin', 'Zeytin'),
     vaccinations: records('zeytin', [
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-11-07', '2027-11-07'],
       ['surgery', 'Kısırlaştırma Operasyonu', '', '2026-10-15', null],
@@ -295,10 +275,7 @@ export const animals: Animal[] = [
     weight_kg: 9,
     description: 'Diş tedavisi tamamlanmak üzere olan olgun ve çok sadık bir dostumuz. Tasmayla yürüyüş eğitimi kusursuz, kalabalık ortamlarda bile son derece sakin.',
     status: 'under_treatment',
-    photos: [
-      { url: '/assets/boncuk.png', alt: 'Boncuk, dokuma kilim üzerinde oturan kahverengi teriyer kırması köpek', thumb_alt: 'Boncuk' },
-      ...galleryExtras('Boncuk'),
-    ],
+    photos: galleryPhotos('boncuk', 'Boncuk'),
     vaccinations: records('boncuk', [
       ['treatment', 'Diş Bakım Tedavisi', 'Son kontrol bekleniyor', '2026-12-12', '2026-12-26'],
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-10-30', '2027-10-30'],
@@ -338,10 +315,7 @@ export const animals: Animal[] = [
     weight_kg: 8.5,
     description: 'Sakin mizacı, tam tuvalet eğitimi ve insanlarla kurduğu sıcak bağ sayesinde ilk kez köpek sahiplenecek aileler için ideal bir yol arkadaşı.',
     status: 'available',
-    photos: [
-      { url: '/assets/pamuk.png', alt: 'Haftanın dostu Pamuk, beyaz teriyer kırması', thumb_alt: 'Pamuk' },
-      ...galleryExtras('Pamuk'),
-    ],
+    photos: galleryPhotos('pamuk', 'Pamuk'),
     vaccinations: records('pamuk', [
       ['vaccination', 'Karma ve Kuduz Aşıları', '', '2026-11-18', '2027-11-18'],
       ['surgery', 'Kısırlaştırma Operasyonu', '', '2026-09-09', null],
@@ -544,8 +518,8 @@ export const heroStats = {
   waiting: { value: '48+', label: 'Yeni yuvasını bekleyen sağlıklı ve aşılı dostumuz', avatarIds: ['poyraz', 'tarcin'] },
   adoptions: { value: '124', label: 'Mutlu sahiplendirme ve düzenli gönüllü desteği' },
   photos: {
-    left: { url: '/assets/hero-lokum.png', alt: 'Barınak dostumuz Lokum' },
-    right: { url: '/assets/hero-tarcin.png', alt: 'Barınak dostumuz Tarçın' },
+    left: { url: '/assets/animals/lokum-3.jpg', alt: 'Barınak dostumuz Lokum' },
+    right: { url: '/assets/animals/tarcin-3.jpg', alt: 'Barınak dostumuz Tarçın' },
   },
   video: {
     label: 'Barınak dostumuz Poyraz videosu',
@@ -665,11 +639,7 @@ export const staffRequests: StaffRequest[] = [
 ]
 
 /** Image suggestions offered in the panel editor */
-export const panelPhotoSuggestions: string[] = [
-  '/assets/poyraz.png', '/assets/poyraz-yuruyus.png', '/assets/poyraz-dinlenme.png', '/assets/tarcin.png',
-  '/assets/mavis.png', '/assets/lokum.png', '/assets/zeytin.png', '/assets/boncuk.png', '/assets/pamuk.png',
-  '/assets/hero-lokum.png', '/assets/hero-tarcin.png', '/assets/acil-mama.png',
-]
+export const panelPhotoSuggestions: string[] = animals.flatMap(a => a.photos.map(p => p.url))
 
 export const roleIconOptions: string[] = [
   'directions_walk', 'pets', 'brush', 'photo_camera', 'volunteer_activism', 'local_shipping', 'cleaning_services', 'school',

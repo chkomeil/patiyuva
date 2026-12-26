@@ -24,7 +24,6 @@ export function AnimalDetailPage() {
   const hasId = !!id
   const storyHeading = hasId ? `${animal.name} — Hikayesi` : `${animal.name}’ın Hikayesi`
   const reasonLabel = hasId ? `Neden ${animal.name} için Sahiplenme Başvurusu Yapıyorsunuz?` : `Neden ${animal.name}’ı Sahiplenmek İstiyorsunuz?`
-  const photos = hasId ? animal.photos.map((p) => ({ ...p, alt: animal.name, thumb_alt: animal.name })) : animal.photos
 
   const facts = [
     { label: 'Aşı Durumu', value: vaccineLabel[animal.vaccine_status], className: 'p-md border-b sm:border-b-0 border-r border-border-crisp flex flex-col gap-xs', tone: 'text-olive' },
@@ -57,7 +56,7 @@ export function AnimalDetailPage() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2xl lg:gap-xl items-start">
             <div className="lg:col-span-7 flex flex-col gap-xl">
-              <PhotoGallery key={animal.id} animal={{ ...animal, photos }} />
+              <PhotoGallery key={animal.id} animal={animal} />
               <section aria-labelledby="animal-name-heading" className="flex flex-col gap-lg">
                 <div className="flex flex-col gap-xs">
                   <div className="flex flex-wrap items-baseline justify-between gap-md">

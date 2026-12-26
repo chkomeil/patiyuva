@@ -1,3 +1,4 @@
+import { resolveGallery } from '../data/gallery'
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Navigate, useMatch } from 'react-router-dom'
 import { api, assetUrl, hasToken, saveContact, showError } from '../api/client'
@@ -49,7 +50,10 @@ async function loadData(panel: boolean): Promise<PatiData> {
     api<SiteSettings>('/site/settings'),
     panel ? api<StaffRequest[]>('/requests') : [],
   ])
-  for (const animal of animals) for (const photo of animal.photos) photo.url = assetUrl(photo.url)
+  for (const animal of animals) {
+    animal.photos = resolveGallery(animal)
+    for (const photo of animal.photos) photo.url = assetUrl(photo.url)
+  }
   for (const campaign of supports) campaign.image = assetUrl(campaign.image)
   for (const tail of tails) tail.photo = assetUrl(tail.photo)
   return { animals, supports, shelters, roles, shifts, tails, story, settings, requests }
