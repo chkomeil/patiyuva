@@ -13,9 +13,28 @@ const CATEGORY_TAG = {
 } as const
 
 const STATUS_TONE = {
-  success: 'bg-olive text-ivory',
-  pending: 'bg-ochre-tint border border-ochre text-charcoal',
+  success: 'bg-green-50 border-green-200 text-green-900',
+  pending: 'bg-amber-50 border-amber-200 text-amber-900',
+  rejected: 'bg-red-50 border-red-200 text-red-900',
 } as const
+
+function trackingResult(record: TrackingRecord) {
+  const subject = record.category === 'visit' ? 'Ziyaret talebin'
+    : record.category === 'donation' ? 'Katkın' : 'Başvurun'
+  // The API also uses the pending tone for rejected and cancelled requests.
+  switch (record.status_label.normalize('NFC').trim().toLocaleLowerCase('tr-TR')) {
+    case 'reddedildi':
+      return { title: `${subject} reddedildi`, tone: 'rejected', icon: 'cancel' } as const
+    case 'iptal edildi':
+      return { title: `${subject} iptal edildi`, tone: 'rejected', icon: 'cancel' } as const
+    case 'onaylandı':
+      return { title: `${subject} onaylandı`, tone: 'success', icon: 'check_circle' } as const
+    case 'beklemede':
+      return { title: `${subject} beklemede`, tone: 'pending', icon: 'schedule' } as const
+    default:
+      return { title: record.status_label, tone: record.status_tone, icon: record.status_icon }
+  }
+}
 
 function ResponseBox({ response }: { response: StaffResponse }) {
   return (
@@ -42,11 +61,12 @@ interface AdoptionStatusCardProps {
 /** One application / contribution on the "Başvuru Takip" page */
 export function AdoptionStatusCard({ record, hidden, getAnimal }: AdoptionStatusCardProps) {
   const tag = CATEGORY_TAG[record.category]
+  const result = trackingResult(record)
   const tagIcon = record.category === 'adoption' ? 'pets' : record.category === 'volunteer' ? 'volunteer_activism' : record.category === 'visit' ? 'event_available' : record.icon
 
   const header = (
-    <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
-      <div className="flex flex-wrap items-center gap-sm">
+    <header className="flex flex-col gap-md">
+      <div className="flex flex-wrap items-center justify-between gap-sm">
         <span className={cx('inline-flex items-center gap-xs rounded-full text-charcoal px-md py-xs', tag.className)}>
           <Icon name={tagIcon} className={cx('text-[15px]', tag.iconClassName)} />{' '}
           <span className="font-label text-label-sm">{tag.label}</span>
@@ -55,10 +75,10 @@ export function AdoptionStatusCard({ record, hidden, getAnimal }: AdoptionStatus
           #{record.id} • {record.date_label}
         </span>
       </div>
-      <span className={cx('inline-flex items-center gap-xs self-start rounded-full px-md py-xs', STATUS_TONE[record.status_tone])}>
-        <Icon name={record.status_icon} className="text-[15px]" />{' '}
-        <span className="font-label text-label-sm">{record.status_label}</span>
-      </span>
+      <h3 className={cx('flex items-center gap-sm rounded-lg border px-md py-sm font-title text-title-lg', STATUS_TONE[result.tone])}>
+        <Icon name={result.icon} filled className="text-[24px] shrink-0" />
+        {result.title}
+      </h3>
     </header>
   )
 
